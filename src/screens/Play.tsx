@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { worldById, type Buddy } from '@/data/worlds'
 import { audio } from '@/game/audio'
-import { buildChart, LANES, type Lane } from '@/game/chart'
+import { buildChart, LANES, lanesIn, LEFT_HAND_KEYS, type Lane } from '@/game/chart'
 import { emptyTally, Judge, type Hit, type Judgement, type Tally } from '@/game/judge'
 import { SongPlayer } from '@/game/player'
 import { levelFor } from '@/game/progress'
@@ -24,21 +24,25 @@ const FEEDBACK: Record<Judgement, { text: string; japanese: string; className: s
   wrong: { text: 'Wrong', japanese: 'あれれ', className: 'text-[#d3c8ee]' },
 }
 
-const laneCenter = (lane: number) => `${(lane + 0.5) * 25}%`
+const laneCenter = (lane: number, keys: number) => `${((lane + 0.5) / keys) * 100}%`
+const FIELD_WIDTH = { 4: 'max-w-md short:max-w-xl', 6: 'max-w-xl short:max-w-2xl', 8: 'max-w-[44rem] short:max-w-3xl' }
 
 interface PlayProps {
   song: Song
   band: Buddy[]
   /** Points the player had before this song. */
   startPoints: number
-  firstTime: boolean
+  /** Shown before the first note, for new players and new keys. */
+  hint: string | null
   onFinish: (tally: Tally) => void
   onRestart: () => void
   onLeave: () => void
 }
 
-export function Play({ song, band: initialBand, startPoints, firstTime, onFinish, onRestart, onLeave }: PlayProps) {
-  const { fallSeconds } = worldById(song.world)
+export function Play({ song, band: initialBand, startPoints, hint, onFinish, onRestart, onLeave }: PlayProps) {
+  const world = worldById(song.world)
+  const { fallSeconds, keys } = world
+  const lanes = lanesIn(world)
   const [band] = useState(initialBand)
   const chart = useMemo(() => buildChart(song), [song])
   const bars = useMemo(() => Array.from({ length: Math.ceil(song.lengthBeats / BEATS_PER_BAR) + 1 }, (_, bar) => bar), [song])
@@ -195,11 +199,11 @@ export function Play({ song, band: initialBand, startPoints, firstTime, onFinish
       <div className="flex min-h-0 w-full flex-1 items-end justify-center">
         <Band buddies={band.slice(0, 2)} beatSeconds={beatSeconds} paused={paused} className="hidden h-[min(11vw,24vh)] min-w-0 flex-1 pb-4 lg:flex short:hidden" />
 
-        <div className="relative flex h-full w-full max-w-md flex-col px-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-0 short:max-w-xl short:pt-1.5">
+        <div className={cn('relative flex h-full w-full flex-col px-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-0 short:pt-1.5', FIELD_WIDTH[keys])}>
           <div ref={field} className="relative min-h-0 flex-1 rounded-t-2xl border-[3px] border-b-0 border-ink bg-[#3a2140]/90 lg:rounded-t-none lg:border-t-0">
             <div className="absolute inset-0 overflow-hidden rounded-t-xl lg:rounded-none">
-              {LANES.map(({ key, color }, lane) => (
-                <div key={key} aria-hidden="true" className="absolute inset-y-0 w-1/4 border-white/15 not-first:border-l-2" style={{ left: `${lane * 25}%` }}>
+              {lanes.map(({ key, color }, lane) => (
+                <div key={key} aria-hidden="true" className={cn('absolute inset-y-0', lane === LEFT_HAND_KEYS ? 'border-l-4 border-white/40' : 'border-white/15 not-first:border-l-2')} style={{ left: `${(lane / keys) * 100}%`, width: `${100 / keys}%` }}>
                   <div
                     ref={(element) => {
                       beams.current[lane] = element
@@ -226,13 +230,13 @@ export function Play({ song, band: initialBand, startPoints, firstTime, onFinish
                 </div>
               )}
               <div aria-hidden="true" className="rope absolute inset-x-0 h-3.5 opacity-80" style={{ bottom: LINE_OFFSET - 7 }} />
-              {LANES.map(({ key, color }, lane) => (
+              {lanes.map(({ key, color }, lane) => (
                 <div
                   key={key}
                   aria-hidden="true"
                   data-ring={lane}
-                  className="ring-target absolute aspect-square w-[19%] max-w-[4.6rem] rounded-full border-[6px] bg-[#3a2140] short:max-w-[3.6rem]"
-                  style={{ left: laneCenter(lane), bottom: LINE_OFFSET, borderColor: color }}
+                  className="ring-target absolute aspect-square max-w-[4.6rem] rounded-full border-[5px] sm:border-[6px] bg-[#3a2140] short:max-w-[3.6rem]"
+                  style={{ left: laneCenter(lane, keys), width: `${78 / keys}%`, bottom: LINE_OFFSET, borderColor: color }}
                 />
               ))}
               {chart.map((note, index) => (
@@ -243,8 +247,8 @@ export function Play({ song, band: initialBand, startPoints, firstTime, onFinish
                   }}
                   data-note={note.lane}
                   data-hold={note.hold > 0 || undefined}
-                  className="group invisible absolute top-0 aspect-square w-[17%] max-w-16 data-[state=hit]:hidden data-[state=missed]:opacity-35 data-[state=missed]:grayscale short:max-w-[3.1rem]"
-                  style={{ left: laneCenter(note.lane) }}
+                  className="group invisible absolute top-0 aspect-square max-w-16 data-[state=hit]:hidden data-[state=missed]:opacity-35 data-[state=missed]:grayscale short:max-w-[3.1rem]"
+                  style={{ left: laneCenter(note.lane, keys), width: `${70 / keys}%` }}
                 >
                   {note.hold > 0 && (
                     <div
@@ -259,7 +263,7 @@ export function Play({ song, band: initialBand, startPoints, firstTime, onFinish
 
             {!started && (
               <p className="sticker absolute top-1/4 left-1/2 w-max max-w-[92%] -translate-x-1/2 rounded-2xl bg-white px-5 py-3 text-center font-heading text-lg leading-snug">
-                {firstTime ? 'Press A, S, D or F when a note fills its ring. Hold the long ones!' : 'Ready…'}
+                {hint ?? 'Ready…'}
               </p>
             )}
             {levelsGained > 0 && (
@@ -268,7 +272,7 @@ export function Play({ song, band: initialBand, startPoints, firstTime, onFinish
               </p>
             )}
             {pops.map(({ id, judgement, lane }) => (
-              <div key={id} aria-hidden="true" className="pointer-events-none absolute z-20" style={{ left: laneCenter(lane), bottom: LINE_OFFSET + 14 }}>
+              <div key={id} aria-hidden="true" className="pointer-events-none absolute z-20" style={{ left: `clamp(2.5rem, ${laneCenter(lane, keys)}, 100% - 2.5rem)`, bottom: LINE_OFFSET + 14 }}>
                 <div
                   data-feedback={judgement}
                   className={cn('feedback logo absolute bottom-2 text-center text-lg whitespace-nowrap sm:text-2xl', FEEDBACK[judgement].className)}
@@ -280,10 +284,10 @@ export function Play({ song, band: initialBand, startPoints, firstTime, onFinish
               </div>
             ))}
             {pops.filter((entry) => entry.judgement !== 'wrong').map(({ id, judgement, lane }) => (
-              <div key={id} aria-hidden="true" className={cn('burst pointer-events-none absolute size-24 rounded-full border-[8px]', judgement === 'perfect' ? 'border-gold' : 'border-[#7fcf9b]')} style={{ left: laneCenter(lane), bottom: LINE_OFFSET }} />
+              <div key={id} aria-hidden="true" className={cn('burst pointer-events-none absolute size-24 rounded-full border-[8px]', judgement === 'perfect' ? 'border-gold' : 'border-[#7fcf9b]')} style={{ left: laneCenter(lane, keys), bottom: LINE_OFFSET }} />
             ))}
           </div>
-          <KeyPad onPress={press} onRelease={release} disabled={paused} className="h-[clamp(7rem,20vh,10.5rem)] shrink-0 short:h-[clamp(5rem,28dvh,7rem)]" />
+          <KeyPad keys={keys} onPress={press} onRelease={release} disabled={paused} className="h-[clamp(7rem,20vh,10.5rem)] shrink-0 short:h-[clamp(5rem,28dvh,7rem)]" />
         </div>
 
         <Band buddies={band.slice(2)} pia={false} beatSeconds={beatSeconds} paused={paused} className="hidden h-[min(11vw,24vh)] min-w-0 flex-1 pb-4 lg:flex short:hidden" />

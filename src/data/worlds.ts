@@ -8,6 +8,8 @@ export interface World {
   unlockLevel: number
   /** Seconds a note takes to fall from the top of the lane to the line. */
   fallSeconds: number
+  /** How many piano keys its songs use. The right hand joins after the first four. */
+  keys: 4 | 6 | 8
   color: string
 }
 
@@ -22,11 +24,11 @@ export interface Buddy {
 }
 
 export const WORLDS: World[] = [
-  { id: 'forest', name: 'Sakura Forest', japanese: 'さくらの森', unlockLevel: 1, fallSeconds: 2.1, color: '#f7819f' },
-  { id: 'ocean', name: 'Dragon Palace Sea', japanese: 'りゅうぐうの海', unlockLevel: 3, fallSeconds: 1.85, color: '#2fa8b8' },
-  { id: 'candy', name: 'Wagashi Town', japanese: 'おかしの町', unlockLevel: 5, fallSeconds: 1.6, color: '#8dbb4b' },
-  { id: 'volcano', name: 'Mount Fuji Festival', japanese: 'ふじ山まつり', unlockLevel: 7, fallSeconds: 1.4, color: '#e8492f' },
-  { id: 'space', name: 'Moon Rabbit Sky', japanese: '月うさぎの空', unlockLevel: 9, fallSeconds: 1.2, color: '#f3c444' },
+  { id: 'forest', name: 'Sakura Forest', japanese: 'さくらの森', unlockLevel: 1, fallSeconds: 2.1, keys: 4, color: '#f7819f' },
+  { id: 'ocean', name: 'Dragon Palace Sea', japanese: 'りゅうぐうの海', unlockLevel: 3, fallSeconds: 1.85, keys: 4, color: '#2fa8b8' },
+  { id: 'candy', name: 'Wagashi Town', japanese: 'おかしの町', unlockLevel: 5, fallSeconds: 1.6, keys: 6, color: '#8dbb4b' },
+  { id: 'volcano', name: 'Mount Fuji Festival', japanese: 'ふじ山まつり', unlockLevel: 7, fallSeconds: 1.4, keys: 8, color: '#e8492f' },
+  { id: 'space', name: 'Moon Rabbit Sky', japanese: '月うさぎの空', unlockLevel: 9, fallSeconds: 1.2, keys: 8, color: '#f3c444' },
 ]
 
 export const BUDDIES: Buddy[] = [
