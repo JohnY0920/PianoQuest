@@ -259,7 +259,7 @@ export function Play({ song, band: initialBand, startPoints, firstTime, onFinish
 
             {!started && (
               <p className="sticker absolute top-1/4 left-1/2 w-max max-w-[92%] -translate-x-1/2 rounded-2xl bg-white px-5 py-3 text-center font-heading text-lg leading-snug">
-                {firstTime ? 'Press A, S, W or D when a note fills its ring. Hold the long ones!' : 'Ready…'}
+                {firstTime ? 'Press A, S, D or F when a note fills its ring. Hold the long ones!' : 'Ready…'}
               </p>
             )}
             {levelsGained > 0 && (

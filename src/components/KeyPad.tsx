@@ -9,7 +9,7 @@ interface KeyPadProps {
   className?: string
 }
 
-/** Four piano keys, played with A, S, W and D or by touch. */
+/** Four piano keys, played with A, S, D and F or by touch. */
 export const KeyPad = memo(function KeyPad({ onPress, onRelease, disabled = false, className }: KeyPadProps) {
   const [held, setHeld] = useState<ReadonlySet<Lane>>(new Set())
   const down = useRef(new Set<Lane>())
