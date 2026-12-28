@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource/mochiy-pop-one";
+@import "@fontsource/m-plus-rounded-1c/500.css";
+@import "@fontsource/m-plus-rounded-1c/800.css";
+
+/* Phones held sideways. */
+@custom-variant short (@media (max-height: 500px));
+
+@theme inline {
+  --font-sans: 'M PLUS Rounded 1c', ui-rounded, system-ui, sans-serif;
+  --font-heading: 'Mochiy Pop One', 'M PLUS Rounded 1c', ui-rounded, sans-serif;
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-gold: var(--gold);
+  --color-indigo: var(--indigo);
+  --color-blossom: var(--blossom);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  --ink: #4a2a3d;
+  --paper: #fff8ec;
+  --gold: #f7c548;
+  --indigo: #3557a5;
+  --blossom: #ffd3de;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: #fffdf8;
+  --card-foreground: var(--ink);
+  --popover: #fffdf8;
+  --popover-foreground: var(--ink);
+  --primary: #d63a25;
+  --primary-foreground: #ffffff;
+  --secondary: #fffdf8;
+  --secondary-foreground: var(--ink);
+  --muted: #f6e6d6;
+  --muted-foreground: #7b5568;
+  --accent: var(--blossom);
+  --accent-foreground: var(--ink);
+  --destructive: #b3261e;
+  --border: var(--ink);
+  --input: #d9c3b8;
+  --ring: #3557a5;
+  --radius: 0.9rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* Thick outline with a hard drop, like a die-cut sticker. */
+  .sticker {
+    border: 3px solid var(--ink);
+    box-shadow: 0 5px 0 var(--ink);
+  }
+
+  .logo {
+    font-family: var(--font-heading);
+    color: var(--paper);
+    -webkit-text-stroke: 0.2em var(--ink);
+    paint-order: stroke fill;
+    line-height: 1;
+  }
+
+  /* Festival rope across the bottom of the lanes, behind the rings. */
+  .rope {
+    background: repeating-linear-gradient(115deg, var(--primary) 0 14px, #fff 14px 28px);
+    border-block: 3px solid var(--ink);
+  }
+
+  /* --pulse runs from 1 on each beat down to 0. */
+  .ring-target {
+    transform: translate(-50%, 50%) scale(calc(1 + var(--pulse, 0) * 0.12));
+  }
+  .combo {
+    transform: scale(calc(1 + var(--pulse, 0) * 0.07));
+  }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) scale(1.03, 0.97); }
+  50% { transform: translateY(-9%) scale(0.98, 1.03); }
+}
+@keyframes tap {
+  0%, 100% { transform: rotate(0); }
+  50% { transform: rotate(-22deg); }
+}
+@keyframes wave {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(12deg); }
+}
+@keyframes blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+@keyframes twinkle {
+  50% { opacity: 0.25; }
+}
+@keyframes drift {
+  from { transform: translate3d(0, -12vh, 0) rotate(0); }
+  to { transform: translate3d(9vw, 112vh, 0) rotate(420deg); }
+}
+@keyframes rise {
+  from { transform: translate3d(0, 112vh, 0); }
+  to { transform: translate3d(3vw, -12vh, 0); }
+}
+@keyframes float-up {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(0.5); }
+  14% { opacity: 1; transform: translate(-50%, -26px) scale(1.16); }
+  26% { transform: translate(-50%, -34px) scale(1); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -84px) scale(1); }
+}
+@keyframes float-up-still {
+  0% { opacity: 1; transform: translate(-50%, -40px); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -40px); }
+}
+@keyframes burst {
+  from { opacity: 1; transform: translate(-50%, 50%) scale(0.4); }
+  to { opacity: 0; transform: translate(-50%, 50%) scale(1.7); }
+}
+@keyframes stamp {
+  0% { opacity: 0; transform: scale(2.2) rotate(-24deg); }
+  60% { opacity: 1; transform: scale(0.9) rotate(5deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+.wave { animation: wave 1.6s ease-in-out infinite; }
+.blink { animation: blink 4.2s infinite; }
+.twinkle { animation: twinkle 3.4s ease-in-out infinite; }
+.stamp { animation: stamp 0.5s cubic-bezier(0.3, 0.9, 0.4, 1) both; }
+
+/* The band moves on the beat; --beat is set to the song's beat length. */
+.band > * { animation: bob var(--beat, 0.7s) ease-in-out infinite; transform-origin: 50% 100%; }
+.band .tap-left { animation: tap var(--beat, 0.7s) ease-in-out infinite; }
+.band .tap-right { animation: tap var(--beat, 0.7s) ease-in-out infinite reverse; animation-delay: calc(var(--beat, 0.7s) / -2); }
+.band[data-paused='true'] *, .band[data-paused='true'] > * { animation-play-state: paused; }
+
+.feedback { animation: float-up 0.75s ease-out both; }
+.burst { animation: burst 0.42s ease-out both; }
+.drift { animation: drift linear infinite; }
+.rise { animation: rise linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-target { transform: translate(-50%, 50%); }
+  .combo { transform: none; }
+  .wave, .blink, .twinkle, .stamp, .band > *, .band .tap-left, .band .tap-right { animation: none; }
+  .drift, .rise, .burst { display: none; }
+  .feedback { animation: float-up-still 0.95s linear both; }
+}
