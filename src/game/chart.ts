@@ -3,12 +3,12 @@ import type { Song, SongNote } from './songs'
 
 export type Lane = 0 | 1 | 2 | 3
 
-/** Left to right, in the order dance games use: left, down, up, right. */
+/** Left to right, matching the home row under the left hand. */
 export const LANES: { key: string; code: string; color: string }[] = [
   { key: 'A', code: 'KeyA', color: '#f7819f' },
   { key: 'S', code: 'KeyS', color: '#3fb4c4' },
-  { key: 'W', code: 'KeyW', color: '#f5b52e' },
-  { key: 'D', code: 'KeyD', color: '#8dbb4b' },
+  { key: 'D', code: 'KeyD', color: '#f5b52e' },
+  { key: 'F', code: 'KeyF', color: '#8dbb4b' },
 ]
 
 export interface ChartNote {
@@ -23,7 +23,7 @@ export interface ChartNote {
 const HOLD_FROM_BEATS = 2
 const LONGEST_HOLD = 3.5
 const MAX_REPEATS = 2
-/** S and W share a finger, so the second key of a pair always sits under another one. */
+/** The second key of a pair is at least two lanes away, which keeps pairs easy to read. */
 const PAIR_LANE: Record<Lane, Lane> = { 0: 3, 1: 3, 2: 0, 3: 0 }
 
 /**

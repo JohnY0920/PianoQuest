@@ -103,7 +103,7 @@ describe('charts', () => {
       const together = chart.filter((other) => other.beat === note.beat).map((other) => other.lane)
       expect(together.length).toBeLessThanOrEqual(2)
       expect(new Set(together).size).toBe(together.length)
-      expect(together).not.toEqual(expect.arrayContaining([1, 2]))
+      if (together.length === 2) expect(Math.abs(together[0] - together[1])).toBeGreaterThanOrEqual(2)
       const nextHere = chart.slice(index + 1).find((other) => other.lane === note.lane)
       if (nextHere) expect(nextHere.beat - note.beat - note.hold).toBeGreaterThanOrEqual(0.25 - 1e-6)
       // Only one key is ever held, and nothing else needs pressing meanwhile.

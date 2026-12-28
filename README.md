@@ -1,6 +1,6 @@
 # Piano Quest
 
-A kawaii Japanese festival piano game for the browser. It is a four-key rhythm game: notes fall in time with the song, and you hit them with W, A, S and D. "Perfect!", "OK" or "Wrong" floats up, points raise your level, and levels unlock new worlds and instrument buddies who play along with you.
+A kawaii Japanese festival piano game for the browser. It is a four-key rhythm game: notes fall in time with the song, and you hit them with A, S, D and F. "Perfect!", "OK" or "Wrong" floats up, points raise your level, and levels unlock new worlds and instrument buddies who play along with you.
 
 ## Run it
 
@@ -16,7 +16,7 @@ npm run build    # production files in dist/
 
 ## How to play
 
-- Notes fall down four lanes. Press **A**, **S**, **W** or **D** when a note fills the ring in its lane. On a touch screen, tap the four piano keys.
+- Notes fall down four lanes. Press **A**, **S**, **D** or **F** when a note fills the ring in its lane. On a touch screen, tap the four piano keys.
 - Notes with a tail are held. Keep the key down until the tail runs out. Letting go early is Wrong, and letting go late is fine.
 - From Wagashi Town on, some notes come in pairs. Press both keys together.
 - Within 0.08 seconds is Perfect (100 points). Within 0.18 seconds is OK (50 points). A wrong key or a missed note is Wrong (0 points). Holding a note to the end scores another Perfect.
