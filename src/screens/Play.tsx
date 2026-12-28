@@ -1,27 +1,30 @@
 import { cn } from 'cn'
 import { PauseIcon } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Scenery } from '@/components/art/Scenery'
-import { Piano } from '@/components/Piano'
+import { KeyPad } from '@/components/KeyPad'
 import { Band, LevelBar, Particles } from '@/components/shared'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { worldById, type Buddy } from '@/data/worlds'
 import { audio } from '@/game/audio'
-import { emptyTally, Judge, type Judgement, type Tally } from '@/game/judge'
-import { isBlack, layoutKeys } from '@/game/keyboard'
+import { buildChart, LANES, type Lane } from '@/game/chart'
+import { emptyTally, Judge, type Hit, type Judgement, type Tally } from '@/game/judge'
 import { SongPlayer } from '@/game/player'
 import { levelFor } from '@/game/progress'
 import type { Song } from '@/game/songs'
 import { formatPoints } from '@/lib/utils'
 
-const LINE_OFFSET = 34
-const HINT_SECONDS = 0.7
+/** Height of the rings above the bottom of the lanes, in pixels. */
+const LINE_OFFSET = 46
+const BEATS_PER_BAR = 4
 const FEEDBACK: Record<Judgement, { text: string; japanese: string; className: string }> = {
   perfect: { text: 'Perfect!', japanese: 'かんぺき', className: 'text-[#ffd84d]' },
   ok: { text: 'OK', japanese: 'いいね', className: 'text-[#a9ecc0]' },
   wrong: { text: 'Wrong', japanese: 'あれれ', className: 'text-[#d3c8ee]' },
 }
+
+const laneCenter = (lane: number) => `${(lane + 0.5) * 25}%`
 
 interface PlayProps {
   song: Song
@@ -35,66 +38,76 @@ interface PlayProps {
 }
 
 export function Play({ song, band: initialBand, startPoints, firstTime, onFinish, onRestart, onLeave }: PlayProps) {
-  const world = worldById(song.world)
+  const { fallSeconds } = worldById(song.world)
   const [band] = useState(initialBand)
-  const layout = useMemo(() => layoutKeys(song.notes.map((note) => note.midi)), [song])
-  const centers = useMemo(() => new Map(layout.all.map((key) => [key.midi, key.center])), [layout])
+  const chart = useMemo(() => buildChart(song), [song])
+  const bars = useMemo(() => Array.from({ length: Math.ceil(song.lengthBeats / BEATS_PER_BAR) + 1 }, (_, bar) => bar), [song])
 
   const [tally, setTally] = useState<Tally>(emptyTally)
-  const [pops, setPops] = useState<{ id: number; judgement: Judgement; center: number }[]>([])
-  const [nextMidi, setNextMidi] = useState<number>()
+  const [pops, setPops] = useState<{ id: number; judgement: Judgement; lane: number }[]>([])
   const [started, setStarted] = useState(false)
   const [paused, setPaused] = useState(false)
 
   const game = useRef<{ player: SongPlayer; judge: Judge } | null>(null)
   const pausedRef = useRef(false)
   const popId = useRef(0)
-  const lane = useRef<HTMLDivElement>(null)
+  const field = useRef<HTMLDivElement>(null)
   const noteElements = useRef<(HTMLDivElement | null)[]>([])
+  const barElements = useRef<(HTMLDivElement | null)[]>([])
+  const beams = useRef<(HTMLDivElement | null)[]>([])
   const finish = useRef(onFinish)
   useEffect(() => {
     finish.current = onFinish
   }, [onFinish])
 
-  const pop = useCallback((judgement: Judgement, midi: number) => {
-    setPops((current) => [...current, { id: popId.current++, judgement, center: centers.get(midi) ?? 50 }])
-  }, [centers])
+  /** Shows one judgement: the word floats up, and the note changes or disappears. */
+  const show = useCallback(({ judgement, index }: Hit, judge: Judge, lane: number) => {
+    setPops((current) => [...current.filter((pop) => pop.lane !== lane), { id: popId.current++, judgement, lane }])
+    setTally(judge.tally)
+    noteElements.current[index]!.dataset.state = judgement === 'wrong' ? 'missed' : judge.isHolding(index) ? 'holding' : 'hit'
+  }, [])
 
   useEffect(() => {
-    const player = new SongPlayer(song, band.map((buddy) => buddy.id))
+    const player = new SongPlayer(song, chart, band.map((buddy) => buddy.id))
     const judge = new Judge(player.notes)
     game.current = { player, judge }
+    const area = field.current!
     let frame = 0
-    let height = lane.current!.clientHeight
+    let height = area.clientHeight
     const resize = new ResizeObserver(() => {
-      height = lane.current?.clientHeight ?? height
+      height = area.clientHeight
     })
-    resize.observe(lane.current!)
+    resize.observe(area)
 
     const tick = () => {
       frame = requestAnimationFrame(tick)
       if (pausedRef.current) return
       const now = player.now()
-      const missed = judge.sweep(now)
-      for (const index of missed) {
-        pop('wrong', player.notes[index].midi)
-        noteElements.current[index]!.dataset.result = 'wrong'
-      }
-      if (missed.length) setTally(judge.tally)
+      for (const hit of judge.sweep(now)) show(hit, judge, player.notes[hit.index].lane)
 
       const line = height - LINE_OFFSET
-      let next: number | undefined
+      const heightAt = (time: number) => line * (1 - (time - now) / fallSeconds)
       player.notes.forEach((note, index) => {
         const element = noteElements.current[index]
         if (!element) return
-        const until = note.time - now
-        const y = line * (1 - until / world.fallSeconds)
-        const visible = y > -60 && y < height + 60
+        const head = judge.isHolding(index) ? line : heightAt(note.time)
+        const tail = note.end === undefined ? head : Math.min(head, heightAt(note.end))
+        const visible = head > -60 && tail < height + 60
         element.style.visibility = visible ? 'visible' : 'hidden'
-        if (visible) element.style.transform = `translate3d(-50%, ${y.toFixed(1)}px, 0) translateY(-50%)`
-        if (next === undefined && !judge.results[index] && until < HINT_SECONDS) next = note.midi
+        if (!visible) return
+        element.style.transform = `translate3d(-50%, ${head.toFixed(1)}px, 0)`
+        if (note.end !== undefined) element.style.setProperty('--tail', `${(head - tail).toFixed(1)}px`)
       })
-      setNextMidi(next)
+      barElements.current.forEach((element, bar) => {
+        if (!element) return
+        const y = heightAt(player.leadIn + bar * BEATS_PER_BAR * player.secondsPerBeat)
+        element.style.visibility = y > 0 && y < line ? 'visible' : 'hidden'
+        element.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`
+      })
+
+      const beat = (now - player.leadIn) / player.secondsPerBeat
+      const phase = beat - Math.floor(beat)
+      area.style.setProperty('--pulse', beat < -BEATS_PER_BAR ? '0' : ((1 - phase) ** 3).toFixed(3))
       setStarted(now > player.leadIn - 0.4)
 
       if (now >= player.endsAt) {
@@ -109,13 +122,15 @@ export function Play({ song, band: initialBand, startPoints, firstTime, onFinish
       player.stop()
       game.current = null
     }
-  }, [song, band, world.fallSeconds, pop])
+  }, [song, chart, band, fallSeconds, show])
 
   const setPause = useCallback((value: boolean) => {
     pausedRef.current = value
     setPaused(value)
-    if (value) game.current?.player.pause()
-    else game.current?.player.resume()
+    if (value) {
+      game.current?.player.pause()
+      for (const beam of beams.current) delete beam?.dataset.lit
+    } else game.current?.player.resume()
   }, [])
 
   useEffect(() => {
@@ -133,20 +148,28 @@ export function Play({ song, band: initialBand, startPoints, firstTime, onFinish
     }
   }, [setPause])
 
-  const press = useCallback((midi: number) => {
+  const press = useCallback((lane: Lane) => {
     if (!game.current || pausedRef.current) return
     const { player, judge } = game.current
-    const hit = judge.press(midi, player.now())
-    audio.piano(midi, hit?.judgement === 'wrong' ? 0.6 : 1)
-    if (!hit) return
-    if (hit.judgement !== 'wrong') audio.tap(hit.judgement === 'perfect')
-    noteElements.current[hit.index]!.dataset.result = hit.judgement
-    pop(hit.judgement, midi)
-    setTally(judge.tally)
-  }, [pop])
+    beams.current[lane]!.dataset.lit = 'true'
+    const hit = judge.press(lane, player.now())
+    const midi = hit && hit.judgement !== 'wrong' ? chart[hit.index].midi : null
+    if (midi !== null) audio.piano(midi)
+    audio.tap(hit !== null && hit.judgement !== 'wrong')
+    if (hit) show(hit, judge, lane)
+  }, [chart, show])
+
+  const release = useCallback((lane: Lane) => {
+    if (!game.current || pausedRef.current) return
+    const { player, judge } = game.current
+    delete beams.current[lane]!.dataset.lit
+    const hit = judge.release(lane, player.now())
+    if (hit) show(hit, judge, lane)
+  }, [show])
 
   const points = startPoints + tally.points
   const levelsGained = levelFor(points) - levelFor(startPoints)
+  const beatSeconds = 60 / song.bpm
 
   return (
     <main className="relative isolate flex h-dvh min-h-[17rem] flex-col items-center overflow-hidden">
@@ -163,62 +186,107 @@ export function Play({ song, band: initialBand, startPoints, firstTime, onFinish
           <p className="text-right font-heading text-2xl leading-none tabular-nums sm:text-3xl short:order-last" data-testid="points">
             {formatPoints(tally.points)}<span className="ml-1 text-sm">points</span>
           </p>
-          <LevelBar points={points} compact className="col-span-2 short:flex-1" />
-          <p className="min-w-24 text-right font-heading text-sm tabular-nums short:hidden">{tally.combo} in a row</p>
+          <LevelBar points={points} compact className="col-span-3 short:flex-1" />
         </div>
       </header>
 
-      <Band buddies={band} beatSeconds={60 / song.bpm} paused={paused} className="relative z-10 -mb-1.5 h-[clamp(4.25rem,14vh,8rem)] w-full max-w-3xl shrink-0 pt-2 short:hidden" />
+      <Band buddies={band} beatSeconds={beatSeconds} paused={paused} className="relative z-10 -mb-1.5 h-[clamp(4.25rem,12vh,8rem)] w-full max-w-3xl shrink-0 pt-2 lg:hidden short:hidden" />
 
-      <div className="relative flex min-h-0 w-full max-w-3xl flex-1 flex-col px-1.5 short:pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-4">
-        <div ref={lane} className="relative min-h-0 flex-1 rounded-t-2xl border-[3px] border-b-0 border-ink bg-paper/90">
-          <div className="absolute inset-0 overflow-hidden rounded-t-xl">
-            {layout.whites.map((key, index) => (
-              <div key={key.midi} aria-hidden="true" className={cn('absolute inset-y-0', index % 2 && 'bg-blossom/45')} style={{ left: `${(index / layout.whites.length) * 100}%`, width: `${100 / layout.whites.length}%` }} />
-            ))}
-            <div aria-hidden="true" className="rope absolute inset-x-0 h-4" style={{ bottom: LINE_OFFSET - 8 }} />
-            {song.notes.map((note, index) => (
-              <div
-                key={index}
-                ref={(element) => {
-                  noteElements.current[index] = element
-                }}
-                data-note={note.midi}
-                className="invisible absolute top-0 w-[calc(100%/var(--keys)*0.96)] max-w-14 data-[result=ok]:hidden data-[result=perfect]:hidden data-[result=wrong]:opacity-40 data-[result=wrong]:grayscale"
-                style={{ left: `${centers.get(note.midi)}%`, '--keys': layout.whites.length } as CSSProperties}
-              >
-                <NoteFace color={isBlack(note.midi) ? world.noteAlt : world.note} />
+      <div className="flex min-h-0 w-full flex-1 items-end justify-center">
+        <Band buddies={band.slice(0, 2)} beatSeconds={beatSeconds} paused={paused} className="hidden h-[min(11vw,24vh)] min-w-0 flex-1 pb-4 lg:flex short:hidden" />
+
+        <div className="relative flex h-full w-full max-w-md flex-col px-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-0 short:max-w-xl short:pt-1.5">
+          <div ref={field} className="relative min-h-0 flex-1 rounded-t-2xl border-[3px] border-b-0 border-ink bg-[#3a2140]/90 lg:rounded-t-none lg:border-t-0">
+            <div className="absolute inset-0 overflow-hidden rounded-t-xl lg:rounded-none">
+              {LANES.map(({ key, color }, lane) => (
+                <div key={key} aria-hidden="true" className="absolute inset-y-0 w-1/4 border-white/15 not-first:border-l-2" style={{ left: `${lane * 25}%` }}>
+                  <div
+                    ref={(element) => {
+                      beams.current[lane] = element
+                    }}
+                    className="absolute inset-0 opacity-0 transition-opacity duration-150 data-lit:opacity-60 data-lit:duration-0"
+                    style={{ background: `linear-gradient(to top, ${color}, transparent 75%)` }}
+                  />
+                </div>
+              ))}
+              {bars.map((bar) => (
+                <div
+                  key={bar}
+                  aria-hidden="true"
+                  ref={(element) => {
+                    barElements.current[bar] = element
+                  }}
+                  className="invisible absolute inset-x-0 top-0 h-0.5 bg-white/30"
+                />
+              ))}
+              {tally.combo >= 5 && (
+                <div className="combo pointer-events-none absolute inset-x-0 top-[24%] text-center font-heading text-white/85">
+                  <p className="text-6xl leading-none tabular-nums short:text-4xl" data-testid="combo">{tally.combo}</p>
+                  <p className="text-lg">combo</p>
+                </div>
+              )}
+              <div aria-hidden="true" className="rope absolute inset-x-0 h-3.5 opacity-80" style={{ bottom: LINE_OFFSET - 7 }} />
+              {LANES.map(({ key, color }, lane) => (
+                <div
+                  key={key}
+                  aria-hidden="true"
+                  data-ring={lane}
+                  className="ring-target absolute aspect-square w-[19%] max-w-[4.6rem] rounded-full border-[6px] bg-[#3a2140] short:max-w-[3.6rem]"
+                  style={{ left: laneCenter(lane), bottom: LINE_OFFSET, borderColor: color }}
+                />
+              ))}
+              {chart.map((note, index) => (
+                <div
+                  key={index}
+                  ref={(element) => {
+                    noteElements.current[index] = element
+                  }}
+                  data-note={note.lane}
+                  data-hold={note.hold > 0 || undefined}
+                  className="group invisible absolute top-0 aspect-square w-[17%] max-w-16 data-[state=hit]:hidden data-[state=missed]:opacity-35 data-[state=missed]:grayscale short:max-w-[3.1rem]"
+                  style={{ left: laneCenter(note.lane) }}
+                >
+                  {note.hold > 0 && (
+                    <div
+                      className="absolute bottom-full left-1/2 w-[46%] -translate-x-1/2 rounded-t-full border-[3px] border-b-0 border-ink opacity-90 group-data-[state=holding]:brightness-125"
+                      style={{ height: 'var(--tail)', bottom: '100%', backgroundColor: LANES[note.lane].color }}
+                    />
+                  )}
+                  <NoteFace color={LANES[note.lane].color} singing={note.hold > 0} />
+                </div>
+              ))}
+            </div>
+
+            {!started && (
+              <p className="sticker absolute top-1/4 left-1/2 w-max max-w-[92%] -translate-x-1/2 rounded-2xl bg-white px-5 py-3 text-center font-heading text-lg leading-snug">
+                {firstTime ? 'Press A, S, W or D when a note fills its ring. Hold the long ones!' : 'Ready…'}
+              </p>
+            )}
+            {levelsGained > 0 && (
+              <p key={levelsGained} role="status" className="sticker absolute top-3 left-1/2 z-30 -ml-24 w-48 rounded-2xl bg-gold py-2 text-center font-heading text-2xl [animation:stamp_0.5s_both,fade-out_0.4s_2.2s_forwards]">
+                Level up!
+              </p>
+            )}
+            {pops.map(({ id, judgement, lane }) => (
+              <div key={id} aria-hidden="true" className="pointer-events-none absolute z-20" style={{ left: laneCenter(lane), bottom: LINE_OFFSET + 14 }}>
+                <div
+                  data-feedback={judgement}
+                  className={cn('feedback logo absolute bottom-2 text-center text-lg whitespace-nowrap sm:text-2xl', FEEDBACK[judgement].className)}
+                  onAnimationEnd={() => setPops((current) => current.filter((entry) => entry.id !== id))}
+                >
+                  {FEEDBACK[judgement].text}
+                  <span lang="ja" className="block text-[0.5em]">{FEEDBACK[judgement].japanese}</span>
+                </div>
               </div>
+            ))}
+            {pops.filter((entry) => entry.judgement !== 'wrong').map(({ id, judgement, lane }) => (
+              <div key={id} aria-hidden="true" className={cn('burst pointer-events-none absolute size-24 rounded-full border-[8px]', judgement === 'perfect' ? 'border-gold' : 'border-[#7fcf9b]')} style={{ left: laneCenter(lane), bottom: LINE_OFFSET }} />
             ))}
           </div>
-
-          {!started && (
-            <p className="sticker absolute top-1/3 left-1/2 w-max max-w-[90%] -translate-x-1/2 rounded-2xl bg-white px-6 py-3 text-center font-heading text-xl">
-              {firstTime ? 'Press a key when its note reaches the rope' : 'Ready…'}
-            </p>
-          )}
-          {levelsGained > 0 && (
-            <p key={levelsGained} role="status" className="stamp sticker absolute -top-20 short:top-2 left-1/2 z-30 -ml-24 w-48 rounded-2xl bg-gold py-2 text-center font-heading text-2xl [animation:stamp_0.5s_both,fade-out_0.4s_2.2s_forwards]">
-              Level up!
-            </p>
-          )}
-          {pops.map(({ id, judgement, center }) => (
-            <div key={id} aria-hidden="true" className="pointer-events-none absolute z-20" style={{ left: `clamp(3.6rem, ${center}%, calc(100% - 3.6rem))`, bottom: LINE_OFFSET }}>
-              <div
-                data-feedback={judgement}
-                className={cn('feedback logo absolute bottom-2 text-center text-[1.7rem] whitespace-nowrap sm:text-4xl', FEEDBACK[judgement].className)}
-                onAnimationEnd={() => setPops((current) => current.filter((entry) => entry.id !== id))}
-              >
-                {FEEDBACK[judgement].text}
-                <span lang="ja" className="block text-[0.5em]">{FEEDBACK[judgement].japanese}</span>
-              </div>
-            </div>
-          ))}
-          {pops.filter((entry) => entry.judgement !== 'wrong').map(({ id, judgement, center }) => (
-            <div key={id} aria-hidden="true" className={cn('burst pointer-events-none absolute size-20 rounded-full border-[7px]', judgement === 'perfect' ? 'border-gold' : 'border-[#7fcf9b]')} style={{ left: `${center}%`, bottom: LINE_OFFSET }} />
-          ))}
+          <KeyPad onPress={press} onRelease={release} disabled={paused} className="h-[clamp(7rem,20vh,10.5rem)] shrink-0 short:h-[clamp(5rem,28dvh,7rem)]" />
         </div>
-        <Piano layout={layout} onPress={press} nextMidi={nextMidi} disabled={paused} className="h-[clamp(7.5rem,25vh,13rem)] shrink-0 short:h-[clamp(6rem,34dvh,8rem)]" />
+
+        <Band buddies={band.slice(2)} pia={false} beatSeconds={beatSeconds} paused={paused} className="hidden h-[min(11vw,24vh)] min-w-0 flex-1 pb-4 lg:flex short:hidden" />
       </div>
 
       <Dialog open={paused} onOpenChange={(open) => !open && setPause(false)}>
@@ -238,13 +306,15 @@ export function Play({ song, band: initialBand, startPoints, firstTime, onFinish
   )
 }
 
-function NoteFace({ color }: { color: string }) {
+function NoteFace({ color, singing }: { color: string; singing: boolean }) {
   return (
-    <svg viewBox="0 0 60 60" aria-hidden="true" className="block w-full">
+    <svg viewBox="0 0 60 60" aria-hidden="true" className="absolute inset-0 -translate-y-1/2">
       <circle cx="30" cy="30" r="27.500" fill="#fff" stroke="#4a2a3d" strokeWidth="4" />
       <circle cx="30" cy="30" r="20.500" fill={color} />
       <path d="M22 27v3M38 27v3" stroke="#4a2a3d" strokeWidth="5" strokeLinecap="round" />
-      <path d="M26 35q4 4.500 8 0" stroke="#4a2a3d" strokeWidth="3" strokeLinecap="round" fill="none" />
+      {singing
+        ? <ellipse cx="30" cy="38" rx="4.500" ry="5" fill="#4a2a3d" />
+        : <path d="M26 35q4 4.500 8 0" stroke="#4a2a3d" strokeWidth="3" strokeLinecap="round" fill="none" />}
     </svg>
   )
 }

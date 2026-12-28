@@ -6,6 +6,7 @@ import { Scenery } from '@/components/art/Scenery'
 import { LevelBar, Particles } from '@/components/shared'
 import { Button } from '@/components/ui/button'
 import { audio } from '@/game/audio'
+import { accuracyFor } from '@/game/judge'
 import { levelFor, type SongOutcome } from '@/game/progress'
 import type { Song } from '@/game/songs'
 import { formatPoints } from '@/lib/utils'
@@ -74,7 +75,7 @@ export function Results({ song, outcome, nextSong, onReplay, onPlay, onMap }: Re
         </dl>
         <p>
           <strong className="font-heading text-xl font-normal">+{formatPoints(tally.points)} points</strong>
-          <span className="block text-muted-foreground">Longest streak: {tally.maxCombo}{newRecord && '. That’s your best score on this song!'}</span>
+          <span className="block text-muted-foreground">{Math.round(accuracyFor(tally) * 100)}% accuracy, best combo {tally.maxCombo}{newRecord && '. That’s your best score on this song!'}</span>
         </p>
 
         <LevelBar points={shownPoints} className="text-left" />

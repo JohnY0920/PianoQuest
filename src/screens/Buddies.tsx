@@ -32,7 +32,7 @@ export function Buddies({ progress, onToggle, onBack }: BuddiesProps) {
           const switchId = `band-${buddy.id}`
           return (
             <li key={buddy.id} className={cn('sticker flex flex-col rounded-3xl p-4', unlocked ? 'bg-paper' : 'bg-paper/60')}>
-              <div className={cn('grid place-items-center rounded-2xl py-3', unlocked && 'band')} style={{ backgroundColor: `${worldById(buddy.world).note}55` }}>
+              <div className={cn('grid place-items-center rounded-2xl py-3', unlocked && 'band')} style={{ backgroundColor: `${worldById(buddy.world).color}55` }}>
                 <BuddyArt id={buddy.id} className={cn('size-40', !unlocked && 'opacity-50 brightness-0', unlocked && !inBand && '[animation:none]')} />
               </div>
               {unlocked ? (

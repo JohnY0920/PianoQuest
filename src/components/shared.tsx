@@ -41,15 +41,15 @@ export function MuteButton({ muted, onChange }: { muted: boolean; onChange: (mut
   )
 }
 
-/** Pia plus everyone in the band, bouncing on the beat. */
-export function Band({ buddies, beatSeconds, paused = false, className }: { buddies: Buddy[]; beatSeconds?: number; paused?: boolean; className?: string }) {
+/** The band, bouncing on the beat, with Pia the cat out front unless `pia` is off. */
+export function Band({ buddies, pia = true, beatSeconds, paused = false, className }: { buddies: Buddy[]; pia?: boolean; beatSeconds?: number; paused?: boolean; className?: string }) {
   return (
     <div
       className={cn('band flex items-end justify-center', className)}
       data-paused={paused}
       style={beatSeconds ? ({ '--beat': `${beatSeconds}s` } as CSSProperties) : undefined}
     >
-      <Pia className="h-full min-w-0" />
+      {pia && <Pia className="h-full min-w-0" />}
       {buddies.map((buddy) => <BuddyArt key={buddy.id} id={buddy.id} className="h-full min-w-0" />)}
     </div>
   )

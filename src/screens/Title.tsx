@@ -1,14 +1,14 @@
 import { PlayIcon } from 'lucide-react'
 import { Scenery } from '@/components/art/Scenery'
-import { Piano } from '@/components/Piano'
+import { KeyPad } from '@/components/KeyPad'
 import { Band, MuteButton, Particles } from '@/components/shared'
 import { Button } from '@/components/ui/button'
 import { audio } from '@/game/audio'
-import { layoutKeys } from '@/game/keyboard'
+import type { Lane } from '@/game/chart'
 import { bandFor, type Progress } from '@/game/progress'
 
-const TITLE_KEYS = layoutKeys([60, 76])
-const play = (midi: number) => audio.piano(midi)
+const TITLE_NOTES = [64, 69, 71, 76]
+const play = (lane: Lane) => audio.piano(TITLE_NOTES[lane])
 
 interface TitleProps {
   progress: Progress
@@ -44,7 +44,7 @@ export function Title({ progress, onStart, onMute }: TitleProps) {
       <div className="relative w-full max-w-3xl px-3">
         <Band buddies={bandFor(progress)} className="-mb-2 h-[clamp(5.5rem,19vh,10rem)] short:h-[19dvh]" />
         <div className="h-3 rounded-t-xl border-[3px] border-b-0 border-ink bg-primary" />
-        <Piano layout={TITLE_KEYS} onPress={play} className="h-[clamp(6rem,20vh,11rem)] short:h-[26dvh] pb-3" />
+        <KeyPad onPress={play} className="h-[clamp(6rem,20vh,11rem)] short:h-[26dvh] pb-3" />
       </div>
     </main>
   )

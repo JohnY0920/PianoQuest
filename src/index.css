@@ -100,10 +100,18 @@
     line-height: 1;
   }
 
-  /* The rope across the bottom of the lane that notes land on. */
+  /* Festival rope across the bottom of the lanes, behind the rings. */
   .rope {
     background: repeating-linear-gradient(115deg, var(--primary) 0 14px, #fff 14px 28px);
     border-block: 3px solid var(--ink);
+  }
+
+  /* --pulse runs from 1 on each beat down to 0. */
+  .ring-target {
+    transform: translate(-50%, 50%) scale(calc(1 + var(--pulse, 0) * 0.12));
+  }
+  .combo {
+    transform: scale(calc(1 + var(--pulse, 0) * 0.07));
   }
 }
 
@@ -139,7 +147,7 @@
   14% { opacity: 1; transform: translate(-50%, -26px) scale(1.16); }
   26% { transform: translate(-50%, -34px) scale(1); }
   70% { opacity: 1; }
-  100% { opacity: 0; transform: translate(-50%, -118px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -84px) scale(1); }
 }
 @keyframes float-up-still {
   0% { opacity: 1; transform: translate(-50%, -40px); }
@@ -167,12 +175,14 @@
 .band .tap-right { animation: tap var(--beat, 0.7s) ease-in-out infinite reverse; animation-delay: calc(var(--beat, 0.7s) / -2); }
 .band[data-paused='true'] *, .band[data-paused='true'] > * { animation-play-state: paused; }
 
-.feedback { animation: float-up 0.95s ease-out both; }
+.feedback { animation: float-up 0.75s ease-out both; }
 .burst { animation: burst 0.42s ease-out both; }
 .drift { animation: drift linear infinite; }
 .rise { animation: rise linear infinite; }
 
 @media (prefers-reduced-motion: reduce) {
+  .ring-target { transform: translate(-50%, 50%); }
+  .combo { transform: none; }
   .wave, .blink, .twinkle, .stamp, .band > *, .band .tap-left, .band .tap-right { animation: none; }
   .drift, .rise, .burst { display: none; }
   .feedback { animation: float-up-still 0.95s linear both; }

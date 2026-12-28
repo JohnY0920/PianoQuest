@@ -1,6 +1,7 @@
 import type { BuddyId } from '@/data/worlds'
 import { arrange, type BandEvent } from './arrange'
 import { audio } from './audio'
+import type { ChartNote } from './chart'
 import type { TimedNote } from './judge'
 import type { Song } from './songs'
 
@@ -30,12 +31,16 @@ export class SongPlayer {
   private smoothedAt = performance.now()
   private stopped = false
 
-  constructor(song: Song, band: readonly BuddyId[]) {
+  constructor(song: Song, chart: readonly ChartNote[], band: readonly BuddyId[]) {
     this.ctx = audio.start()
     this.bus = audio.createBus()
     this.secondsPerBeat = 60 / song.bpm
     this.leadIn = SETTLE_SECONDS + COUNT_IN_BEATS * this.secondsPerBeat
-    this.notes = song.notes.map((note) => ({ time: this.toSeconds(note.beat), midi: note.midi }))
+    this.notes = chart.map(({ beat, lane, hold }) => ({
+      time: this.toSeconds(beat),
+      lane,
+      ...(hold > 0 && { end: this.toSeconds(beat + hold) }),
+    }))
     this.endsAt = this.toSeconds(song.lengthBeats) + RING_OUT_SECONDS
     this.events = arrange(song, band)
     this.origin = this.ctx.currentTime
