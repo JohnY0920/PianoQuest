@@ -149,28 +149,28 @@ export function Play({ song, band: initialBand, startPoints, firstTime, onFinish
   const levelsGained = levelFor(points) - levelFor(startPoints)
 
   return (
-    <main className="relative isolate flex h-dvh min-h-[30rem] flex-col items-center overflow-hidden">
+    <main className="relative isolate flex h-dvh min-h-[17rem] flex-col items-center overflow-hidden">
       <Scenery world={song.world} className="absolute inset-0 -z-10 size-full" />
       <Particles world={song.world} />
 
       <header className="relative z-20 w-full border-b-[3px] border-ink bg-paper">
-        <div className="mx-auto grid max-w-4xl grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-1.5 px-3 py-2.5">
+        <div className="mx-auto grid max-w-4xl grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-1.5 px-3 py-2.5 short:flex short:py-1">
           <Button variant="secondary" size="icon" aria-label="Pause" onClick={() => setPause(true)}><PauseIcon className="fill-current" /></Button>
           <h1 className="min-w-0 font-heading text-base leading-tight sm:text-xl">
             {song.title}
             <span lang="ja" className="block text-sm text-primary sm:ml-2 sm:inline sm:text-base">{song.japanese}</span>
           </h1>
-          <p className="text-right font-heading text-2xl leading-none tabular-nums sm:text-3xl" data-testid="points">
+          <p className="text-right font-heading text-2xl leading-none tabular-nums sm:text-3xl short:order-last" data-testid="points">
             {formatPoints(tally.points)}<span className="ml-1 text-sm">points</span>
           </p>
-          <LevelBar points={points} compact className="col-span-2" />
-          <p className="min-w-24 text-right font-heading text-sm tabular-nums">{tally.combo} in a row</p>
+          <LevelBar points={points} compact className="col-span-2 short:flex-1" />
+          <p className="min-w-24 text-right font-heading text-sm tabular-nums short:hidden">{tally.combo} in a row</p>
         </div>
       </header>
 
-      <Band buddies={band} beatSeconds={60 / song.bpm} paused={paused} className="relative z-10 -mb-1.5 h-[clamp(4.25rem,14vh,8rem)] w-full max-w-3xl shrink-0 pt-2" />
+      <Band buddies={band} beatSeconds={60 / song.bpm} paused={paused} className="relative z-10 -mb-1.5 h-[clamp(4.25rem,14vh,8rem)] w-full max-w-3xl shrink-0 pt-2 short:hidden" />
 
-      <div className="relative flex min-h-0 w-full max-w-3xl flex-1 flex-col px-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-4">
+      <div className="relative flex min-h-0 w-full max-w-3xl flex-1 flex-col px-1.5 short:pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-4">
         <div ref={lane} className="relative min-h-0 flex-1 rounded-t-2xl border-[3px] border-b-0 border-ink bg-paper/90">
           <div className="absolute inset-0 overflow-hidden rounded-t-xl">
             {layout.whites.map((key, index) => (
@@ -198,7 +198,7 @@ export function Play({ song, band: initialBand, startPoints, firstTime, onFinish
             </p>
           )}
           {levelsGained > 0 && (
-            <p key={levelsGained} role="status" className="stamp sticker absolute -top-20 left-1/2 z-30 -ml-24 w-48 rounded-2xl bg-gold py-2 text-center font-heading text-2xl [animation:stamp_0.5s_both,fade-out_0.4s_2.2s_forwards]">
+            <p key={levelsGained} role="status" className="stamp sticker absolute -top-20 short:top-2 left-1/2 z-30 -ml-24 w-48 rounded-2xl bg-gold py-2 text-center font-heading text-2xl [animation:stamp_0.5s_both,fade-out_0.4s_2.2s_forwards]">
               Level up!
             </p>
           )}
@@ -218,7 +218,7 @@ export function Play({ song, band: initialBand, startPoints, firstTime, onFinish
             <div key={id} aria-hidden="true" className={cn('burst pointer-events-none absolute size-20 rounded-full border-[7px]', judgement === 'perfect' ? 'border-gold' : 'border-[#7fcf9b]')} style={{ left: `${center}%`, bottom: LINE_OFFSET }} />
           ))}
         </div>
-        <Piano layout={layout} onPress={press} nextMidi={nextMidi} disabled={paused} className="h-[clamp(7.5rem,25vh,13rem)] shrink-0" />
+        <Piano layout={layout} onPress={press} nextMidi={nextMidi} disabled={paused} className="h-[clamp(7.5rem,25vh,13rem)] shrink-0 short:h-[clamp(6rem,34dvh,8rem)]" />
       </div>
 
       <Dialog open={paused} onOpenChange={(open) => !open && setPause(false)}>

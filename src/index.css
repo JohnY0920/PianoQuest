@@ -5,6 +5,9 @@
 @import "@fontsource/m-plus-rounded-1c/500.css";
 @import "@fontsource/m-plus-rounded-1c/800.css";
 
+/* Phones held sideways. */
+@custom-variant short (@media (max-height: 500px));
+
 @theme inline {
   --font-sans: 'M PLUS Rounded 1c', ui-rounded, system-ui, sans-serif;
   --font-heading: 'Mochiy Pop One', 'M PLUS Rounded 1c', ui-rounded, sans-serif;
