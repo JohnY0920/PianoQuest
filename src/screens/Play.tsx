@@ -2,21 +2,22 @@ import { cn } from 'cn'
 import { PauseIcon } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Scenery } from '@/components/art/Scenery'
+import { FallingNotes } from '@/components/FallingNotes'
 import { KeyPad } from '@/components/KeyPad'
 import { Band, LevelBar, Particles } from '@/components/shared'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { worldById, type Buddy } from '@/data/worlds'
 import { audio } from '@/game/audio'
-import { buildChart, LANES, lanesIn, LEFT_HAND_KEYS, type Lane } from '@/game/chart'
+import { buildChart, lanesIn, LEFT_HAND_KEYS, type Lane } from '@/game/chart'
 import { emptyTally, Judge, type Hit, type Judgement, type Tally } from '@/game/judge'
-import { SongPlayer } from '@/game/player'
+import { SongPlayer, timeNotes, timingFor } from '@/game/player'
 import { levelFor } from '@/game/progress'
 import type { Song } from '@/game/songs'
 import { formatPoints } from '@/lib/utils'
 
-/** Height of the rings above the bottom of the lanes, in pixels. */
-const LINE_OFFSET = 46
+/** Height of the rope the blocks land on, in pixels. */
+const ROPE = 14
 const BEATS_PER_BAR = 4
 const FEEDBACK: Record<Judgement, { text: string; japanese: string; className: string }> = {
   perfect: { text: 'Perfect!', japanese: 'かんぺき', className: 'text-[#ffd84d]' },
@@ -26,6 +27,10 @@ const FEEDBACK: Record<Judgement, { text: string; japanese: string; className: s
 
 const laneCenter = (lane: number, keys: number) => `${((lane + 0.5) / keys) * 100}%`
 const FIELD_WIDTH = { 4: 'max-w-md short:max-w-xl', 6: 'max-w-xl short:max-w-2xl', 8: 'max-w-[44rem] short:max-w-3xl' }
+
+function markBlock(sheet: HTMLElement, index: number, state: 'hit' | 'holding' | 'missed') {
+  sheet.querySelector<HTMLElement>(`[data-index="${index}"]`)!.dataset.state = state
+}
 
 interface PlayProps {
   song: Song
@@ -45,7 +50,14 @@ export function Play({ song, band: initialBand, startPoints, hint, onFinish, onR
   const lanes = lanesIn(world)
   const [band] = useState(initialBand)
   const chart = useMemo(() => buildChart(song), [song])
-  const bars = useMemo(() => Array.from({ length: Math.ceil(song.lengthBeats / BEATS_PER_BAR) + 1 }, (_, bar) => bar), [song])
+  const timing = useMemo(() => timingFor(song), [song])
+  const notes = useMemo(() => timeNotes(chart, timing), [chart, timing])
+  const bars = useMemo(
+    () => Array.from({ length: Math.ceil(song.lengthBeats / BEATS_PER_BAR) + 1 }, (_, bar) => timing.toSeconds(bar * BEATS_PER_BAR)),
+    [song, timing],
+  )
+  const leftBand = useMemo(() => band.slice(0, 2), [band])
+  const rightBand = useMemo(() => band.slice(2), [band])
 
   const [tally, setTally] = useState<Tally>(emptyTally)
   const [pops, setPops] = useState<{ id: number; judgement: Judgement; lane: number }[]>([])
@@ -55,66 +67,43 @@ export function Play({ song, band: initialBand, startPoints, hint, onFinish, onR
   const game = useRef<{ player: SongPlayer; judge: Judge } | null>(null)
   const pausedRef = useRef(false)
   const popId = useRef(0)
-  const field = useRef<HTMLDivElement>(null)
-  const noteElements = useRef<(HTMLDivElement | null)[]>([])
-  const barElements = useRef<(HTMLDivElement | null)[]>([])
+  const sheet = useRef<HTMLDivElement>(null)
+  const rope = useRef<HTMLDivElement>(null)
+  const combo = useRef<HTMLDivElement>(null)
   const beams = useRef<(HTMLDivElement | null)[]>([])
   const finish = useRef(onFinish)
   useEffect(() => {
     finish.current = onFinish
   }, [onFinish])
 
-  /** Shows one judgement: the word floats up, and the note changes or disappears. */
+  /** Shows one judgement: the word floats up, and the note lights up or fades. */
   const show = useCallback(({ judgement, index }: Hit, judge: Judge, lane: number) => {
     setPops((current) => [...current.filter((pop) => pop.lane !== lane), { id: popId.current++, judgement, lane }])
     setTally(judge.tally)
-    noteElements.current[index]!.dataset.state = judgement === 'wrong' ? 'missed' : judge.isHolding(index) ? 'holding' : 'hit'
-  }, [])
+    markBlock(sheet.current!, index, judgement === 'wrong' ? 'missed' : judge.isHolding(index) ? 'holding' : 'hit')
+  }, [setPops])
 
   useEffect(() => {
-    const player = new SongPlayer(song, chart, band.map((buddy) => buddy.id))
-    const judge = new Judge(player.notes)
+    const player = new SongPlayer(song, band.map((buddy) => buddy.id))
+    const judge = new Judge(notes)
     game.current = { player, judge }
-    const area = field.current!
     let frame = 0
-    let height = area.clientHeight
-    const resize = new ResizeObserver(() => {
-      height = area.clientHeight
-    })
-    resize.observe(area)
 
-    const tick = () => {
+    const tick = (frameTime: number) => {
       frame = requestAnimationFrame(tick)
       if (pausedRef.current) return
-      const now = player.now()
-      for (const hit of judge.sweep(now)) show(hit, judge, player.notes[hit.index].lane)
+      const now = player.now(frameTime)
+      for (const hit of judge.sweep(now)) show(hit, judge, notes[hit.index].lane)
 
-      const line = height - LINE_OFFSET
-      const heightAt = (time: number) => line * (1 - (time - now) / fallSeconds)
-      player.notes.forEach((note, index) => {
-        const element = noteElements.current[index]
-        if (!element) return
-        const head = judge.isHolding(index) ? line : heightAt(note.time)
-        const tail = note.end === undefined ? head : Math.min(head, heightAt(note.end))
-        const visible = head > -60 && tail < height + 60
-        element.style.visibility = visible ? 'visible' : 'hidden'
-        if (!visible) return
-        element.style.transform = `translate3d(-50%, ${head.toFixed(1)}px, 0)`
-        if (note.end !== undefined) element.style.setProperty('--tail', `${(head - tail).toFixed(1)}px`)
-      })
-      barElements.current.forEach((element, bar) => {
-        if (!element) return
-        const y = heightAt(player.leadIn + bar * BEATS_PER_BAR * player.secondsPerBeat)
-        element.style.visibility = y > 0 && y < line ? 'visible' : 'hidden'
-        element.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`
-      })
+      sheet.current!.style.transform = `translate3d(0, ${((now / timing.endsAt) * 100).toFixed(4)}%, 0)`
 
-      const beat = (now - player.leadIn) / player.secondsPerBeat
-      const phase = beat - Math.floor(beat)
-      area.style.setProperty('--pulse', beat < -BEATS_PER_BAR ? '0' : ((1 - phase) ** 3).toFixed(3))
-      setStarted(now > player.leadIn - 0.4)
+      const beat = (now - timing.leadIn) / timing.secondsPerBeat
+      const pulse = beat < -BEATS_PER_BAR ? 0 : (1 - (beat - Math.floor(beat))) ** 3
+      rope.current!.style.transform = `scaleY(${(1 + pulse * 0.5).toFixed(3)})`
+      if (combo.current) combo.current.style.transform = `scale(${(1 + pulse * 0.07).toFixed(3)})`
+      setStarted(now > timing.leadIn - 0.4)
 
-      if (now >= player.endsAt) {
+      if (now >= timing.endsAt) {
         cancelAnimationFrame(frame)
         finish.current(judge.tally)
       }
@@ -122,11 +111,10 @@ export function Play({ song, band: initialBand, startPoints, hint, onFinish, onR
     frame = requestAnimationFrame(tick)
     return () => {
       cancelAnimationFrame(frame)
-      resize.disconnect()
       player.stop()
       game.current = null
     }
-  }, [song, chart, band, fallSeconds, show])
+  }, [song, notes, timing, band, show])
 
   const setPause = useCallback((value: boolean) => {
     pausedRef.current = value
@@ -197,11 +185,11 @@ export function Play({ song, band: initialBand, startPoints, hint, onFinish, onR
       <Band buddies={band} beatSeconds={beatSeconds} paused={paused} className="relative z-10 -mb-1.5 h-[clamp(4.25rem,12vh,8rem)] w-full max-w-3xl shrink-0 pt-2 lg:hidden short:hidden" />
 
       <div className="flex min-h-0 w-full flex-1 items-end justify-center">
-        <Band buddies={band.slice(0, 2)} beatSeconds={beatSeconds} paused={paused} className="hidden h-[min(11vw,24vh)] min-w-0 flex-1 pb-4 lg:flex short:hidden" />
+        <Band buddies={leftBand} beatSeconds={beatSeconds} paused={paused} className="hidden h-[min(11vw,24vh)] min-w-0 flex-1 pb-4 lg:flex short:hidden" />
 
         <div className={cn('relative flex h-full w-full flex-col px-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-0 short:pt-1.5', FIELD_WIDTH[keys])}>
-          <div ref={field} className="relative min-h-0 flex-1 rounded-t-2xl border-[3px] border-b-0 border-ink bg-[#3a2140]/90 lg:rounded-t-none lg:border-t-0">
-            <div className="absolute inset-0 overflow-hidden rounded-t-xl lg:rounded-none">
+          <div className="relative min-h-0 flex-1 rounded-t-2xl border-[3px] border-b-0 border-ink bg-[#3a2140]/90 lg:rounded-t-none lg:border-t-0">
+            <div className="@container-[size] absolute inset-0 overflow-hidden rounded-t-xl lg:rounded-none">
               {lanes.map(({ key, color }, lane) => (
                 <div key={key} aria-hidden="true" className={cn('absolute inset-y-0', lane === LEFT_HAND_KEYS ? 'border-l-4 border-white/40' : 'border-white/15 not-first:border-l-2')} style={{ left: `${(lane / keys) * 100}%`, width: `${100 / keys}%` }}>
                   <div
@@ -213,52 +201,14 @@ export function Play({ song, band: initialBand, startPoints, hint, onFinish, onR
                   />
                 </div>
               ))}
-              {bars.map((bar) => (
-                <div
-                  key={bar}
-                  aria-hidden="true"
-                  ref={(element) => {
-                    barElements.current[bar] = element
-                  }}
-                  className="invisible absolute inset-x-0 top-0 h-0.5 bg-white/30"
-                />
-              ))}
               {tally.combo >= 5 && (
-                <div className="combo pointer-events-none absolute inset-x-0 top-[24%] text-center font-heading text-white/85">
+                <div ref={combo} className="combo pointer-events-none absolute inset-x-0 top-[24%] text-center font-heading text-white/85">
                   <p className="text-6xl leading-none tabular-nums short:text-4xl" data-testid="combo">{tally.combo}</p>
                   <p className="text-lg">combo</p>
                 </div>
               )}
-              <div aria-hidden="true" className="rope absolute inset-x-0 h-3.5 opacity-80" style={{ bottom: LINE_OFFSET - 7 }} />
-              {lanes.map(({ key, color }, lane) => (
-                <div
-                  key={key}
-                  aria-hidden="true"
-                  data-ring={lane}
-                  className="ring-target absolute aspect-square max-w-[4.6rem] rounded-full border-[5px] sm:border-[6px] bg-[#3a2140] short:max-w-[3.6rem]"
-                  style={{ left: laneCenter(lane, keys), width: `${78 / keys}%`, bottom: LINE_OFFSET, borderColor: color }}
-                />
-              ))}
-              {chart.map((note, index) => (
-                <div
-                  key={index}
-                  ref={(element) => {
-                    noteElements.current[index] = element
-                  }}
-                  data-note={note.lane}
-                  data-hold={note.hold > 0 || undefined}
-                  className="group invisible absolute top-0 aspect-square max-w-16 data-[state=hit]:hidden data-[state=missed]:opacity-35 data-[state=missed]:grayscale short:max-w-[3.1rem]"
-                  style={{ left: laneCenter(note.lane, keys), width: `${70 / keys}%` }}
-                >
-                  {note.hold > 0 && (
-                    <div
-                      className="absolute bottom-full left-1/2 w-[46%] -translate-x-1/2 rounded-t-full border-[3px] border-b-0 border-ink opacity-90 group-data-[state=holding]:brightness-125"
-                      style={{ height: 'var(--tail)', bottom: '100%', backgroundColor: LANES[note.lane].color }}
-                    />
-                  )}
-                  <NoteFace color={LANES[note.lane].color} singing={note.hold > 0} />
-                </div>
-              ))}
+              <FallingNotes ref={sheet} notes={notes} bars={bars} keys={keys} duration={timing.endsAt} fallSeconds={fallSeconds} floor={ROPE} />
+              <div ref={rope} aria-hidden="true" data-rope className="rope absolute inset-x-0 bottom-0" style={{ height: ROPE }} />
             </div>
 
             {!started && (
@@ -272,7 +222,7 @@ export function Play({ song, band: initialBand, startPoints, hint, onFinish, onR
               </p>
             )}
             {pops.map(({ id, judgement, lane }) => (
-              <div key={id} aria-hidden="true" className="pointer-events-none absolute z-20" style={{ left: `clamp(2.5rem, ${laneCenter(lane, keys)}, 100% - 2.5rem)`, bottom: LINE_OFFSET + 14 }}>
+              <div key={id} aria-hidden="true" className="pointer-events-none absolute z-20" style={{ left: `clamp(2.5rem, ${laneCenter(lane, keys)}, 100% - 2.5rem)`, bottom: ROPE + 14 }}>
                 <div
                   data-feedback={judgement}
                   className={cn('feedback logo absolute bottom-2 text-center text-lg whitespace-nowrap sm:text-2xl', FEEDBACK[judgement].className)}
@@ -284,13 +234,13 @@ export function Play({ song, band: initialBand, startPoints, hint, onFinish, onR
               </div>
             ))}
             {pops.filter((entry) => entry.judgement !== 'wrong').map(({ id, judgement, lane }) => (
-              <div key={id} aria-hidden="true" className={cn('burst pointer-events-none absolute size-24 rounded-full border-[8px]', judgement === 'perfect' ? 'border-gold' : 'border-[#7fcf9b]')} style={{ left: laneCenter(lane, keys), bottom: LINE_OFFSET }} />
+              <div key={id} aria-hidden="true" className={cn('burst pointer-events-none absolute size-24 rounded-full border-[8px]', judgement === 'perfect' ? 'border-gold' : 'border-[#7fcf9b]')} style={{ left: laneCenter(lane, keys), bottom: ROPE }} />
             ))}
           </div>
           <KeyPad keys={keys} onPress={press} onRelease={release} disabled={paused} className="h-[clamp(7rem,20vh,10.5rem)] shrink-0 short:h-[clamp(5rem,28dvh,7rem)]" />
         </div>
 
-        <Band buddies={band.slice(2)} pia={false} beatSeconds={beatSeconds} paused={paused} className="hidden h-[min(11vw,24vh)] min-w-0 flex-1 pb-4 lg:flex short:hidden" />
+        <Band buddies={rightBand} pia={false} beatSeconds={beatSeconds} paused={paused} className="hidden h-[min(11vw,24vh)] min-w-0 flex-1 pb-4 lg:flex short:hidden" />
       </div>
 
       <Dialog open={paused} onOpenChange={(open) => !open && setPause(false)}>
@@ -307,18 +257,5 @@ export function Play({ song, band: initialBand, startPoints, hint, onFinish, onR
         </DialogContent>
       </Dialog>
     </main>
-  )
-}
-
-function NoteFace({ color, singing }: { color: string; singing: boolean }) {
-  return (
-    <svg viewBox="0 0 60 60" aria-hidden="true" className="absolute inset-0 -translate-y-1/2">
-      <circle cx="30" cy="30" r="27.500" fill="#fff" stroke="#4a2a3d" strokeWidth="4" />
-      <circle cx="30" cy="30" r="20.500" fill={color} />
-      <path d="M22 27v3M38 27v3" stroke="#4a2a3d" strokeWidth="5" strokeLinecap="round" />
-      {singing
-        ? <ellipse cx="30" cy="38" rx="4.500" ry="5" fill="#4a2a3d" />
-        : <path d="M26 35q4 4.500 8 0" stroke="#4a2a3d" strokeWidth="3" strokeLinecap="round" fill="none" />}
-    </svg>
   )
 }

@@ -16,8 +16,8 @@ npm run build    # production files in dist/
 
 ## How to play
 
-- Each lane has its own key. Press it when a note fills the ring in that lane. The first two worlds use **A S D F**, Wagashi Town adds **J K**, and the last two worlds add **L ;**. On a touch screen, tap the piano keys.
-- Notes with a tail are held. Keep the key down until the tail runs out. Letting go early is Wrong, and letting go late is fine.
+- Each lane has its own key. Press it when a block in that lane lands on the rope above the piano. The first two worlds use **A S D F**, Wagashi Town adds **J K**, and the last two worlds add **L ;**. On a touch screen, tap the piano keys.
+- Squares are quick notes. Long blocks are held: keep the key down until the whole block has slid into the piano. Letting go early is Wrong, and letting go late is fine.
 - From Wagashi Town on, some notes come in pairs. Press both keys together, one with each hand.
 - Within 0.08 seconds is Perfect (100 points). Within 0.18 seconds is OK (50 points). A wrong key or a missed note is Wrong (0 points). Holding a note to the end scores another Perfect.
 - Later worlds fall faster and add more drum notes between the notes of the tune.
