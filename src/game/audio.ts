@@ -21,7 +21,10 @@ export class AudioEngine {
       const limiter = ctx.createDynamicsCompressor()
       limiter.threshold.value = -14
       limiter.ratio.value = 5
-      limiter.connect(ctx.destination)
+      // The compressor adds make-up gain, which clips when the whole band plays.
+      const output = ctx.createGain()
+      output.gain.value = 0.62
+      limiter.connect(output).connect(ctx.destination)
       this.master = ctx.createGain()
       this.master.gain.value = this.muted ? 0 : 0.8
       this.master.connect(limiter)
