@@ -17,14 +17,12 @@ type Screen =
   | { name: 'play'; song: Song; attempt: number }
   | { name: 'results'; song: Song; outcome: SongOutcome }
 
-const list = (keys: string[], type: 'conjunction' | 'disjunction') => new Intl.ListFormat('en-GB', { type }).format(keys)
-
 /** Explains the controls before a player's first song, and again whenever a song brings new keys. */
 function hintFor(song: Song, { best }: Progress) {
   const names = LANES.slice(0, worldById(song.world).keys).map((lane) => lane.key)
   const known = Math.max(0, ...SONGS.filter(({ id }) => best[id]).map(({ world }) => worldById(world).keys))
-  if (known === 0) return `Press ${list(names, 'disjunction')} when a note fills its ring. Hold the long ones!`
-  return names.length > known ? `New keys! Your right hand plays ${list(names.slice(4), 'conjunction')}.` : null
+  if (known === 0) return `Press ${new Intl.ListFormat('en-GB', { type: 'disjunction' }).format(names)} when a note fills its ring. Hold the long ones!`
+  return names.length > known ? `New keys for your right hand: ${names.slice(4).join(' ')}` : null
 }
 
 export default function App() {
