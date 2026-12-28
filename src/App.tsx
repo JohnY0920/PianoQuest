@@ -48,6 +48,7 @@ export default function App() {
 
   const setMuted = (muted: boolean) => update({ ...progress, muted })
   const openMap = () => setScreen({ name: 'map' })
+  const openHome = () => setScreen({ name: 'title' })
   const play = (song: Song) => {
     // Browsers only allow sound to begin inside a click, so wake it here rather than in the next screen.
     audio.start()
@@ -69,13 +70,13 @@ export default function App() {
       return (
         <WorldMap
           progress={progress} world={world} saveFailed={saveFailed} onWorld={setWorld} onPlay={play} onMute={setMuted}
-          onBuddies={() => setScreen({ name: 'buddies', from: 'map' })} onTitle={() => setScreen({ name: 'title' })}
+          onBuddies={() => setScreen({ name: 'buddies', from: 'map' })} onHome={openHome}
         />
       )
     case 'buddies':
       return (
         <Buddies
-          progress={progress} backTo={screen.from === 'title' ? 'Menu' : 'Worlds'} onBack={() => setScreen({ name: screen.from })}
+          progress={progress} backTo={screen.from === 'title' ? 'Home screen' : 'Worlds'} onBack={() => setScreen({ name: screen.from })}
           onToggle={(id, inBand) => update({
             ...progress,
             resting: inBand ? progress.resting.filter((resting) => resting !== id) : [...progress.resting, id],
@@ -88,7 +89,7 @@ export default function App() {
         <Play
           key={`${song.id}-${attempt}`} song={song} band={bandFor(progress)} startPoints={progress.points}
           hint={hintFor(song, progress)}
-          onFinish={(tally) => finish(song, tally)} onRestart={() => play(song)} onLeave={openMap}
+          onFinish={(tally) => finish(song, tally)} onRestart={() => play(song)} onLeave={openMap} onHome={openHome}
         />
       )
     }
@@ -96,7 +97,7 @@ export default function App() {
       const { song, outcome } = screen
       const candidate = SONGS[SONGS.indexOf(song) + 1]
       const nextSong = candidate && isWorldUnlocked(worldById(candidate.world), progress.points) ? candidate : undefined
-      return <Results song={song} outcome={outcome} nextSong={nextSong} onReplay={() => play(song)} onPlay={play} onMap={openMap} />
+      return <Results song={song} outcome={outcome} nextSong={nextSong} onReplay={() => play(song)} onPlay={play} onMap={openMap} onHome={openHome} />
     }
   }
 }

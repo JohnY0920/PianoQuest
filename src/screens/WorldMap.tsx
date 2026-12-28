@@ -1,5 +1,5 @@
 import { cn } from 'cn'
-import { LockIcon, PlayIcon, UsersRoundIcon } from 'lucide-react'
+import { HomeIcon, LockIcon, PlayIcon, UsersRoundIcon } from 'lucide-react'
 import { useState } from 'react'
 import { BuddyArt } from '@/components/art/Characters'
 import { Scenery } from '@/components/art/Scenery'
@@ -17,20 +17,20 @@ interface WorldMapProps {
   onWorld: (world: WorldId) => void
   onPlay: (song: Song) => void
   onBuddies: () => void
-  onTitle: () => void
+  onHome: () => void
   onMute: (muted: boolean) => void
 }
 
-export function WorldMap({ progress, world: selected, saveFailed, onWorld, onPlay, onBuddies, onTitle, onMute }: WorldMapProps) {
+export function WorldMap({ progress, world: selected, saveFailed, onWorld, onPlay, onBuddies, onHome, onMute }: WorldMapProps) {
   return (
     <main className="flex min-h-dvh flex-col gap-4 bg-paper p-3 pb-6 sm:p-5 lg:h-dvh lg:min-h-[38rem]">
-      <header className="flex flex-wrap items-center gap-x-3 gap-y-3 sm:gap-x-5">
-        <button onClick={onTitle} className="rounded-lg font-heading text-xl text-primary sm:text-2xl outline-none focus-visible:ring-4 focus-visible:ring-ring">
-          Piano Quest
-        </button>
+      <header className="flex flex-wrap items-center gap-x-2 gap-y-3 sm:gap-x-5">
+        <Button variant="secondary" onClick={onHome}><HomeIcon /> Home screen</Button>
         <LevelBar points={progress.points} className="order-last w-full sm:order-none sm:w-auto sm:max-w-md sm:flex-1" />
         <div className="ml-auto flex gap-2">
-          <Button variant="secondary" onClick={onBuddies}><UsersRoundIcon /> Buddies</Button>
+          <Button variant="secondary" onClick={onBuddies} className="max-sm:px-3">
+            <UsersRoundIcon /> <span className="max-sm:sr-only">Buddies</span>
+          </Button>
           <MuteButton muted={progress.muted} onChange={onMute} />
         </div>
       </header>

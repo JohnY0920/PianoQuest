@@ -42,9 +42,10 @@ interface PlayProps {
   onFinish: (tally: Tally) => void
   onRestart: () => void
   onLeave: () => void
+  onHome: () => void
 }
 
-export function Play({ song, band: initialBand, startPoints, hint, onFinish, onRestart, onLeave }: PlayProps) {
+export function Play({ song, band: initialBand, startPoints, hint, onFinish, onRestart, onLeave, onHome }: PlayProps) {
   const world = worldById(song.world)
   const { fallSeconds, keys } = world
   const lanes = lanesIn(world)
@@ -253,6 +254,7 @@ export function Play({ song, band: initialBand, startPoints, hint, onFinish, onR
             <Button onClick={() => setPause(false)}>Keep playing</Button>
             <Button variant="secondary" onClick={onRestart}>Start the song again</Button>
             <Button variant="secondary" onClick={onLeave}>Leave song</Button>
+            <Button variant="secondary" onClick={onHome}>Home screen</Button>
           </div>
         </DialogContent>
       </Dialog>

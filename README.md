@@ -23,8 +23,8 @@ npm run build    # production files in dist/
 - Later worlds fall faster and add more drum notes between the notes of the tune.
 - You can't fail a song. 80% of the possible points earns 3 stars, and 50% earns 2.
 - Level 2 takes 2,000 points, and each level after that takes 500 more than the one before.
-- Esc pauses.
-- **Buddies** on the main menu shows the buddies you have met and the ones still unknown.
+- Esc pauses. **Home screen** is in the pause menu, on the world map and after each song.
+- **Buddies** on the home screen shows the buddies you have met and the ones still unknown.
 
 | World | Opens at | Keys | Songs | Buddy | Joins at |
 | --- | --- | --- | --- | --- | --- |
