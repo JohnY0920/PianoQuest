@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from 'react'
+import { memo, useId, type ReactNode } from 'react'
 import type { WorldId } from '@/data/worlds'
 
 /*
@@ -209,7 +209,7 @@ const SCENES: Record<WorldId, { sky: [string, string]; Scene: () => ReactNode }>
   space: { sky: ['#231d57', '#5a4aa8'], Scene: Space },
 }
 
-export function Scenery({ world, className }: { world: WorldId; className?: string }) {
+export const Scenery = memo(function Scenery({ world, className }: { world: WorldId; className?: string }) {
   const sky = useId()
   const { sky: [top, bottom], Scene } = SCENES[world]
   return (
@@ -223,4 +223,4 @@ export function Scenery({ world, className }: { world: WorldId; className?: stri
       <Scene />
     </svg>
   )
-}
+})

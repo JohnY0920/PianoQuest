@@ -1,6 +1,6 @@
 import { cn } from 'cn'
 import { StarIcon, Volume2Icon, VolumeXIcon } from 'lucide-react'
-import { useState, type CSSProperties } from 'react'
+import { memo, useState, type CSSProperties } from 'react'
 import { BuddyArt, Pia } from '@/components/art/Characters'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
@@ -42,7 +42,7 @@ export function MuteButton({ muted, onChange }: { muted: boolean; onChange: (mut
 }
 
 /** The band, bouncing on the beat, with Pia the cat out front unless `pia` is off. */
-export function Band({ buddies, pia = true, beatSeconds, paused = false, className }: { buddies: Buddy[]; pia?: boolean; beatSeconds?: number; paused?: boolean; className?: string }) {
+export const Band = memo(function Band({ buddies, pia = true, beatSeconds, paused = false, className }: { buddies: Buddy[]; pia?: boolean; beatSeconds?: number; paused?: boolean; className?: string }) {
   return (
     <div
       className={cn('band flex items-end justify-center', className)}
@@ -53,7 +53,7 @@ export function Band({ buddies, pia = true, beatSeconds, paused = false, classNa
       {buddies.map((buddy) => <BuddyArt key={buddy.id} id={buddy.id} className="h-full min-w-0" />)}
     </div>
   )
-}
+})
 
 const PARTICLES: Record<WorldId, { path: string; colors: string[]; rises?: boolean }> = {
   forest: { path: 'M10 2q8 5 5 14l-5-3-5 3q-3-9 5-14z', colors: ['#ff9db8', '#ffc3d3'] },
@@ -63,7 +63,7 @@ const PARTICLES: Record<WorldId, { path: string; colors: string[]; rises?: boole
   space: { path: 'M10 1l2 7 7 2-7 2-2 7-2-7-7-2 7-2z', colors: ['#fff3b8', '#d9ccff'] },
 }
 
-export function Particles({ world }: { world: WorldId }) {
+export const Particles = memo(function Particles({ world }: { world: WorldId }) {
   const { path, colors, rises } = PARTICLES[world]
   const [pieces] = useState(() =>
     Array.from({ length: 14 }, (_, i) => ({
@@ -88,4 +88,4 @@ export function Particles({ world }: { world: WorldId }) {
       ))}
     </div>
   )
-}
+})

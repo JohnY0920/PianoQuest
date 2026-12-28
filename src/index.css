@@ -100,18 +100,11 @@
     line-height: 1;
   }
 
-  /* Festival rope across the bottom of the lanes, behind the rings. */
+  /* Festival rope along the top of the piano, where the blocks land. */
   .rope {
     background: repeating-linear-gradient(115deg, var(--primary) 0 14px, #fff 14px 28px);
     border-block: 3px solid var(--ink);
-  }
-
-  /* --pulse runs from 1 on each beat down to 0. */
-  .ring-target {
-    transform: translate(-50%, 50%) scale(calc(1 + var(--pulse, 0) * 0.12));
-  }
-  .combo {
-    transform: scale(calc(1 + var(--pulse, 0) * 0.07));
+    transform-origin: 50% 100%;
   }
 }
 
@@ -181,8 +174,7 @@
 .rise { animation: rise linear infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .ring-target { transform: translate(-50%, 50%); }
-  .combo { transform: none; }
+  .rope, .combo { transform: none !important; }
   .wave, .blink, .twinkle, .stamp, .band > *, .band .tap-left, .band .tap-right { animation: none; }
   .drift, .rise, .burst { display: none; }
   .feedback { animation: float-up-still 0.95s linear both; }

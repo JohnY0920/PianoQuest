@@ -21,7 +21,7 @@ type Screen =
 function hintFor(song: Song, { best }: Progress) {
   const names = LANES.slice(0, worldById(song.world).keys).map((lane) => lane.key)
   const known = Math.max(0, ...SONGS.filter(({ id }) => best[id]).map(({ world }) => worldById(world).keys))
-  if (known === 0) return `Press ${new Intl.ListFormat('en-GB', { type: 'disjunction' }).format(names)} when a note fills its ring. Hold the long ones!`
+  if (known === 0) return `Press ${new Intl.ListFormat('en-GB', { type: 'disjunction' }).format(names)} when a block lands on the rope. Hold the long ones!`
   return names.length > known ? `New keys for your right hand: ${names.slice(4).join(' ')}` : null
 }
 
