@@ -12,9 +12,8 @@ import { Title } from '@/screens/Title'
 import { WorldMap } from '@/screens/WorldMap'
 
 type Screen =
-  | { name: 'title' }
-  | { name: 'map' }
-  | { name: 'buddies' }
+  | { name: 'title' | 'map' }
+  | { name: 'buddies'; from: 'title' | 'map' }
   | { name: 'play'; song: Song; attempt: number }
   | { name: 'results'; song: Song; outcome: SongOutcome }
 
@@ -67,18 +66,18 @@ export default function App() {
 
   switch (screen.name) {
     case 'title':
-      return <Title progress={progress} onStart={openMap} onMute={setMuted} />
+      return <Title progress={progress} onStart={openMap} onBuddies={() => setScreen({ name: 'buddies', from: 'title' })} onMute={setMuted} />
     case 'map':
       return (
         <WorldMap
           progress={progress} world={world} saveFailed={saveFailed} onWorld={setWorld} onPlay={play} onMute={setMuted}
-          onBuddies={() => setScreen({ name: 'buddies' })} onTitle={() => setScreen({ name: 'title' })}
+          onBuddies={() => setScreen({ name: 'buddies', from: 'map' })} onTitle={() => setScreen({ name: 'title' })}
         />
       )
     case 'buddies':
       return (
         <Buddies
-          progress={progress} onBack={openMap}
+          progress={progress} backTo={screen.from === 'title' ? 'Menu' : 'Worlds'} onBack={() => setScreen({ name: screen.from })}
           onToggle={(id, inBand) => update({
             ...progress,
             resting: inBand ? progress.resting.filter((resting) => resting !== id) : [...progress.resting, id],
