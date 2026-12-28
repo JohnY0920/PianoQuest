@@ -13,6 +13,7 @@ import { buildChart, lanesIn, LEFT_HAND_KEYS, type Lane } from '@/game/chart'
 import { emptyTally, Judge, type Hit, type Judgement, type Tally } from '@/game/judge'
 import { SongPlayer, timeNotes, timingFor } from '@/game/player'
 import { levelFor } from '@/game/progress'
+import { moveRoll, splitRoll } from '@/game/roll'
 import type { Song } from '@/game/songs'
 import { formatPoints } from '@/lib/utils'
 
@@ -28,8 +29,17 @@ const FEEDBACK: Record<Judgement, { text: string; japanese: string; className: s
 const laneCenter = (lane: number, keys: number) => `${((lane + 0.5) / keys) * 100}%`
 const FIELD_WIDTH = { 4: 'max-w-md short:max-w-xl', 6: 'max-w-xl short:max-w-2xl', 8: 'max-w-[44rem] short:max-w-3xl' }
 
-function markBlock(sheet: HTMLElement, index: number, state: 'hit' | 'holding' | 'missed') {
-  sheet.querySelector<HTMLElement>(`[data-index="${index}"]`)!.dataset.state = state
+function prepare(song: Song) {
+  const { fallSeconds } = worldById(song.world)
+  const chart = buildChart(song)
+  const timing = timingFor(song)
+  const notes = timeNotes(chart, timing)
+  const bars = Array.from({ length: Math.ceil(song.lengthBeats / BEATS_PER_BAR) + 1 }, (_, bar) => timing.toSeconds(bar * BEATS_PER_BAR))
+  return { fallSeconds, chart, timing, notes, sections: splitRoll(notes, bars, fallSeconds) }
+}
+
+function markBlock(roll: HTMLElement, index: number, state: 'hit' | 'holding' | 'missed') {
+  roll.querySelector<HTMLElement>(`[data-index="${index}"]`)!.dataset.state = state
 }
 
 interface PlayProps {
@@ -47,16 +57,10 @@ interface PlayProps {
 
 export function Play({ song, band: initialBand, startPoints, hint, onFinish, onRestart, onLeave, onHome }: PlayProps) {
   const world = worldById(song.world)
-  const { fallSeconds, keys } = world
+  const { keys } = world
   const lanes = lanesIn(world)
   const [band] = useState(initialBand)
-  const chart = useMemo(() => buildChart(song), [song])
-  const timing = useMemo(() => timingFor(song), [song])
-  const notes = useMemo(() => timeNotes(chart, timing), [chart, timing])
-  const bars = useMemo(
-    () => Array.from({ length: Math.ceil(song.lengthBeats / BEATS_PER_BAR) + 1 }, (_, bar) => timing.toSeconds(bar * BEATS_PER_BAR)),
-    [song, timing],
-  )
+  const { fallSeconds, chart, timing, notes, sections } = useMemo(() => prepare(song), [song])
   const leftBand = useMemo(() => band.slice(0, 2), [band])
   const rightBand = useMemo(() => band.slice(2), [band])
 
@@ -68,7 +72,7 @@ export function Play({ song, band: initialBand, startPoints, hint, onFinish, onR
   const game = useRef<{ player: SongPlayer; judge: Judge } | null>(null)
   const pausedRef = useRef(false)
   const popId = useRef(0)
-  const sheet = useRef<HTMLDivElement>(null)
+  const roll = useRef<HTMLDivElement>(null)
   const rope = useRef<HTMLDivElement>(null)
   const combo = useRef<HTMLDivElement>(null)
   const beams = useRef<(HTMLDivElement | null)[]>([])
@@ -81,7 +85,7 @@ export function Play({ song, band: initialBand, startPoints, hint, onFinish, onR
   const show = useCallback(({ judgement, index }: Hit, judge: Judge, lane: number) => {
     setPops((current) => [...current.filter((pop) => pop.lane !== lane), { id: popId.current++, judgement, lane }])
     setTally(judge.tally)
-    markBlock(sheet.current!, index, judgement === 'wrong' ? 'missed' : judge.isHolding(index) ? 'holding' : 'hit')
+    markBlock(roll.current!, index, judgement === 'wrong' ? 'missed' : judge.isHolding(index) ? 'holding' : 'hit')
   }, [setPops])
 
   useEffect(() => {
@@ -96,7 +100,7 @@ export function Play({ song, band: initialBand, startPoints, hint, onFinish, onR
       const now = player.now(frameTime)
       for (const hit of judge.sweep(now)) show(hit, judge, notes[hit.index].lane)
 
-      sheet.current!.style.transform = `translate3d(0, ${((now / timing.endsAt) * 100).toFixed(4)}%, 0)`
+      moveRoll(roll.current!, sections, now, fallSeconds)
 
       const beat = (now - timing.leadIn) / timing.secondsPerBeat
       const pulse = beat < -BEATS_PER_BAR ? 0 : (1 - (beat - Math.floor(beat))) ** 3
@@ -115,7 +119,7 @@ export function Play({ song, band: initialBand, startPoints, hint, onFinish, onR
       player.stop()
       game.current = null
     }
-  }, [song, notes, timing, band, show])
+  }, [song, notes, sections, timing, fallSeconds, band, show])
 
   const setPause = useCallback((value: boolean) => {
     pausedRef.current = value
@@ -190,7 +194,7 @@ export function Play({ song, band: initialBand, startPoints, hint, onFinish, onR
 
         <div className={cn('relative flex h-full w-full flex-col px-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-0 short:pt-1.5', FIELD_WIDTH[keys])}>
           <div className="relative min-h-0 flex-1 rounded-t-2xl border-[3px] border-b-0 border-ink bg-[#3a2140]/90 lg:rounded-t-none lg:border-t-0">
-            <div className="@container-[size] absolute inset-0 overflow-hidden rounded-t-xl lg:rounded-none">
+            <div className="absolute inset-0 overflow-hidden rounded-t-xl lg:rounded-none">
               {lanes.map(({ key, color }, lane) => (
                 <div key={key} aria-hidden="true" className={cn('absolute inset-y-0', lane === LEFT_HAND_KEYS ? 'border-l-4 border-white/40' : 'border-white/15 not-first:border-l-2')} style={{ left: `${(lane / keys) * 100}%`, width: `${100 / keys}%` }}>
                   <div
@@ -208,7 +212,7 @@ export function Play({ song, band: initialBand, startPoints, hint, onFinish, onR
                   <p className="text-lg">combo</p>
                 </div>
               )}
-              <FallingNotes ref={sheet} notes={notes} bars={bars} keys={keys} duration={timing.endsAt} fallSeconds={fallSeconds} floor={ROPE} />
+              <FallingNotes ref={roll} notes={notes} sections={sections} keys={keys} fallSeconds={fallSeconds} floor={ROPE} />
               <div ref={rope} aria-hidden="true" data-rope className="rope absolute inset-x-0 bottom-0" style={{ height: ROPE }} />
             </div>
 
