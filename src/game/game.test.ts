@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { BUDDIES, WORLDS } from '@/data/worlds'
+import { BUDDIES, WORLDS, worldById } from '@/data/worlds'
 import { arrange } from './arrange'
-import { buildChart } from './chart'
+import { buildChart, LEFT_HAND_KEYS } from './chart'
 import { emptyTally, Judge, starsFor } from './judge'
 import {
   bandFor, emptyProgress, finishSong, levelFor, levelProgress, parseProgress, pointsForLevel,
@@ -96,14 +96,16 @@ describe('judging', () => {
 describe('charts', () => {
   const charts = SONGS.map((song) => [song.title, song, buildChart(song)] as const)
 
-  it.each(charts)('%s is playable on four keys', (_, song, chart) => {
+  it.each(charts)('%s is playable on the keys its world uses', (_, song, chart) => {
     expect(chart.filter((note) => note.midi !== null).map((note) => note.midi)).toEqual(song.notes.map((note) => note.midi))
-    expect(new Set(chart.map((note) => note.lane)).size).toBe(4)
+    const { keys } = worldById(song.world)
+    expect([...new Set(chart.map((note) => note.lane))].sort()).toEqual(Array.from({ length: keys }, (_, lane) => lane))
     chart.forEach((note, index) => {
       const together = chart.filter((other) => other.beat === note.beat).map((other) => other.lane)
       expect(together.length).toBeLessThanOrEqual(2)
       expect(new Set(together).size).toBe(together.length)
-      if (together.length === 2) expect(Math.abs(together[0] - together[1])).toBeGreaterThanOrEqual(2)
+      // Pairs take one key from each hand.
+      if (together.length === 2) expect(together.filter((lane) => lane < LEFT_HAND_KEYS)).toHaveLength(1)
       const nextHere = chart.slice(index + 1).find((other) => other.lane === note.lane)
       if (nextHere) expect(nextHere.beat - note.beat - note.hold).toBeGreaterThanOrEqual(0.25 - 1e-6)
       // Only one key is ever held, and nothing else needs pressing meanwhile.

@@ -6,6 +6,7 @@ import { Scenery } from '@/components/art/Scenery'
 import { LevelBar, MuteButton, Stars } from '@/components/shared'
 import { Button } from '@/components/ui/button'
 import { BUDDIES, WORLDS, type World, type WorldId } from '@/data/worlds'
+import { lanesIn } from '@/game/chart'
 import { isWorldUnlocked, levelFor, type Progress } from '@/game/progress'
 import { songsInWorld, type Song } from '@/game/songs'
 
@@ -107,6 +108,12 @@ function WorldPanel({ world, progress, open, onOpen, onPlay }: { world: World; p
               {buddyJoined ? `${buddy.name} the ${buddy.kind} is in your band!` : `Someone here will join you at level ${buddy.unlockLevel}.`}
             </p>
           </div>
+          <p className="flex w-fit items-center gap-1 rounded-full border-[3px] border-ink bg-paper py-1 pr-1.5 pl-3 text-sm font-extrabold">
+            <span className="mr-1">Keys</span>
+            {lanesIn(world).map(({ key, color }) => (
+              <span key={key} className="grid size-6 place-items-center rounded-full border-2 border-ink font-heading" style={{ backgroundColor: color }}>{key}</span>
+            ))}
+          </p>
           {songsInWorld(world.id).map((song) => {
             const best = progress.best[song.id]
             return (
