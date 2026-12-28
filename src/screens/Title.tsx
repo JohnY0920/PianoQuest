@@ -1,4 +1,4 @@
-import { PlayIcon } from 'lucide-react'
+import { PlayIcon, UsersRoundIcon } from 'lucide-react'
 import { Scenery } from '@/components/art/Scenery'
 import { KeyPad } from '@/components/KeyPad'
 import { Band, MuteButton, Particles } from '@/components/shared'
@@ -13,10 +13,11 @@ const play = (lane: Lane) => audio.piano(TITLE_NOTES[lane])
 interface TitleProps {
   progress: Progress
   onStart: () => void
+  onBuddies: () => void
   onMute: (muted: boolean) => void
 }
 
-export function Title({ progress, onStart, onMute }: TitleProps) {
+export function Title({ progress, onStart, onBuddies, onMute }: TitleProps) {
   return (
     <main className="relative flex h-dvh min-h-[34rem] flex-col short:min-h-[19rem] items-center overflow-hidden">
       <Scenery world="forest" className="absolute inset-0 size-full" />
@@ -25,7 +26,7 @@ export function Title({ progress, onStart, onMute }: TitleProps) {
         <MuteButton muted={progress.muted} onChange={onMute} />
       </div>
 
-      <div className="relative flex flex-1 flex-col items-center justify-center gap-5 px-4 pt-10 text-center short:gap-3 short:pt-3">
+      <div className="relative flex flex-1 flex-col items-center justify-center gap-5 px-4 pt-5 text-center sm:pt-10 short:gap-3 short:pt-3">
         <div>
           <h1 className="logo text-[clamp(3.4rem,13vw,8rem)] short:text-[17dvh]">
             <span className="inline-block -rotate-3">Piano</span>{' '}
@@ -35,10 +36,13 @@ export function Title({ progress, onStart, onMute }: TitleProps) {
             ピアノクエスト
           </p>
         </div>
-        <Button size="lg" onClick={onStart}>
-          <PlayIcon className="fill-current" />
-          {progress.points > 0 ? 'Keep playing' : 'Start the festival'}
-        </Button>
+        <div className="flex flex-col items-center gap-3 short:flex-row">
+          <Button size="lg" onClick={onStart}>
+            <PlayIcon className="fill-current" />
+            {progress.points > 0 ? 'Keep playing' : 'Start the festival'}
+          </Button>
+          <Button size="lg" variant="secondary" onClick={onBuddies}><UsersRoundIcon /> Buddies</Button>
+        </div>
       </div>
 
       <div className="relative w-full max-w-3xl px-3">
