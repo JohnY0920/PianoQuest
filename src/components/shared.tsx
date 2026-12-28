@@ -1,0 +1,91 @@
+import { cn } from 'cn'
+import { StarIcon, Volume2Icon, VolumeXIcon } from 'lucide-react'
+import { useState, type CSSProperties } from 'react'
+import { BuddyArt, Pia } from '@/components/art/Characters'
+import { Button } from '@/components/ui/button'
+import { Progress } from '@/components/ui/progress'
+import type { Buddy, WorldId } from '@/data/worlds'
+import { levelProgress } from '@/game/progress'
+import { formatPoints } from '@/lib/utils'
+
+export function LevelBar({ points, compact = false, className }: { points: number; compact?: boolean; className?: string }) {
+  const { level, percent, toNext } = levelProgress(points)
+  return (
+    <div className={cn('flex items-center gap-2.5', className)}>
+      <span className={cn('shrink-0 rounded-full border-[3px] border-ink bg-gold font-heading text-ink', compact ? 'px-2.5 text-sm' : 'px-3 py-0.5 text-base')}>
+        Level {level}
+      </span>
+      <div className="min-w-0 flex-1">
+        <Progress value={percent} aria-label={`Progress to level ${level + 1}`} />
+        {!compact && <p className="mt-1 text-sm">{formatPoints(toNext)} points to level {level + 1}</p>}
+      </div>
+    </div>
+  )
+}
+
+export function Stars({ count, className, label = `${count} of 3 stars` }: { count: number; className?: string; label?: string }) {
+  return (
+    <span className="inline-flex gap-0.5" role="img" aria-label={label}>
+      {[1, 2, 3].map((star) => (
+        <StarIcon key={star} strokeWidth={2.4} className={cn('size-5 text-ink', star <= count ? 'fill-gold' : 'fill-white/60', className)} />
+      ))}
+    </span>
+  )
+}
+
+export function MuteButton({ muted, onChange }: { muted: boolean; onChange: (muted: boolean) => void }) {
+  return (
+    <Button variant="secondary" size="icon" aria-pressed={muted} aria-label="Mute sound" title={muted ? 'Turn sound on' : 'Mute sound'} onClick={() => onChange(!muted)}>
+      {muted ? <VolumeXIcon /> : <Volume2Icon />}
+    </Button>
+  )
+}
+
+/** Pia plus everyone in the band, bouncing on the beat. */
+export function Band({ buddies, beatSeconds, paused = false, className }: { buddies: Buddy[]; beatSeconds?: number; paused?: boolean; className?: string }) {
+  return (
+    <div
+      className={cn('band flex items-end justify-center', className)}
+      data-paused={paused}
+      style={beatSeconds ? ({ '--beat': `${beatSeconds}s` } as CSSProperties) : undefined}
+    >
+      <Pia className="h-full min-w-0" />
+      {buddies.map((buddy) => <BuddyArt key={buddy.id} id={buddy.id} className="h-full min-w-0" />)}
+    </div>
+  )
+}
+
+const PARTICLES: Record<WorldId, { path: string; colors: string[]; rises?: boolean }> = {
+  forest: { path: 'M10 2q8 5 5 14l-5-3-5 3q-3-9 5-14z', colors: ['#ff9db8', '#ffc3d3'] },
+  ocean: { path: 'M10 2a8 8 0 1 0 .01 0z', colors: ['#ffffff', '#d5fbf7'], rises: true },
+  candy: { path: 'M10 1l2.500 5 6-1-2 5.500 2 5.500-6-1-2.500 5-2.500-5-6 1 2-5.500-2-5.500 6 1z', colors: ['#ffffff', '#ff9db8', '#ffd257'] },
+  volcano: { path: 'M10 4a5 5 0 1 0 .01 0z', colors: ['#ffd873', '#ff9a5c'], rises: true },
+  space: { path: 'M10 1l2 7 7 2-7 2-2 7-2-7-7-2 7-2z', colors: ['#fff3b8', '#d9ccff'] },
+}
+
+export function Particles({ world }: { world: WorldId }) {
+  const { path, colors, rises } = PARTICLES[world]
+  const [pieces] = useState(() =>
+    Array.from({ length: 14 }, (_, i) => ({
+      left: `${(i * 37 + Math.random() * 14) % 100}%`,
+      size: 10 + Math.random() * 14,
+      seconds: 9 + Math.random() * 9,
+      delay: Math.random() * -18,
+      color: colors[i % colors.length],
+    })),
+  )
+  return (
+    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      {pieces.map((piece, i) => (
+        <svg
+          key={i}
+          viewBox="0 0 20 20"
+          className={cn('absolute top-0 opacity-80', rises ? 'rise' : 'drift')}
+          style={{ left: piece.left, width: piece.size, fill: piece.color, animationDuration: `${piece.seconds}s`, animationDelay: `${piece.delay}s` }}
+        >
+          <path d={path} />
+        </svg>
+      ))}
+    </div>
+  )
+}
