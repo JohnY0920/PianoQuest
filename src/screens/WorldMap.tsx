@@ -25,7 +25,7 @@ export function WorldMap({ progress, world: selected, saveFailed, onWorld, onPla
   return (
     <main className="flex min-h-dvh flex-col gap-4 bg-paper p-3 pb-6 sm:p-5 lg:h-dvh lg:min-h-[38rem]">
       <header className="flex flex-wrap items-center gap-x-2 gap-y-3 sm:gap-x-5">
-        <Button variant="secondary" onClick={onHome}><HomeIcon /> Home screen</Button>
+        <Button variant="secondary" onClick={onHome} className="max-sm:px-3"><HomeIcon /> Home screen</Button>
         <LevelBar points={progress.points} className="order-last w-full sm:order-none sm:w-auto sm:max-w-md sm:flex-1" />
         <div className="ml-auto flex gap-2">
           <Button variant="secondary" onClick={onBuddies} className="max-sm:px-3">
