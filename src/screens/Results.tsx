@@ -1,5 +1,5 @@
 import { cn } from 'cn'
-import { MapIcon, PlayIcon, RotateCcwIcon, StarIcon } from 'lucide-react'
+import { HomeIcon, MapIcon, PlayIcon, RotateCcwIcon, StarIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { BuddyArt } from '@/components/art/Characters'
 import { Scenery } from '@/components/art/Scenery'
@@ -24,9 +24,10 @@ interface ResultsProps {
   onReplay: () => void
   onPlay: (song: Song) => void
   onMap: () => void
+  onHome: () => void
 }
 
-export function Results({ song, outcome, nextSong, onReplay, onPlay, onMap }: ResultsProps) {
+export function Results({ song, outcome, nextSong, onReplay, onPlay, onMap, onHome }: ResultsProps) {
   const { tally, stars, newRecord, pointsBefore, pointsAfter, newBuddies, newWorlds } = outcome
   const [shownPoints, setShownPoints] = useState(pointsBefore)
   const leveledUp = levelFor(pointsAfter) > levelFor(pointsBefore)
@@ -100,6 +101,7 @@ export function Results({ song, outcome, nextSong, onReplay, onPlay, onMap }: Re
           {nextSong && <Button onClick={() => onPlay(nextSong)}><PlayIcon className="fill-current" /> Next: {nextSong.title}</Button>}
           <Button variant="secondary" onClick={onReplay}><RotateCcwIcon /> Play again</Button>
           <Button variant="secondary" onClick={onMap}><MapIcon /> Worlds</Button>
+          <Button variant="secondary" onClick={onHome}><HomeIcon /> Home screen</Button>
         </div>
       </div>
     </main>
