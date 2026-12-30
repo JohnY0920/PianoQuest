@@ -56,9 +56,9 @@ export const EXTRA_SOURCES: SongSource[] = [
     "meaning": "A lullaby under the stars",
     "credit": "Original song",
     "world": "space",
-    "bpm": 112,
+    "bpm": 88,
     "monster": true,
-    "melody": "C5:0.5 A3:0.5 B3:1 D4:1 G4:1 | C5:0.5 D5:0.5 A3:0.5 D4:0.5 E4:0.5 G4:0.5 C5:0.5 D5:0.5 | E5:1 B3:1 E4:0.5 F4:0.5 A4:1 | C5:0.5 A3:0.5 B3:0.5 D4:0.5 G4:0.5 A4:0.5 C5:0.5 A3:0.5 | D4:0.5 E4:0.5 G4:0.5 C5:0.5 D5:1 A3:1 | B3:0.5 D4:0.5 G4:0.5 A4:0.5 C5:0.5 A3:0.5 B3:0.5 D4:0.5 | F4:2 B4:1 C5:1 | A3:0.5 B3:0.5 D4:0.5 G4:0.5 A4:0.5 C5:0.5 A3:0.5 A3:0.5",
+    "melody": "G4:1 B4:1 C4:1 B4:1 | A4:1 C4:1 D4:1 C4:1 | C4:1 D4:1 E4:1 D4:1 | D4:1 E4:1 F4:1 E4:1 | E4:1 F4:1 G4:1 F4:1 | F4:1 G4:1 A4:1 G4:1 | G4:1 A4:1 B4:1 A4:1 | A4:2 C4:2",
     "harmony": "Am:4 | E5:4 | F:4 | G:4 | Am:4 | F:4 | E5:4 | Am:4"
   },
   {
@@ -68,8 +68,8 @@ export const EXTRA_SOURCES: SongSource[] = [
     "meaning": "A path through the bamboo",
     "credit": "Original song",
     "world": "bamboo",
-    "bpm": 96,
-    "melody": "D5:1 G3:1 B3:1 E4:1 | F#4:2 A4:1 D5:1 | A3:1.5 D4:0.5 E4:1 G4:1 | C5:0.5 D5:0.5 A3:1 D4:1 E4:1 | F#4:1 A4:1 D5:2 | A3:1 D4:1 E4:0.5 G4:0.5 C5:1 | A3:1 B3:0.5 D4:0.5 G4:1 A4:1 | B4:0.5 D5:0.5 B3:0.5 C4:0.5 E4:1 G3:1",
+    "bpm": 72,
+    "melody": "A4:1 C4:1 D4:1 C4:1 | C4:1 D4:1 E4:1 D4:1 | D4:1 E4:1 F4:1 E4:1 | E4:1 F4:1 G4:1 F4:1 | F4:1 G4:1 A4:1 G4:1 | G4:1 A4:1 B4:1 A4:1 | A4:1 B4:1 C5:1 B4:1 | C4:2 C4:2",
     "harmony": "G:4 | D:4 | Em:4 | C:4 | G:4 | C:4 | D:4 | G:4"
   },
   {
@@ -79,8 +79,8 @@ export const EXTRA_SOURCES: SongSource[] = [
     "meaning": "A dream among the leaves",
     "credit": "Original song",
     "world": "bamboo",
-    "bpm": 102,
-    "melody": "F#4:0.5 A4:0.5 D5:1 E5:1 E4:1 | G4:1 C5:1 D5:2 | E4:1 F#4:1 A4:0.5 D5:0.5 E5:1 | F#5:1 F#4:0.5 B4:0.5 C5:1 E5:1 | E4:0.5 A4:0.5 B4:0.5 D5:0.5 E4:1 F#4:1 | B4:1 C5:1 E5:1 F#4:1 | G4:2 B4:1 E5:1 | E4:1.5 A4:0.5 B4:1 E4:1",
+    "bpm": 78,
+    "melody": "C4:1 D4:1 E4:1 D4:1 | D4:1 E4:1 F4:1 E4:1 | E4:1 F4:1 G4:1 F4:1 | F4:1 G4:1 A4:1 G4:1 | G4:1 A4:1 B4:1 A4:1 | A4:1 B4:1 C5:1 B4:1 | C4:1 C4:1 C4:1 C4:1 | D4:2 C4:2",
     "harmony": "Em:4 | Bm:4 | C:4 | D:4 | Em:4 | C:4 | D:4 | Em:4"
   },
   {
@@ -90,9 +90,9 @@ export const EXTRA_SOURCES: SongSource[] = [
     "meaning": "The bamboo guardian",
     "credit": "Original song",
     "world": "bamboo",
-    "bpm": 116,
+    "bpm": 92,
     "monster": true,
-    "melody": "F#4:1 B4:1 C#5:2 | F#5:0.5 D4:0.5 F#4:0.5 B4:0.5 C#5:0.5 E5:0.5 E4:0.5 F#4:0.5 | G4:1 B4:0.5 E5:0.5 F#5:1 E4:1 | G4:0.5 C#5:0.5 D5:0.5 F#5:0.5 F#4:0.5 G4:0.5 B4:0.5 E5:0.5 | E4:1 F#4:1 A4:1 D5:1 | E5:0.5 D4:0.5 G4:0.5 A4:0.5 C#5:0.5 F#5:0.5 D4:0.5 F#4:0.5 | A4:1.5 D5:0.5 E5:1 D4:1 | G4:0.5 A4:0.5 C#5:0.5 F#5:0.5 D4:0.5 F#4:0.5 B4:0.5 D4:0.5",
+    "melody": "D4:1 E4:1 F4:1 E4:1 | E4:1 F4:1 G4:1 F4:1 | F4:1 G4:1 A4:1 G4:1 | G4:1 A4:1 B4:1 A4:1 | A4:1 B4:1 C5:1 B4:1 | C4:1 C4:1 C4:1 C4:1 | D4:1 D4:1 D4:1 D4:1 | E4:2 C4:2",
     "harmony": "D:4 | A:4 | Bm:4 | G:4 | D:4 | G:4 | A:4 | D:4"
   },
   {
@@ -102,8 +102,8 @@ export const EXTRA_SOURCES: SongSource[] = [
     "meaning": "A night of paper lanterns",
     "credit": "Original song",
     "world": "lantern",
-    "bpm": 98,
-    "melody": "E5:2 F5:1 G4:1 | A4:1.5 C5:0.5 F5:1 F4:1 | A4:0.5 D5:0.5 E5:1 F4:1 A#4:1 | E5:1 F5:1 G4:2 | A4:1 C5:1 F5:0.5 F4:0.5 A4:1 | C5:1 F5:0.5 F4:0.5 A4:1 D5:1 | F4:0.5 G4:0.5 A#4:0.5 E5:0.5 F5:1 G4:1 | A4:1 C5:1 F5:1 F4:1",
+    "bpm": 74,
+    "melody": "E4:1 F4:1 G4:1 F4:1 | F4:1 G4:1 A4:1 G4:1 | G4:1 A4:1 B4:1 A4:1 | A4:1 B4:1 C5:1 B4:1 | C4:1 C4:1 C4:1 C4:1 | D4:1 D4:1 D4:1 D4:1 | E4:1 E4:1 E4:1 E4:1 | F4:2 C4:2",
     "harmony": "F:4 | C:4 | Dm:4 | A#:4 | F:4 | A#:4 | C:4 | F:4"
   },
   {
@@ -113,8 +113,8 @@ export const EXTRA_SOURCES: SongSource[] = [
     "meaning": "The butterfly dance",
     "credit": "Original song",
     "world": "lantern",
-    "bpm": 106,
-    "melody": "B3:1 D4:1 G4:2 | B4:1 E5:1 A3:0.5 C4:0.5 F4:1 | B4:1 C5:0.5 E5:0.5 C4:1 D4:1 | E4:0.5 G4:0.5 C5:0.5 D5:0.5 A3:1 D4:1 | F4:1 B4:1 C5:1 E5:1 | C4:2 D4:1 F4:1 | G4:1.5 B4:0.5 E5:1 A3:1 | C4:0.5 F4:0.5 G4:1 B4:1 A3:1",
+    "bpm": 82,
+    "melody": "F4:1 G4:1 A4:1 G4:1 | G4:1 A4:1 B4:1 A4:1 | A4:1 B4:1 C5:1 B4:1 | C4:1 C4:1 C4:1 C4:1 | D4:1 D4:1 D4:1 D4:1 | E4:1 E4:1 E4:1 E4:1 | F4:1 F4:1 F4:1 F4:1 | G4:2 C4:2",
     "harmony": "Am:4 | E5:4 | F:4 | G:4 | Am:4 | F:4 | E5:4 | Am:4"
   },
   {
@@ -124,9 +124,9 @@ export const EXTRA_SOURCES: SongSource[] = [
     "meaning": "The lantern guardian",
     "credit": "Original song",
     "world": "lantern",
-    "bpm": 118,
+    "bpm": 94,
     "monster": true,
-    "melody": "A#4:1 E5:1 F5:0.5 E4:0.5 A4:1 | D5:0.5 E5:0.5 D4:0.5 G4:0.5 A4:0.5 C5:0.5 F5:0.5 D4:0.5 | E4:0.5 G4:0.5 C5:0.5 D5:0.5 F5:1 F4:1 | A4:0.5 D5:0.5 E5:0.5 D4:0.5 G4:0.5 A4:0.5 C5:0.5 F5:0.5 | F4:2 G4:1 A#4:1 | C5:0.5 E5:0.5 E4:0.5 F4:0.5 A4:0.5 D5:0.5 E5:0.5 D4:0.5 | F4:0.5 A#4:0.5 C5:1 E5:1 E4:1 | A4:0.5 A#4:0.5 D5:0.5 D4:0.5 E4:0.5 G4:0.5 C5:0.5 D4:0.5",
+    "melody": "G4:1 A4:1 B4:1 A4:1 | A4:1 B4:1 C5:1 B4:1 | C4:1 C4:1 C4:1 C4:1 | D4:1 D4:1 D4:1 D4:1 | E4:1 E4:1 E4:1 E4:1 | F4:1 F4:1 F4:1 F4:1 | G4:1 G4:1 G4:1 G4:1 | A4:2 C4:2",
     "harmony": "Dm:4 | A5:4 | A#:4 | C:4 | Dm:4 | A#:4 | A5:4 | Dm:4"
   },
   {
@@ -136,8 +136,8 @@ export const EXTRA_SOURCES: SongSource[] = [
     "meaning": "A snowy morning",
     "credit": "Original song",
     "world": "snow",
-    "bpm": 92,
-    "melody": "C5:1.5 D5:0.5 C4:1 F4:1 | G4:0.5 B4:0.5 E5:1 C4:1 E4:1 | G4:1 C5:1 D5:2 | D4:1 E4:1 G4:0.5 C5:0.5 D5:1 | E5:1 D4:0.5 G4:0.5 A4:1 C5:1 | E5:0.5 E4:0.5 F4:0.5 A4:0.5 D5:1 E5:1 | E4:1 F4:1 A4:1 D5:1 | E5:2 D4:1 C4:1",
+    "bpm": 72,
+    "melody": "A4:1 B4:1 C5:1 B4:1 | C4:1 C4:1 C4:1 C4:1 | D4:1 D4:1 D4:1 D4:1 | E4:1 E4:1 E4:1 E4:1 | F4:1 F4:1 F4:1 F4:1 | G4:1 G4:1 G4:1 G4:1 | A4:1 A4:1 A4:1 A4:1 | C4:2 C4:2",
     "harmony": "C:4 | G:4 | Am:4 | F:4 | C:4 | F:4 | G:4 | C:4"
   },
   {
@@ -147,8 +147,8 @@ export const EXTRA_SOURCES: SongSource[] = [
     "meaning": "The little winter path",
     "credit": "Original song",
     "world": "snow",
-    "bpm": 100,
-    "melody": "E4:1 G4:1 C5:0.5 D5:0.5 A3:1 | C4:1 F4:0.5 G4:0.5 B4:1 E5:1 | C4:0.5 D4:0.5 F4:0.5 B4:0.5 C5:1 E5:1 | A3:1 C4:1 F4:1 G4:1 | B4:2 E5:1 A3:1 | D4:1.5 E4:0.5 G4:1 C5:1 | D5:0.5 A3:0.5 D4:1 E4:1 G4:1 | B4:1 E5:1 A3:2",
+    "bpm": 76,
+    "melody": "C4:1 C4:1 C4:1 C4:1 | D4:1 D4:1 D4:1 D4:1 | E4:1 E4:1 E4:1 E4:1 | F4:1 F4:1 F4:1 F4:1 | G4:1 G4:1 G4:1 G4:1 | A4:1 A4:1 A4:1 A4:1 | C4:1 B4:1 B4:1 B4:1 | D4:2 C4:2",
     "harmony": "Am:4 | E5:4 | F:4 | G:4 | Am:4 | F:4 | E5:4 | Am:4"
   },
   {
@@ -158,9 +158,9 @@ export const EXTRA_SOURCES: SongSource[] = [
     "meaning": "The snow guardian",
     "credit": "Original song",
     "world": "snow",
-    "bpm": 114,
+    "bpm": 90,
     "monster": true,
-    "melody": "E5:1 E4:0.5 F4:0.5 A4:1 D5:1 | D4:0.5 E4:0.5 G4:0.5 C5:0.5 D5:0.5 F5:0.5 F4:0.5 G4:0.5 | A4:1 C5:1 F5:1 D4:1 | F4:0.5 A#4:0.5 C5:0.5 E5:0.5 E4:0.5 F4:0.5 A4:0.5 D5:0.5 | D4:1.5 E4:0.5 G4:1 C5:1 | D5:0.5 F5:0.5 F4:0.5 G4:0.5 A#4:0.5 E5:0.5 F5:0.5 E4:0.5 | G4:1 C5:1 D5:2 | D4:0.5 E4:0.5 G4:0.5 C5:0.5 D5:0.5 F5:0.5 F4:0.5 D4:0.5",
+    "melody": "D4:1 D4:1 D4:1 D4:1 | E4:1 E4:1 E4:1 E4:1 | F4:1 F4:1 F4:1 F4:1 | G4:1 G4:1 G4:1 G4:1 | A4:1 A4:1 A4:1 A4:1 | C4:1 B4:1 B4:1 B4:1 | D4:1 C4:1 C5:1 C4:1 | E4:2 C4:2",
     "harmony": "Dm:4 | A5:4 | A#:4 | C:4 | Dm:4 | A#:4 | A5:4 | Dm:4"
   },
   {
@@ -170,8 +170,8 @@ export const EXTRA_SOURCES: SongSource[] = [
     "meaning": "The firework song",
     "credit": "Original song",
     "world": "firework",
-    "bpm": 104,
-    "melody": "A4:0.5 B4:0.5 D5:1 B3:1 C4:1 | D4:1 F#4:1 B4:2 | D5:1 B3:1 C4:0.5 E4:0.5 A4:1 | D5:1 G3:0.5 B3:0.5 E4:1 F#4:1 | G4:0.5 B4:0.5 G3:0.5 A3:0.5 C4:1 F#4:1 | A4:1 D5:1 G3:1 B3:1 | E4:2 F#4:1 A4:1 | B4:1.5 D5:0.5 B3:1 G3:1",
+    "bpm": 80,
+    "melody": "E4:1 E4:1 E4:1 E4:1 | F4:1 F4:1 F4:1 F4:1 | G4:1 G4:1 G4:1 G4:1 | A4:1 A4:1 A4:1 A4:1 | C4:1 B4:1 B4:1 B4:1 | D4:1 C4:1 C5:1 C4:1 | E4:1 D4:1 C4:1 D4:1 | F4:2 C4:2",
     "harmony": "G:4 | D:4 | Em:4 | C:4 | G:4 | C:4 | D:4 | G:4"
   },
   {
@@ -181,8 +181,8 @@ export const EXTRA_SOURCES: SongSource[] = [
     "meaning": "The summer sky",
     "credit": "Original song",
     "world": "firework",
-    "bpm": 110,
-    "melody": "F#5:1 E4:0.5 A4:0.5 B4:1 D5:1 | F#5:0.5 F#4:0.5 G4:0.5 B4:0.5 E5:1 F#5:1 | F#4:1 G4:1 B4:1 E5:1 | F#5:2 E4:1 A4:1 | C#5:1.5 F#5:0.5 D4:1 F#4:1 | B4:0.5 C#5:0.5 E5:1 E4:1 F#4:1 | G4:1 B4:1 E5:2 | D4:1 G4:1 A4:0.5 C#5:0.5 D4:1",
+    "bpm": 86,
+    "melody": "F4:1 F4:1 F4:1 F4:1 | G4:1 G4:1 G4:1 G4:1 | A4:1 A4:1 A4:1 A4:1 | C4:1 B4:1 B4:1 B4:1 | D4:1 C4:1 C5:1 C4:1 | E4:1 D4:1 C4:1 D4:1 | F4:1 E4:1 D4:1 E4:1 | G4:2 C4:2",
     "harmony": "D:4 | A:4 | Bm:4 | G:4 | D:4 | G:4 | A:4 | D:4"
   },
   {
@@ -192,9 +192,9 @@ export const EXTRA_SOURCES: SongSource[] = [
     "meaning": "The firework guardian",
     "credit": "Original song",
     "world": "firework",
-    "bpm": 120,
+    "bpm": 96,
     "monster": true,
-    "melody": "A4:0.5 D5:0.5 E5:0.5 E4:0.5 A4:1 B4:1 | E5:0.5 F#5:0.5 F#4:0.5 B4:0.5 C5:0.5 E5:0.5 F#4:0.5 G4:0.5 | A4:2 C5:1 F#5:1 | F#4:0.5 B4:0.5 C5:0.5 E5:0.5 F#4:0.5 G4:0.5 B4:0.5 E5:0.5 | F#4:0.5 G4:0.5 B4:1 E5:1 F#5:1 | E4:0.5 G4:0.5 C5:0.5 D5:0.5 F#5:0.5 G4:0.5 A4:0.5 C5:0.5 | E5:1 F#4:1 G4:0.5 B4:0.5 E5:1 | F#4:0.5 G4:0.5 B4:0.5 E5:0.5 F#5:0.5 F#4:0.5 B4:0.5 E4:0.5",
+    "melody": "G4:1 G4:1 G4:1 G4:1 | A4:1 A4:1 A4:1 A4:1 | C4:1 B4:1 B4:1 B4:1 | D4:1 C4:1 C5:1 C4:1 | E4:1 D4:1 C4:1 D4:1 | F4:1 E4:1 D4:1 E4:1 | G4:1 F4:1 E4:1 F4:1 | A4:2 C4:2",
     "harmony": "Em:4 | Bm:4 | C:4 | D:4 | Em:4 | C:4 | D:4 | Em:4"
   },
   {
@@ -204,8 +204,8 @@ export const EXTRA_SOURCES: SongSource[] = [
     "meaning": "The star festival",
     "credit": "Original song",
     "world": "star",
-    "bpm": 100,
-    "melody": "F5:1 F4:1 A4:2 | A#4:1 D5:1 F4:0.5 G4:0.5 A#4:1 | D5:1 F4:0.5 G4:0.5 A#4:1 E5:1 | G4:0.5 A4:0.5 C5:0.5 F5:0.5 F4:1 A4:1 | A#4:1 D5:1 F4:1 G4:1 | A#4:2 E5:1 F5:1 | A4:1.5 A#4:0.5 D5:1 F4:1 | G4:0.5 A#4:0.5 E5:1 F5:1 F4:1",
+    "bpm": 76,
+    "melody": "A4:1 A4:1 A4:1 A4:1 | C4:1 B4:1 B4:1 B4:1 | D4:1 C4:1 C5:1 C4:1 | E4:1 D4:1 C4:1 D4:1 | F4:1 E4:1 D4:1 E4:1 | G4:1 F4:1 E4:1 F4:1 | A4:1 G4:1 F4:1 G4:1 | C4:2 C4:2",
     "harmony": "F:4 | C:4 | Dm:4 | A#:4 | F:4 | A#:4 | C:4 | F:4"
   },
   {
@@ -215,8 +215,8 @@ export const EXTRA_SOURCES: SongSource[] = [
     "meaning": "Threads of wishes",
     "credit": "Original song",
     "world": "star",
-    "bpm": 108,
-    "melody": "D5:0.5 A3:0.5 D4:0.5 E4:0.5 G4:1 C5:1 | E5:1 C4:1 D4:1 F4:1 | B4:2 C5:1 E5:1 | A3:1.5 C4:0.5 F4:1 G4:1 | B4:0.5 E5:0.5 A3:1 C4:1 F4:1 | B4:1 C5:1 E5:2 | A3:1 C4:1 F4:0.5 G4:0.5 B4:1 | D5:1 B3:0.5 C4:0.5 E4:1 A3:1",
+    "bpm": 84,
+    "melody": "C4:1 B4:1 B4:1 B4:1 | D4:1 C4:1 C5:1 C4:1 | E4:1 D4:1 C4:1 D4:1 | F4:1 E4:1 D4:1 E4:1 | G4:1 F4:1 E4:1 F4:1 | A4:1 G4:1 F4:1 G4:1 | C4:1 A4:1 G4:1 A4:1 | D4:2 C4:2",
     "harmony": "Am:4 | E5:4 | F:4 | G:4 | Am:4 | F:4 | E5:4 | Am:4"
   },
   {
@@ -226,9 +226,9 @@ export const EXTRA_SOURCES: SongSource[] = [
     "meaning": "The star guardian",
     "credit": "Original song",
     "world": "star",
-    "bpm": 122,
+    "bpm": 98,
     "monster": true,
-    "melody": "G4:1 C5:1 D5:1 C4:1 | F4:0.5 G4:0.5 B4:0.5 E5:0.5 C4:0.5 E4:0.5 A4:0.5 B4:0.5 | C5:1.5 E5:0.5 E4:1 F4:1 | A4:0.5 D5:0.5 E5:0.5 D4:0.5 G4:0.5 A4:0.5 C5:0.5 C4:0.5 | F4:1 G4:1 B4:2 | C5:0.5 E5:0.5 E4:0.5 F4:0.5 A4:0.5 D5:0.5 E5:0.5 D4:0.5 | F4:1 B4:0.5 C5:0.5 E5:1 E4:1 | A4:0.5 B4:0.5 D5:0.5 D4:0.5 E4:0.5 G4:0.5 C5:0.5 C4:0.5",
+    "melody": "D4:1 C4:1 C5:1 C4:1 | E4:1 D4:1 C4:1 D4:1 | F4:1 E4:1 D4:1 E4:1 | G4:1 F4:1 E4:1 F4:1 | A4:1 G4:1 F4:1 G4:1 | C4:1 A4:1 G4:1 A4:1 | D4:1 B4:1 A4:1 B4:1 | E4:2 C4:2",
     "harmony": "C:4 | G:4 | Am:4 | F:4 | C:4 | F:4 | G:4 | C:4"
   }
 ]

@@ -66,9 +66,17 @@ function wantsFill(beat: number, difficulty: number) {
   return difficulty >= 3
 }
 
+const LATE_WORLDS = new Set(['space', 'bamboo', 'lantern', 'snow', 'firework', 'star'])
+
 export function chartLevel(song: Song, difficulty: Difficulty = 'medium') {
   if (song.world === 'pop') return { easy: 0, medium: 2, hard: 4 }[difficulty]
-  return WORLDS.findIndex((world) => world.id === song.world)
+  const level = WORLDS.findIndex((world) => world.id === song.world)
+  // Moon Rabbit Sky and later stay on the gentler patterns: few extra notes, and no pairs.
+  return LATE_WORLDS.has(song.world) ? Math.min(level, 1) : level
+}
+
+export function windowsFor(song: Song) {
+  return LATE_WORLDS.has(song.world) ? { perfect: 0.14, ok: 0.28 } : { perfect: 0.08, ok: 0.18 }
 }
 
 /** Turns a melody into something to play on A, S, D and F. */

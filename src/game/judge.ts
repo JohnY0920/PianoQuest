@@ -42,9 +42,14 @@ export class Judge {
   private readonly holds = new Map<number, number>()
   private next = 0
 
-  constructor(notes: readonly TimedNote[]) {
+  private readonly perfectWindow: number
+  private readonly okWindow: number
+
+  constructor(notes: readonly TimedNote[], windows = { perfect: PERFECT_WINDOW, ok: OK_WINDOW }) {
     this.notes = notes
     this.results = notes.map(() => undefined)
+    this.perfectWindow = windows.perfect
+    this.okWindow = windows.ok
   }
 
   /**
@@ -56,12 +61,12 @@ export class Judge {
     let nearest = -1
     for (let i = this.next; i < this.notes.length; i++) {
       const note = this.notes[i]
-      if (note.time - time > OK_WINDOW + EDGE) break
-      if (this.results[i] || time - note.time > OK_WINDOW + EDGE) continue
+      if (note.time - time > this.okWindow + EDGE) break
+      if (this.results[i] || time - note.time > this.okWindow + EDGE) continue
       const distance = Math.abs(note.time - time)
       if (note.lane === lane) {
         if (note.end !== undefined) this.holds.set(lane, i)
-        return this.record(i, distance <= PERFECT_WINDOW + EDGE ? 'perfect' : 'ok')
+        return this.record(i, distance <= this.perfectWindow + EDGE ? 'perfect' : 'ok')
       }
       if (nearest < 0 || distance < Math.abs(this.notes[nearest].time - time)) nearest = i
     }
@@ -73,7 +78,7 @@ export class Judge {
     const index = this.holds.get(lane)
     if (index === undefined) return null
     this.holds.delete(lane)
-    const early = this.notes[index].end! - time > OK_WINDOW + EDGE
+    const early = this.notes[index].end! - time > this.okWindow + EDGE
     return this.record(index, early ? 'wrong' : 'perfect')
   }
 
@@ -89,7 +94,7 @@ export class Judge {
     while (this.next < this.notes.length) {
       const i = this.next
       if (!this.results[i]) {
-        if (time - this.notes[i].time <= OK_WINDOW + EDGE) break
+        if (time - this.notes[i].time <= this.okWindow + EDGE) break
         settled.push(this.record(i, 'wrong'))
       }
       this.next++

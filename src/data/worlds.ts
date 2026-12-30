@@ -30,12 +30,12 @@ export const WORLDS: World[] = [
   { id: 'ocean', name: 'Dragon Palace Sea', japanese: 'りゅうぐうの海', unlockLevel: 2, fallSeconds: 1.95, color: '#2fa8b8' },
   { id: 'candy', name: 'Wagashi Town', japanese: 'おかしの町', unlockLevel: 3, fallSeconds: 1.8, color: '#8dbb4b' },
   { id: 'volcano', name: 'Mount Fuji Festival', japanese: 'ふじ山まつり', unlockLevel: 4, fallSeconds: 1.7, color: '#e8492f' },
-  { id: 'space', name: 'Moon Rabbit Sky', japanese: '月うさぎの空', unlockLevel: 5, fallSeconds: 1.6, color: '#f3c444' },
-  { id: 'bamboo', name: 'Bamboo Grove', japanese: 'たけの林', unlockLevel: 6, fallSeconds: 1.5, color: '#6fbf73' },
-  { id: 'lantern', name: 'Lantern Night', japanese: 'ちょうちんの夜', unlockLevel: 7, fallSeconds: 1.42, color: '#ff8a4c' },
-  { id: 'snow', name: 'Snow Village', japanese: 'ゆきの村', unlockLevel: 8, fallSeconds: 1.34, color: '#8eb7e8' },
-  { id: 'firework', name: 'Firework Bay', japanese: 'はなびの湾', unlockLevel: 9, fallSeconds: 1.26, color: '#c084fc' },
-  { id: 'star', name: 'Star Festival', japanese: 'たなばた', unlockLevel: 10, fallSeconds: 1.18, color: '#f0c14a' },
+  { id: 'space', name: 'Moon Rabbit Sky', japanese: '月うさぎの空', unlockLevel: 5, fallSeconds: 2.05, color: '#f3c444' },
+  { id: 'bamboo', name: 'Bamboo Grove', japanese: 'たけの林', unlockLevel: 6, fallSeconds: 1.95, color: '#6fbf73' },
+  { id: 'lantern', name: 'Lantern Night', japanese: 'ちょうちんの夜', unlockLevel: 7, fallSeconds: 1.9, color: '#ff8a4c' },
+  { id: 'snow', name: 'Snow Village', japanese: 'ゆきの村', unlockLevel: 8, fallSeconds: 1.85, color: '#8eb7e8' },
+  { id: 'firework', name: 'Firework Bay', japanese: 'はなびの湾', unlockLevel: 9, fallSeconds: 1.8, color: '#c084fc' },
+  { id: 'star', name: 'Star Festival', japanese: 'たなばた', unlockLevel: 10, fallSeconds: 1.75, color: '#f0c14a' },
 ]
 
 export const BUDDIES: Buddy[] = [
