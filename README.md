@@ -20,15 +20,17 @@ npm run build    # production files in dist/
 - Squares are quick notes. Long blocks are held: keep the key down until the whole block has slid into the piano. Letting go early is Wrong, and letting go late is fine.
 - From Wagashi Town on, some notes come in pairs. Press both keys together.
 - Within 0.08 seconds is Perfect (100 points). Within 0.18 seconds is OK (50 points). A wrong key or a missed note is Wrong (0 points). Holding a note to the end scores another Perfect.
-- Later worlds fall faster and add more drum notes between the notes of the tune.
+- Each world is a little harder than the one before it: notes fall a little faster, and later worlds add more drum notes and pairs. Moon Rabbit Sky and the worlds after it stay easier than they used to be.
 - You can't fail a song. 80% of the possible points earns 3 stars, and 50% earns 2.
 - Level 2 takes 2,000 points, and each level after that takes 500 more than the one before.
 - Esc pauses. **Home screen** is in the pause menu, on the world map and after each song.
 - The first time you open the game, it asks for your name and remembers it on this device. There is no verification code.
 - **Pop** lists 30 original songs. Each one can be played on easy, medium or hard.
 - **Training** plays the hard parts of songs that do not have 3 stars yet, and repeats a part until it has no Wrong.
+- **Piano buddy** is on the home screen. It tells you which song to play next and which song to practise. You can use it 3 times a day. After that, it says to come back tomorrow.
 - **Buddy tracker** lists every buddy and the monster song you need to beat to get them.
 - **Buddies** shows the buddies you have met and the ones still unknown.
+- Mimi the kitten is a secret buddy. She joins when you get 2 or 3 stars on any pop song on medium. Easy and hard do not unlock her.
 - A monster song keeps its points when you get 2 or 3 stars. With 1 star, the monster wins and those points do not count.
 
 Every world uses A S D F. The third song is the monster song.

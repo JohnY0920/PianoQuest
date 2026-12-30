@@ -2,7 +2,7 @@ export type WorldId =
   | 'forest' | 'ocean' | 'candy' | 'volcano' | 'space'
   | 'bamboo' | 'lantern' | 'snow' | 'firework' | 'star'
   | 'pop'
-export type BuddyId = 'kon' | 'tako' | 'mochi' | 'doron' | 'tsuki' | 'suzu' | 'cho' | 'yuki' | 'hana' | 'hoshi'
+export type BuddyId = 'kon' | 'tako' | 'mochi' | 'doron' | 'tsuki' | 'suzu' | 'cho' | 'yuki' | 'hana' | 'hoshi' | 'mimi'
 export type BuddyPart = 'flute' | 'shamisen' | 'mokkin' | 'taiko' | 'koto'
 
 export interface World {
@@ -21,7 +21,7 @@ export interface Buddy {
   kind: string
   instrument: string
   blurb: string
-  world: Exclude<WorldId, 'pop'>
+  world: WorldId
   part: BuddyPart
 }
 
@@ -30,12 +30,12 @@ export const WORLDS: World[] = [
   { id: 'ocean', name: 'Dragon Palace Sea', japanese: 'りゅうぐうの海', unlockLevel: 2, fallSeconds: 1.95, color: '#2fa8b8' },
   { id: 'candy', name: 'Wagashi Town', japanese: 'おかしの町', unlockLevel: 3, fallSeconds: 1.8, color: '#8dbb4b' },
   { id: 'volcano', name: 'Mount Fuji Festival', japanese: 'ふじ山まつり', unlockLevel: 4, fallSeconds: 1.7, color: '#e8492f' },
-  { id: 'space', name: 'Moon Rabbit Sky', japanese: '月うさぎの空', unlockLevel: 5, fallSeconds: 2.05, color: '#f3c444' },
-  { id: 'bamboo', name: 'Bamboo Grove', japanese: 'たけの林', unlockLevel: 6, fallSeconds: 1.95, color: '#6fbf73' },
-  { id: 'lantern', name: 'Lantern Night', japanese: 'ちょうちんの夜', unlockLevel: 7, fallSeconds: 1.9, color: '#ff8a4c' },
-  { id: 'snow', name: 'Snow Village', japanese: 'ゆきの村', unlockLevel: 8, fallSeconds: 1.85, color: '#8eb7e8' },
-  { id: 'firework', name: 'Firework Bay', japanese: 'はなびの湾', unlockLevel: 9, fallSeconds: 1.8, color: '#c084fc' },
-  { id: 'star', name: 'Star Festival', japanese: 'たなばた', unlockLevel: 10, fallSeconds: 1.75, color: '#f0c14a' },
+  { id: 'space', name: 'Moon Rabbit Sky', japanese: '月うさぎの空', unlockLevel: 5, fallSeconds: 1.64, color: '#f3c444' },
+  { id: 'bamboo', name: 'Bamboo Grove', japanese: 'たけの林', unlockLevel: 6, fallSeconds: 1.58, color: '#6fbf73' },
+  { id: 'lantern', name: 'Lantern Night', japanese: 'ちょうちんの夜', unlockLevel: 7, fallSeconds: 1.52, color: '#ff8a4c' },
+  { id: 'snow', name: 'Snow Village', japanese: 'ゆきの村', unlockLevel: 8, fallSeconds: 1.46, color: '#8eb7e8' },
+  { id: 'firework', name: 'Firework Bay', japanese: 'はなびの湾', unlockLevel: 9, fallSeconds: 1.4, color: '#c084fc' },
+  { id: 'star', name: 'Star Festival', japanese: 'たなばた', unlockLevel: 10, fallSeconds: 1.34, color: '#f0c14a' },
 ]
 
 export const BUDDIES: Buddy[] = [
@@ -49,7 +49,11 @@ export const BUDDIES: Buddy[] = [
   { id: 'yuki', name: 'Yuki', kind: 'snow bunny', instrument: 'Mokkin xylophone', blurb: 'Taps bright notes that sound like falling snow.', world: 'snow', part: 'mokkin' },
   { id: 'hana', name: 'Hana', kind: 'sparrow', instrument: 'Taiko drum', blurb: 'Keeps the firework beat. Don, don, ka!', world: 'firework', part: 'taiko' },
   { id: 'hoshi', name: 'Hoshi', kind: 'star child', instrument: 'Koto', blurb: 'Plays wishes down from the summer stars.', world: 'star', part: 'koto' },
+  { id: 'mimi', name: 'Mimi', kind: 'kitten', instrument: 'Mokkin xylophone', blurb: 'Hums the pop songs and taps the bright notes.', world: 'pop', part: 'mokkin' },
 ]
+
+export const buddyHome = (buddy: Buddy) => (buddy.world === 'pop' ? 'Pop songs' : worldById(buddy.world).name)
+export const buddyColor = (buddy: Buddy) => (buddy.world === 'pop' ? '#f7819f' : worldById(buddy.world).color)
 
 export const worldById = (id: World['id']) => WORLDS.find((world) => world.id === id)!
 export const buddyById = (id: BuddyId) => BUDDIES.find((buddy) => buddy.id === id)!

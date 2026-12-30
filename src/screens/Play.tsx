@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { worldById, type Buddy } from '@/data/worlds'
 import { audio } from '@/game/audio'
-import { buildChart, KEY_COUNT, LANES, windowsFor, type Difficulty, type Lane } from '@/game/chart'
+import { buildChart, KEY_COUNT, LANES, type Difficulty, type Lane } from '@/game/chart'
 import { emptyTally, Judge, type Hit, type Judgement, type Tally } from '@/game/judge'
 import { SongPlayer, timeNotes, timingFor } from '@/game/player'
 import { levelFor } from '@/game/progress'
@@ -91,7 +91,7 @@ export function Play({ song, difficulty, band: initialBand, startPoints, hint, o
 
   useEffect(() => {
     const player = new SongPlayer(song, band.map((buddy) => buddy.id))
-    const judge = new Judge(notes, windowsFor(song))
+    const judge = new Judge(notes)
     game.current = { player, judge }
     let frame = 0
 
