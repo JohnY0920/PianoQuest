@@ -1,6 +1,6 @@
 # Piano Quest
 
-A kawaii Japanese festival piano game for the browser. It is a rhythm game: notes fall in time with the song, and you hit them with A, S, D and F. Harder worlds add J, K, L and ; for your right hand. "Perfect!", "OK" or "Wrong" floats up, points raise your level, and levels unlock new worlds and instrument buddies who play along with you.
+A kawaii Japanese festival piano game for the browser. It is a rhythm game: notes fall in time with the song, and you hit them with A, S, D and F. "Perfect!", "OK" or "Wrong" floats up, points raise your level, and levels open new worlds. Each world ends with a monster song. Get 3 stars on it and that world's buddy joins your band.
 
 ## Run it
 
@@ -16,23 +16,35 @@ npm run build    # production files in dist/
 
 ## How to play
 
-- Each lane has its own key. Press it when a block in that lane lands on the rope above the piano. The first two worlds use **A S D F**, Wagashi Town adds **J K**, and the last two worlds add **L ;**. On a touch screen, tap the piano keys.
+- Each lane has its own key: **A S D F**. Press it when a block in that lane lands on the rope above the piano. On a touch screen, tap the piano keys.
 - Squares are quick notes. Long blocks are held: keep the key down until the whole block has slid into the piano. Letting go early is Wrong, and letting go late is fine.
-- From Wagashi Town on, some notes come in pairs. Press both keys together, one with each hand.
+- From Wagashi Town on, some notes come in pairs. Press both keys together.
 - Within 0.08 seconds is Perfect (100 points). Within 0.18 seconds is OK (50 points). A wrong key or a missed note is Wrong (0 points). Holding a note to the end scores another Perfect.
 - Later worlds fall faster and add more drum notes between the notes of the tune.
 - You can't fail a song. 80% of the possible points earns 3 stars, and 50% earns 2.
 - Level 2 takes 2,000 points, and each level after that takes 500 more than the one before.
 - Esc pauses. **Home screen** is in the pause menu, on the world map and after each song.
-- **Buddies** on the home screen shows the buddies you have met and the ones still unknown.
+- The first time you open the game, it asks for your name and remembers it on this device. There is no verification code.
+- **Pop** lists 30 original songs. Each one can be played on easy, medium or hard.
+- **Training** plays the hard parts of songs that do not have 3 stars yet, and repeats a part until it has no Wrong.
+- **Buddy tracker** lists every buddy and the monster song you need to beat to get them.
+- **Buddies** shows the buddies you have met and the ones still unknown.
+- A monster song only keeps its points when you get 3 stars.
 
-| World | Opens at | Keys | Songs | Buddy | Joins at |
-| --- | --- | --- | --- | --- | --- |
-| Sakura Forest | Level 1 | A S D F | Sakura Sakura, Donguri Korokoro | Kon the fox, flute | Level 2 |
-| Dragon Palace Sea | Level 3 | A S D F | Urashima Taro, Soran Bushi | Tako the octopus, shamisen | Level 4 |
-| Wagashi Town | Level 5 | A S D F J K | Chatsumi, Momotaro | Mochi the rice cake, xylophone | Level 6 |
-| Mount Fuji Festival | Level 7 | A S D F J K L ; | Fuji no Yama, Mura Matsuri | Doron the dragon, taiko | Level 8 |
-| Moon Rabbit Sky | Level 9 | A S D F J K L ; | Usagi, Kojo no Tsuki | Tsuki the moon rabbit, koto | Level 10 |
+Every world uses A S D F. The third song is the monster song.
+
+| World | Opens at | Songs | Buddy |
+| --- | --- | --- | --- |
+| Sakura Forest | Level 1 | Sakura Sakura, Donguri Korokoro, Hotaru no Hikari | Kon the fox |
+| Dragon Palace Sea | Level 2 | Urashima Taro, Soran Bushi, Umi no Komoriuta | Tako the octopus |
+| Wagashi Town | Level 3 | Chatsumi, Momotaro, Ame no Machi | Mochi the rice cake |
+| Mount Fuji Festival | Level 4 | Fuji no Yama, Mura Matsuri, Kemuri no Uta | Doron the dragon |
+| Moon Rabbit Sky | Level 5 | Usagi, Kojo no Tsuki, Hoshi no Komoriuta | Tsuki the moon rabbit |
+| Bamboo Grove | Level 6 | Take no Michi, Sasa no Yume, Take no Mamorigami | Suzu the tanuki |
+| Lantern Night | Level 7 | Akari no Yoru, Cho no Mai, Akari no Mamorigami | Cho the butterfly |
+| Snow Village | Level 8 | Yuki no Asa, Fuyu no Komichi, Yuki no Mamorigami | Yuki the snow bunny |
+| Firework Bay | Level 9 | Hanabi no Uta, Natsu no Sora, Hanabi no Mamorigami | Hana the sparrow |
+| Star Festival | Level 10 | Tanabata, Negai no Ito, Hoshi no Mamorigami | Hoshi the star child |
 
 Progress is saved in the browser's local storage, on that device only.
 

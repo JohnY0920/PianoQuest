@@ -65,7 +65,7 @@ describe('song clock', () => {
 
 describe('piano roll', () => {
   it.each(SONGS)('keeps every note of $title, in sections one screen tall', (song) => {
-    const { fallSeconds } = WORLDS.find(({ id }) => id === song.world)!
+    const fallSeconds = song.world === 'pop' ? 1.7 : WORLDS.find(({ id }) => id === song.world)!.fallSeconds
     const notes = timeNotes(buildChart(song), timingFor(song))
     const sections = splitRoll(notes, [timingFor(song).leadIn], fallSeconds)
     expect(sections.flatMap((section) => section.notes.map(({ index }) => index))).toEqual(notes.map((_, index) => index))

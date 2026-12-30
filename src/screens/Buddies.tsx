@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
 import { BUDDIES, worldById, type Buddy, type BuddyId } from '@/data/worlds'
 import { audio } from '@/game/audio'
-import { levelFor, type Progress } from '@/game/progress'
+import { buddyMet, type Progress } from '@/game/progress'
 
 interface BuddiesProps {
   progress: Progress
@@ -18,9 +18,8 @@ interface BuddiesProps {
 }
 
 export function Buddies({ progress, backTo, onToggle, onBack }: BuddiesProps) {
-  const level = levelFor(progress.points)
-  const met = BUDDIES.filter((buddy) => level >= buddy.unlockLevel)
-  const unknown = BUDDIES.filter((buddy) => level < buddy.unlockLevel)
+  const met = BUDDIES.filter((buddy) => buddyMet(buddy, progress.best))
+  const unknown = BUDDIES.filter((buddy) => !buddyMet(buddy, progress.best))
   return (
     <main className="min-h-dvh bg-blossom p-3 pb-10 sm:p-5">
       <header className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-5 gap-y-3">
@@ -40,7 +39,7 @@ export function Buddies({ progress, backTo, onToggle, onBack }: BuddiesProps) {
             </Cards>
           </>
         ) : (
-          <p>You haven’t met anyone yet. Play songs to reach level {unknown[0].unlockLevel}, and your first buddy will join you.</p>
+          <p>You haven’t met anyone yet. Get 3 stars on a world’s monster song, and that world’s buddy will join you.</p>
         )}
       </Group>
 
@@ -52,7 +51,7 @@ export function Buddies({ progress, backTo, onToggle, onBack }: BuddiesProps) {
                 <Portrait buddy={buddy} artClassName="opacity-50 brightness-0" />
                 <h3 className="mt-3 font-heading text-xl"><span aria-hidden="true">???</span><span className="sr-only">Unknown buddy</span></h3>
                 <p>Someone from {worldById(buddy.world).name} is waiting to meet you.</p>
-                <p className="mt-2 flex items-center gap-1.5 font-heading"><LockIcon className="size-4" /> Joins at level {buddy.unlockLevel}</p>
+                <p className="mt-2 flex items-center gap-1.5 font-heading"><LockIcon className="size-4" /> Joins after the monster song</p>
               </li>
             ))}
           </Cards>

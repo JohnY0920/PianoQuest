@@ -1,4 +1,6 @@
 import type { WorldId } from '@/data/worlds'
+import { EXTRA_SOURCES } from './extraSongs'
+import { POP_SOURCES } from './popSongs'
 
 export interface SongNote {
   /** Start, in beats from the beginning of the melody. */
@@ -22,6 +24,8 @@ export interface Song {
   meaning: string
   credit: string
   world: WorldId
+  /** The last song of a world. It only counts when it earns 3 stars. */
+  monster?: boolean
   bpm: number
   notes: SongNote[]
   chords: Chord[]
@@ -63,8 +67,6 @@ export function parseChords(source: string): Chord[] {
   }
   return chords
 }
-
-type SongSource = Omit<Song, 'notes' | 'chords' | 'lengthBeats'> & { melody: string; harmony: string }
 
 /** `L` marks a long-short pair, the bouncy rhythm many shoka songs use. */
 const L = '.667'
@@ -206,11 +208,17 @@ const SOURCES: SongSource[] = [
   },
 ]
 
-export const SONGS: Song[] = SOURCES.map(({ melody, harmony, ...song }) => ({
-  ...song,
-  ...parseMelody(melody),
-  chords: parseChords(harmony),
-}))
+export type SongSource = Omit<Song, 'notes' | 'chords' | 'lengthBeats'> & { melody: string; harmony: string }
 
-export const songById = (id: string) => SONGS.find((song) => song.id === id)
+const build = (source: SongSource): Song => {
+  const { melody, harmony, ...song } = source
+  return { ...song, ...parseMelody(melody), chords: parseChords(harmony) }
+}
+
+export const SONGS: Song[] = [...SOURCES, ...EXTRA_SOURCES].map(build)
+export const POP_SONGS: Song[] = POP_SOURCES.map(build)
+export const ALL_SONGS: Song[] = [...SONGS, ...POP_SONGS]
+
+export const songById = (id: string) => ALL_SONGS.find((song) => song.id === id)
 export const songsInWorld = (world: WorldId) => SONGS.filter((song) => song.world === world)
+export const monsterOf = (world: WorldId) => songsInWorld(world).find((song) => song.monster)

@@ -1,15 +1,17 @@
-export type WorldId = 'forest' | 'ocean' | 'candy' | 'volcano' | 'space'
-export type BuddyId = 'kon' | 'tako' | 'mochi' | 'doron' | 'tsuki'
+export type WorldId =
+  | 'forest' | 'ocean' | 'candy' | 'volcano' | 'space'
+  | 'bamboo' | 'lantern' | 'snow' | 'firework' | 'star'
+  | 'pop'
+export type BuddyId = 'kon' | 'tako' | 'mochi' | 'doron' | 'tsuki' | 'suzu' | 'cho' | 'yuki' | 'hana' | 'hoshi'
+export type BuddyPart = 'flute' | 'shamisen' | 'mokkin' | 'taiko' | 'koto'
 
 export interface World {
-  id: WorldId
+  id: Exclude<WorldId, 'pop'>
   name: string
   japanese: string
   unlockLevel: number
   /** Seconds a note takes to fall from the top of the lane to the line. */
   fallSeconds: number
-  /** How many piano keys its songs use. The right hand joins after the first four. */
-  keys: 4 | 6 | 8
   color: string
 }
 
@@ -19,25 +21,36 @@ export interface Buddy {
   kind: string
   instrument: string
   blurb: string
-  world: WorldId
-  unlockLevel: number
+  world: Exclude<WorldId, 'pop'>
+  part: BuddyPart
 }
 
 export const WORLDS: World[] = [
-  { id: 'forest', name: 'Sakura Forest', japanese: 'さくらの森', unlockLevel: 1, fallSeconds: 2.1, keys: 4, color: '#f7819f' },
-  { id: 'ocean', name: 'Dragon Palace Sea', japanese: 'りゅうぐうの海', unlockLevel: 3, fallSeconds: 1.85, keys: 4, color: '#2fa8b8' },
-  { id: 'candy', name: 'Wagashi Town', japanese: 'おかしの町', unlockLevel: 5, fallSeconds: 1.6, keys: 6, color: '#8dbb4b' },
-  { id: 'volcano', name: 'Mount Fuji Festival', japanese: 'ふじ山まつり', unlockLevel: 7, fallSeconds: 1.4, keys: 8, color: '#e8492f' },
-  { id: 'space', name: 'Moon Rabbit Sky', japanese: '月うさぎの空', unlockLevel: 9, fallSeconds: 1.2, keys: 8, color: '#f3c444' },
+  { id: 'forest', name: 'Sakura Forest', japanese: 'さくらの森', unlockLevel: 1, fallSeconds: 2.1, color: '#f7819f' },
+  { id: 'ocean', name: 'Dragon Palace Sea', japanese: 'りゅうぐうの海', unlockLevel: 2, fallSeconds: 1.95, color: '#2fa8b8' },
+  { id: 'candy', name: 'Wagashi Town', japanese: 'おかしの町', unlockLevel: 3, fallSeconds: 1.8, color: '#8dbb4b' },
+  { id: 'volcano', name: 'Mount Fuji Festival', japanese: 'ふじ山まつり', unlockLevel: 4, fallSeconds: 1.7, color: '#e8492f' },
+  { id: 'space', name: 'Moon Rabbit Sky', japanese: '月うさぎの空', unlockLevel: 5, fallSeconds: 1.6, color: '#f3c444' },
+  { id: 'bamboo', name: 'Bamboo Grove', japanese: 'たけの林', unlockLevel: 6, fallSeconds: 1.5, color: '#6fbf73' },
+  { id: 'lantern', name: 'Lantern Night', japanese: 'ちょうちんの夜', unlockLevel: 7, fallSeconds: 1.42, color: '#ff8a4c' },
+  { id: 'snow', name: 'Snow Village', japanese: 'ゆきの村', unlockLevel: 8, fallSeconds: 1.34, color: '#8eb7e8' },
+  { id: 'firework', name: 'Firework Bay', japanese: 'はなびの湾', unlockLevel: 9, fallSeconds: 1.26, color: '#c084fc' },
+  { id: 'star', name: 'Star Festival', japanese: 'たなばた', unlockLevel: 10, fallSeconds: 1.18, color: '#f0c14a' },
 ]
 
 export const BUDDIES: Buddy[] = [
-  { id: 'kon', name: 'Kon', kind: 'fox', instrument: 'Shinobue flute', blurb: 'Whistles the tune along with you.', world: 'forest', unlockLevel: 2 },
-  { id: 'tako', name: 'Tako', kind: 'octopus', instrument: 'Shamisen', blurb: 'Eight arms, three strings, always on the offbeat.', world: 'ocean', unlockLevel: 4 },
-  { id: 'mochi', name: 'Mochi', kind: 'rice cake', instrument: 'Mokkin xylophone', blurb: 'Soft and squishy, but plays very quick notes.', world: 'candy', unlockLevel: 6 },
-  { id: 'doron', name: 'Doron', kind: 'dragon', instrument: 'Taiko drum', blurb: 'Brings the big festival beat. Don, don, ka!', world: 'volcano', unlockLevel: 8 },
-  { id: 'tsuki', name: 'Tsuki', kind: 'moon rabbit', instrument: 'Koto', blurb: 'Rolls sparkling chords down from the moon.', world: 'space', unlockLevel: 10 },
+  { id: 'kon', name: 'Kon', kind: 'fox', instrument: 'Shinobue flute', blurb: 'Whistles the tune along with you.', world: 'forest', part: 'flute' },
+  { id: 'tako', name: 'Tako', kind: 'octopus', instrument: 'Shamisen', blurb: 'Eight arms, three strings, always on the offbeat.', world: 'ocean', part: 'shamisen' },
+  { id: 'mochi', name: 'Mochi', kind: 'rice cake', instrument: 'Mokkin xylophone', blurb: 'Soft and squishy, but plays very quick notes.', world: 'candy', part: 'mokkin' },
+  { id: 'doron', name: 'Doron', kind: 'dragon', instrument: 'Taiko drum', blurb: 'Brings the big festival beat. Don, don, ka!', world: 'volcano', part: 'taiko' },
+  { id: 'tsuki', name: 'Tsuki', kind: 'moon rabbit', instrument: 'Koto', blurb: 'Rolls sparkling chords down from the moon.', world: 'space', part: 'koto' },
+  { id: 'suzu', name: 'Suzu', kind: 'tanuki', instrument: 'Shinobue flute', blurb: 'Hums the tune from between the bamboo.', world: 'bamboo', part: 'flute' },
+  { id: 'cho', name: 'Cho', kind: 'butterfly', instrument: 'Shamisen', blurb: 'Flutters on the offbeat under the lanterns.', world: 'lantern', part: 'shamisen' },
+  { id: 'yuki', name: 'Yuki', kind: 'snow bunny', instrument: 'Mokkin xylophone', blurb: 'Taps bright notes that sound like falling snow.', world: 'snow', part: 'mokkin' },
+  { id: 'hana', name: 'Hana', kind: 'sparrow', instrument: 'Taiko drum', blurb: 'Keeps the firework beat. Don, don, ka!', world: 'firework', part: 'taiko' },
+  { id: 'hoshi', name: 'Hoshi', kind: 'star child', instrument: 'Koto', blurb: 'Plays wishes down from the summer stars.', world: 'star', part: 'koto' },
 ]
 
-export const worldById = (id: WorldId) => WORLDS.find((world) => world.id === id)!
+export const worldById = (id: World['id']) => WORLDS.find((world) => world.id === id)!
 export const buddyById = (id: BuddyId) => BUDDIES.find((buddy) => buddy.id === id)!
+export const buddyOf = (world: World['id']) => BUDDIES.find((buddy) => buddy.world === world)!

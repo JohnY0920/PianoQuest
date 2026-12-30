@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { BUDDIES, WORLDS, worldById } from '@/data/worlds'
+import { BUDDIES, WORLDS } from '@/data/worlds'
 import { arrange } from './arrange'
-import { buildChart, LEFT_HAND_KEYS } from './chart'
+import { buildChart, KEY_COUNT } from './chart'
 import { emptyTally, Judge, starsFor } from './judge'
 import {
   bandFor, emptyProgress, finishSong, levelFor, levelProgress, parseProgress, pointsForLevel,
 } from './progress'
-import { parseMelody, SONGS, songsInWorld } from './songs'
+import { ALL_SONGS, monsterOf, parseMelody, POP_SONGS, SONGS, songsInWorld } from './songs'
+import { songById } from './songs'
 
 const perfectRun = (notes: number) => ({ ...emptyTally(), perfect: notes, points: notes * 100, combo: notes, maxCombo: notes })
 
@@ -94,18 +95,17 @@ describe('judging', () => {
 })
 
 describe('charts', () => {
-  const charts = SONGS.map((song) => [song.title, song, buildChart(song)] as const)
+  const charts = ALL_SONGS.flatMap((song) => (song.world === 'pop' ? (['easy', 'medium', 'hard'] as const) : (['medium'] as const)).map((difficulty) => [`${song.title} ${difficulty}`, song, buildChart(song, difficulty)] as const))
 
-  it.each(charts)('%s is playable on the keys its world uses', (_, song, chart) => {
+  it.each(charts)('%s is playable on A, S, D and F', (_, song, chart) => {
     expect(chart.filter((note) => note.midi !== null).map((note) => note.midi)).toEqual(song.notes.map((note) => note.midi))
-    const { keys } = worldById(song.world)
-    expect([...new Set(chart.map((note) => note.lane))].sort()).toEqual(Array.from({ length: keys }, (_, lane) => lane))
+    expect([...new Set(chart.map((note) => note.lane))].sort()).toEqual(Array.from({ length: KEY_COUNT }, (_, lane) => lane))
     chart.forEach((note, index) => {
       const together = chart.filter((other) => other.beat === note.beat).map((other) => other.lane)
       expect(together.length).toBeLessThanOrEqual(2)
       expect(new Set(together).size).toBe(together.length)
       // Pairs take one key from each hand.
-      if (together.length === 2) expect(together.filter((lane) => lane < LEFT_HAND_KEYS)).toHaveLength(1)
+      if (together.length === 2) expect(together[0]).not.toBe(together[1])
       const nextHere = chart.slice(index + 1).find((other) => other.lane === note.lane)
       if (nextHere) expect(nextHere.beat - note.beat - note.hold).toBeGreaterThanOrEqual(0.25 - 1e-6)
       // Only one key is ever held, and nothing else needs pressing meanwhile.
@@ -122,12 +122,8 @@ describe('charts', () => {
     }
   })
 
-  it('has holds from the first world, and pairs only from the third', () => {
-    for (const [, song, chart] of charts) {
-      expect(chart.some((note) => note.hold > 0)).toBe(true)
-      const hasPairs = chart.some((note, index) => chart[index + 1]?.beat === note.beat)
-      expect(hasPairs).toBe(!['forest', 'ocean'].includes(song.world))
-    }
+  it('has holds in the festival songs', () => {
+    for (const song of SONGS) expect(buildChart(song).some((note) => note.hold > 0)).toBe(true)
   })
 })
 
@@ -141,16 +137,21 @@ describe('levels and unlocks', () => {
   })
 
   it('reports every buddy and world unlocked by one song', () => {
-    const { progress, outcome } = finishSong(emptyProgress(), 'sakura', perfectRun(50))
-    expect(progress.points).toBe(5000)
-    expect(outcome.newBuddies.map((buddy) => buddy.id)).toEqual(['kon'])
-    expect(outcome.newWorlds.map((world) => world.id)).toEqual(['ocean'])
-    expect(bandFor(progress).map((buddy) => buddy.id)).toEqual(['kon'])
+    const monster = songById('hotaru')!
+    const lost = finishSong(emptyProgress(), monster, { ...emptyTally(), wrong: 20, points: 200 })
+    expect(lost.outcome.monsterLost).toBe(true)
+    expect(lost.progress.points).toBe(0)
+    expect(lost.outcome.newBuddies).toEqual([])
+    const won = finishSong(emptyProgress(), monster, perfectRun(50))
+    expect(won.progress.points).toBe(5000)
+    expect(won.outcome.newBuddies.map((buddy) => buddy.id)).toEqual(['kon'])
+    expect(bandFor(won.progress).map((buddy) => buddy.id)).toEqual(['kon'])
   })
 
   it('keeps the best stars and score when a replay goes worse', () => {
-    const first = finishSong(emptyProgress(), 'sakura', perfectRun(50)).progress
-    const second = finishSong(first, 'sakura', { ...emptyTally(), wrong: 50 })
+    const sakura = songById('sakura')!
+    const first = finishSong(emptyProgress(), sakura, perfectRun(50)).progress
+    const second = finishSong(first, sakura, { ...emptyTally(), wrong: 50 })
     expect(second.progress.best.sakura).toEqual({ stars: 3, points: 5000 })
     expect(second.outcome.newRecord).toBe(false)
   })
@@ -160,7 +161,7 @@ describe('levels and unlocks', () => {
     WORLDS.forEach((world, index) => {
       expect(levelFor(points)).toBeGreaterThanOrEqual(world.unlockLevel)
       for (const song of songsInWorld(world.id)) points += buildChart(song).reduce((sum, note) => sum + (note.hold ? 140 : 70), 0)
-      const next = WORLDS[index + 1]?.unlockLevel ?? BUDDIES.at(-1)!.unlockLevel
+      const next = WORLDS[index + 1]?.unlockLevel ?? 10
       expect(levelFor(points)).toBeGreaterThanOrEqual(next)
     })
   })
@@ -168,7 +169,7 @@ describe('levels and unlocks', () => {
 
 describe('saved progress', () => {
   it('survives a round trip', () => {
-    const { progress } = finishSong(emptyProgress(), 'fuji', perfectRun(55))
+    const { progress } = finishSong({ ...emptyProgress(), name: 'Mina' }, songById('fuji')!, perfectRun(55))
     const saved = { ...progress, resting: ['kon' as const], muted: true }
     expect(parseProgress(JSON.stringify(saved))).toEqual(saved)
   })
@@ -179,11 +180,16 @@ describe('saved progress', () => {
 })
 
 describe('songs', () => {
-  it('puts two songs in every world', () => {
-    for (const world of WORLDS) expect(songsInWorld(world.id)).toHaveLength(2)
+  it('puts three songs in every world, and the last one is the monster', () => {
+    expect(WORLDS).toHaveLength(10)
+    expect(POP_SONGS).toHaveLength(30)
+    for (const world of WORLDS) {
+      expect(songsInWorld(world.id)).toHaveLength(3)
+      expect(monsterOf(world.id)?.monster).toBe(true)
+    }
   })
 
-  it.each(SONGS.map((song) => [song.title, song] as const))('%s has full bars and matching chords', (_, song) => {
+  it.each(ALL_SONGS.map((song) => [song.title, song] as const))('%s has full bars and matching chords', (_, song) => {
     const chordBeats = song.chords.reduce((sum, chord) => sum + chord.beats, 0)
     expect(song.lengthBeats).toBeCloseTo(chordBeats, 3)
     expect(song.lengthBeats % 4).toBeCloseTo(0, 3)
@@ -196,10 +202,10 @@ describe('songs', () => {
   it('adds a part for each buddy in the band', () => {
     const parts = (band: Parameters<typeof arrange>[1]) => new Set(arrange(SONGS[0], band).map((event) => event.instrument))
     const alone = parts([])
-    const extra = { kon: 'flute', tako: 'shamisen', mochi: 'mokkin', doron: 'don', tsuki: 'koto' } as const
+    const extra = { flute: 'flute', shamisen: 'shamisen', mokkin: 'mokkin', taiko: 'don', koto: 'koto' } as const
     for (const buddy of BUDDIES) {
-      expect(alone.has(extra[buddy.id])).toBe(false)
-      expect(parts([buddy.id]).has(extra[buddy.id])).toBe(true)
+      expect(alone.has(extra[buddy.part])).toBe(false)
+      expect(parts([buddy.id]).has(extra[buddy.part])).toBe(true)
     }
   })
 })

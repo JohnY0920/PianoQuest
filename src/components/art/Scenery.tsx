@@ -201,12 +201,28 @@ function Space() {
   )
 }
 
+function Hills({ ground, hill }: { ground: string; hill: string }) {
+  return (
+    <>
+      <circle cx="400" cy="280" r="90" fill="#fff6c8" opacity="0.8" />
+      <path d="M0 560q160-90 320-20t480-30v290H0z" fill={hill} />
+      <path d="M0 680q200-40 400-10t400-16v150H0z" fill={ground} />
+    </>
+  )
+}
+
 const SCENES: Record<WorldId, { sky: [string, string]; Scene: () => ReactNode }> = {
   forest: { sky: ['#ffe3e3', '#fff3dc'], Scene: Forest },
   ocean: { sky: ['#bff0ea', '#46aebf'], Scene: Ocean },
   candy: { sky: ['#ffe0ea', '#fff1cf'], Scene: Candy },
   volcano: { sky: ['#4b3f86', '#f28a6a'], Scene: Volcano },
   space: { sky: ['#231d57', '#5a4aa8'], Scene: Space },
+  bamboo: { sky: ['#e7f6d8', '#b7dd8a'], Scene: () => <Hills ground="#6fbf73" hill="#d7efb0" /> },
+  lantern: { sky: ['#3b2a55', '#ff9a62'], Scene: () => <Hills ground="#6a3d55" hill="#c46a62" /> },
+  snow: { sky: ['#e7f1ff', '#c5daf5'], Scene: () => <Hills ground="#f4f7ff" hill="#d5e4f5" /> },
+  firework: { sky: ['#24183f', '#5a3d8a'], Scene: () => <Hills ground="#2c2158" hill="#3d2d72" /> },
+  star: { sky: ['#1d1848', '#4a3f8f'], Scene: () => <Hills ground="#2a2460" hill="#3a3278" /> },
+  pop: { sky: ['#ffe0f0', '#ffd0a8'], Scene: () => <Hills ground="#f7819f" hill="#ffd0e0" /> },
 }
 
 export const Scenery = memo(function Scenery({ world, className }: { world: WorldId; className?: string }) {

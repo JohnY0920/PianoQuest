@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { worldById, type Buddy } from '@/data/worlds'
 import { audio } from '@/game/audio'
-import { buildChart, lanesIn, LEFT_HAND_KEYS, type Lane } from '@/game/chart'
+import { buildChart, KEY_COUNT, LANES, type Difficulty, type Lane } from '@/game/chart'
 import { emptyTally, Judge, type Hit, type Judgement, type Tally } from '@/game/judge'
 import { SongPlayer, timeNotes, timingFor } from '@/game/player'
 import { levelFor } from '@/game/progress'
@@ -27,11 +27,11 @@ const FEEDBACK: Record<Judgement, { text: string; japanese: string; className: s
 }
 
 const laneCenter = (lane: number, keys: number) => `${((lane + 0.5) / keys) * 100}%`
-const FIELD_WIDTH = { 4: 'max-w-md short:max-w-xl', 6: 'max-w-xl short:max-w-2xl', 8: 'max-w-[44rem] short:max-w-3xl' }
+const POP_FALL = { easy: 2.2, medium: 1.7, hard: 1.25 }
 
-function prepare(song: Song) {
-  const { fallSeconds } = worldById(song.world)
-  const chart = buildChart(song)
+function prepare(song: Song, difficulty: Difficulty) {
+  const fallSeconds = song.world === 'pop' ? POP_FALL[difficulty] : worldById(song.world).fallSeconds
+  const chart = buildChart(song, difficulty)
   const timing = timingFor(song)
   const notes = timeNotes(chart, timing)
   const bars = Array.from({ length: Math.ceil(song.lengthBeats / BEATS_PER_BAR) + 1 }, (_, bar) => timing.toSeconds(bar * BEATS_PER_BAR))
@@ -44,23 +44,23 @@ function markBlock(roll: HTMLElement, index: number, state: 'hit' | 'holding' | 
 
 interface PlayProps {
   song: Song
+  difficulty: Difficulty
   band: Buddy[]
   /** Points the player had before this song. */
   startPoints: number
   /** Shown before the first note, for new players and new keys. */
   hint: string | null
-  onFinish: (tally: Tally) => void
+  onFinish: (tally: Tally, misses: number[]) => void
   onRestart: () => void
   onLeave: () => void
   onHome: () => void
 }
 
-export function Play({ song, band: initialBand, startPoints, hint, onFinish, onRestart, onLeave, onHome }: PlayProps) {
-  const world = worldById(song.world)
-  const { keys } = world
-  const lanes = lanesIn(world)
+export function Play({ song, difficulty, band: initialBand, startPoints, hint, onFinish, onRestart, onLeave, onHome }: PlayProps) {
+  const keys = KEY_COUNT
+  const lanes = LANES
   const [band] = useState(initialBand)
-  const { fallSeconds, chart, timing, notes, sections } = useMemo(() => prepare(song), [song])
+  const { fallSeconds, chart, timing, notes, sections } = useMemo(() => prepare(song, difficulty), [song, difficulty])
   const leftBand = useMemo(() => band.slice(0, 2), [band])
   const rightBand = useMemo(() => band.slice(2), [band])
 
@@ -110,7 +110,7 @@ export function Play({ song, band: initialBand, startPoints, hint, onFinish, onR
 
       if (now >= timing.endsAt) {
         cancelAnimationFrame(frame)
-        finish.current(judge.tally)
+        finish.current(judge.tally, judge.results.flatMap((result, index) => result === 'wrong' ? [index] : []))
       }
     }
     frame = requestAnimationFrame(tick)
@@ -192,11 +192,11 @@ export function Play({ song, band: initialBand, startPoints, hint, onFinish, onR
       <div className="flex min-h-0 w-full flex-1 items-end justify-center">
         <Band buddies={leftBand} beatSeconds={beatSeconds} paused={paused} className="hidden h-[min(11vw,24vh)] min-w-0 flex-1 pb-4 lg:flex short:hidden" />
 
-        <div className={cn('relative flex h-full w-full flex-col px-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-0 short:pt-1.5', FIELD_WIDTH[keys])}>
+        <div className="relative flex h-full w-full max-w-md flex-col px-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-0 short:max-w-xl short:pt-1.5">
           <div className="relative min-h-0 flex-1 rounded-t-2xl border-[3px] border-b-0 border-ink bg-[#3a2140]/90 lg:rounded-t-none lg:border-t-0">
             <div className="absolute inset-0 overflow-hidden rounded-t-xl lg:rounded-none">
               {lanes.map(({ key, color }, lane) => (
-                <div key={key} aria-hidden="true" className={cn('absolute inset-y-0', lane === LEFT_HAND_KEYS ? 'border-l-4 border-white/40' : 'border-white/15 not-first:border-l-2')} style={{ left: `${(lane / keys) * 100}%`, width: `${100 / keys}%` }}>
+                <div key={key} aria-hidden="true" className="absolute inset-y-0 border-white/15 not-first:border-l-2" style={{ left: `${(lane / keys) * 100}%`, width: `${100 / keys}%` }}>
                   <div
                     ref={(element) => {
                       beams.current[lane] = element

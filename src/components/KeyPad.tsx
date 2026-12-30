@@ -1,6 +1,6 @@
 import { cn } from 'cn'
 import { memo, useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react'
-import { LANES, LEFT_HAND_KEYS, type Lane } from '@/game/chart'
+import { KEY_COUNT, LANES, type Lane } from '@/game/chart'
 
 interface KeyPadProps {
   /** How many keys to show, counting from A. */
@@ -12,7 +12,7 @@ interface KeyPadProps {
 }
 
 /** A row of piano keys, played with the home row of the keyboard or by touch. */
-export const KeyPad = memo(function KeyPad({ keys = LEFT_HAND_KEYS, onPress, onRelease, disabled = false, className }: KeyPadProps) {
+export const KeyPad = memo(function KeyPad({ keys = KEY_COUNT, onPress, onRelease, disabled = false, className }: KeyPadProps) {
   const [held, setHeld] = useState<ReadonlySet<Lane>>(new Set())
   const down = useRef(new Set<Lane>())
   const handlers = useRef({ onPress, onRelease })
@@ -96,8 +96,7 @@ export const KeyPad = memo(function KeyPad({ keys = LEFT_HAND_KEYS, onPress, onR
           </button>
         )
       })}
-      {/* The missing black key shows where one hand ends and the other begins. */}
-      {Array.from({ length: keys - 1 }, (_, gap) => gap + 1).filter((gap) => gap !== LEFT_HAND_KEYS).map((gap) => (
+      {Array.from({ length: keys - 1 }, (_, gap) => gap + 1).map((gap) => (
         <span
           key={gap}
           aria-hidden="true"

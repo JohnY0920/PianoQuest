@@ -6,8 +6,8 @@ import { Scenery } from '@/components/art/Scenery'
 import { LevelBar, MuteButton, Stars } from '@/components/shared'
 import { Button } from '@/components/ui/button'
 import { BUDDIES, WORLDS, type World, type WorldId } from '@/data/worlds'
-import { lanesIn } from '@/game/chart'
-import { isWorldUnlocked, levelFor, type Progress } from '@/game/progress'
+import { LANES } from '@/game/chart'
+import { buddyMet, isWorldUnlocked, type Progress } from '@/game/progress'
 import { songsInWorld, type Song } from '@/game/songs'
 
 interface WorldMapProps {
@@ -68,7 +68,7 @@ function WorldPanel({ world, progress, open, onOpen, onPlay }: { world: World; p
   const [nudged, setNudged] = useState(false)
   const unlocked = isWorldUnlocked(world, progress.points)
   const buddy = BUDDIES.find((candidate) => candidate.world === world.id)!
-  const buddyJoined = levelFor(progress.points) >= buddy.unlockLevel
+  const buddyJoined = buddyMet(buddy, progress.best)
   const showSongs = open && unlocked
 
   return (
@@ -105,12 +105,12 @@ function WorldPanel({ world, progress, open, onOpen, onPlay }: { world: World; p
           <div className="flex items-end gap-2">
             <BuddyArt id={buddy.id} className={cn('w-24 shrink-0 lg:w-36', !buddyJoined && 'opacity-60 brightness-0')} />
             <p className="mb-3 rounded-2xl rounded-bl-none border-[3px] border-ink bg-white px-3.5 py-2">
-              {buddyJoined ? `${buddy.name} the ${buddy.kind} is in your band!` : `Someone here will join you at level ${buddy.unlockLevel}.`}
+              {buddyJoined ? `${buddy.name} the ${buddy.kind} is in your band!` : 'Get 3 stars on the monster song, and a buddy will join you.'}
             </p>
           </div>
           <p className="flex w-fit items-center gap-1 rounded-full border-[3px] border-ink bg-paper py-1 pr-1.5 pl-3 text-sm font-extrabold">
             <span className="mr-1">Keys</span>
-            {lanesIn(world).map(({ key, color }) => (
+            {LANES.map(({ key, color }) => (
               <span key={key} className="grid size-6 place-items-center rounded-full border-2 border-ink font-heading" style={{ backgroundColor: color }}>{key}</span>
             ))}
           </p>
@@ -126,7 +126,7 @@ function WorldPanel({ world, progress, open, onOpen, onPlay }: { world: World; p
                   <span className="block font-heading text-lg leading-tight">
                     {song.title} <span lang="ja" className="inline-block text-base text-primary">{song.japanese}</span>
                   </span>
-                  <span className="mt-0.5 block text-sm text-muted-foreground">{song.meaning}</span>
+                  <span className="mt-0.5 block text-sm text-muted-foreground">{song.monster ? `Monster song. ${song.meaning}` : song.meaning}</span>
                   <span className="mt-1.5 block"><Stars count={best?.stars ?? 0} label={best ? `Best: ${best.stars} of 3 stars` : 'Not played yet'} /></span>
                 </span>
                 <span className="grid size-12 shrink-0 place-items-center rounded-full border-[3px] border-ink bg-primary text-white"><PlayIcon className="ml-0.5 size-5 fill-current" /></span>

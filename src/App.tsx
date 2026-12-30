@@ -1,34 +1,30 @@
 import { useEffect, useState } from 'react'
 import { WORLDS, worldById, type WorldId } from '@/data/worlds'
 import { audio } from '@/game/audio'
-import { LANES } from '@/game/chart'
+import type { Difficulty } from '@/game/chart'
 import type { Tally } from '@/game/judge'
-import { bandFor, finishSong, isWorldUnlocked, loadProgress, saveProgress, type Progress, type SongOutcome } from '@/game/progress'
-import { SONGS, type Song } from '@/game/songs'
+import { bandFor, bestKey, finishSong, isWorldUnlocked, loadProgress, saveProgress, type Progress, type SongOutcome } from '@/game/progress'
+import { POP_SONGS, SONGS, type Song } from '@/game/songs'
+import { hardParts, sliceSong, type HardPart } from '@/game/training'
 import { Buddies } from '@/screens/Buddies'
+import { BuddyTracker, PopList, TrainingList } from '@/screens/Lists'
+import { NameScreen } from '@/screens/Name'
 import { Play } from '@/screens/Play'
 import { Results } from '@/screens/Results'
 import { Title } from '@/screens/Title'
 import { WorldMap } from '@/screens/WorldMap'
 
 type Screen =
-  | { name: 'title' | 'map' }
+  | { name: 'title' | 'map' | 'pop' | 'training' | 'tracker' }
   | { name: 'buddies'; from: 'title' | 'map' }
-  | { name: 'play'; song: Song; attempt: number }
-  | { name: 'results'; song: Song; outcome: SongOutcome }
-
-/** Explains the controls before a player's first song, and again whenever a song brings new keys. */
-function hintFor(song: Song, { best }: Progress) {
-  const names = LANES.slice(0, worldById(song.world).keys).map((lane) => lane.key)
-  const known = Math.max(0, ...SONGS.filter(({ id }) => best[id]).map(({ world }) => worldById(world).keys))
-  if (known === 0) return `Press ${new Intl.ListFormat('en-GB', { type: 'disjunction' }).format(names)} when a block lands on the rope. Hold the long ones!`
-  return names.length > known ? `New keys for your right hand: ${names.slice(4).join(' ')}` : null
-}
+  | { name: 'play'; song: Song; difficulty: Difficulty; attempt: number; practice?: { parts: HardPart[]; index: number; full: Song } }
+  | { name: 'results'; song: Song; outcome: SongOutcome; difficulty: Difficulty }
 
 export default function App() {
   const [progress, setProgress] = useState(loadProgress)
   const [screen, setScreen] = useState<Screen>({ name: 'title' })
   const [saveFailed, setSaveFailed] = useState(false)
+  const [picked, setPicked] = useState<Song | null>(null)
   const [world, setWorld] = useState<WorldId>(
     () => WORLDS.findLast((candidate) => isWorldUnlocked(candidate, progress.points))!.id,
   )
@@ -49,30 +45,75 @@ export default function App() {
   const setMuted = (muted: boolean) => update({ ...progress, muted })
   const openMap = () => setScreen({ name: 'map' })
   const openHome = () => setScreen({ name: 'title' })
-  const play = (song: Song) => {
-    // Browsers only allow sound to begin inside a click, so wake it here rather than in the next screen.
+
+  const play = (song: Song, difficulty: Difficulty = 'medium', practice?: { parts: HardPart[]; index: number; full: Song }) => {
     audio.start()
-    setWorld(song.world)
-    setScreen((current) => ({ name: 'play', song, attempt: current.name === 'play' ? current.attempt + 1 : 0 }))
+    if (song.world !== 'pop') setWorld(song.world)
+    setScreen((current) => ({
+      name: 'play', song, difficulty, practice,
+      attempt: current.name === 'play' ? current.attempt + 1 : 0,
+    }))
   }
-  const finish = (song: Song, tally: Tally) => {
-    const result = finishSong(progress, song.id, tally)
+
+  const startTraining = (song: Song) => {
+    const difficulty: Difficulty = song.world === 'pop' ? 'medium' : 'medium'
+    const misses = progress.misses[bestKey(song, difficulty)] ?? progress.misses[song.id] ?? []
+    const parts = hardParts(song, misses, difficulty)
+    if (!parts.length) {
+      play(song, difficulty)
+      return
+    }
+    play(sliceSong(song, parts[0]), difficulty, { parts, index: 0, full: song })
+  }
+
+  const finish = (song: Song, difficulty: Difficulty, tally: Tally, misses: number[]) => {
+    if (screen.name === 'play' && screen.practice) {
+      const { parts, index, full } = screen.practice
+      if (misses.length) {
+        play(sliceSong(full, parts[index]), difficulty, screen.practice)
+        return
+      }
+      const next = index + 1
+      if (next < parts.length) {
+        play(sliceSong(full, parts[next]), difficulty, { parts, index: next, full })
+        return
+      }
+      setScreen({ name: 'training' })
+      return
+    }
+    const result = finishSong(progress, song, tally, misses, difficulty)
     update(result.progress)
     const newest = result.outcome.newWorlds.at(-1)
     if (newest) setWorld(newest.id)
-    setScreen({ name: 'results', song, outcome: result.outcome })
+    setScreen({ name: 'results', song, outcome: result.outcome, difficulty })
   }
+
+  if (!progress.name) return <NameScreen onSave={(name) => update({ ...progress, name })} />
 
   switch (screen.name) {
     case 'title':
-      return <Title progress={progress} onStart={openMap} onBuddies={() => setScreen({ name: 'buddies', from: 'title' })} onMute={setMuted} />
+      return (
+        <Title
+          progress={progress} onStart={openMap} onMute={setMuted}
+          onBuddies={() => setScreen({ name: 'buddies', from: 'title' })}
+          onPop={() => setScreen({ name: 'pop' })}
+          onTraining={() => setScreen({ name: 'training' })}
+          onTracker={() => setScreen({ name: 'tracker' })}
+        />
+      )
     case 'map':
       return (
         <WorldMap
-          progress={progress} world={world} saveFailed={saveFailed} onWorld={setWorld} onPlay={play} onMute={setMuted}
+          progress={progress} world={world === 'pop' ? 'forest' : world} saveFailed={saveFailed} onWorld={setWorld} onPlay={(song) => play(song)} onMute={setMuted}
           onBuddies={() => setScreen({ name: 'buddies', from: 'map' })} onHome={openHome}
         />
       )
+    case 'pop':
+      return <PopList progress={progress} picked={picked} onPick={setPicked} onPlay={(song, difficulty) => play(song, difficulty)} onHome={openHome} />
+    case 'training':
+      return <TrainingList progress={progress} onPlay={startTraining} onHome={openHome} />
+    case 'tracker':
+      return <BuddyTracker progress={progress} onHome={openHome} />
     case 'buddies':
       return (
         <Buddies
@@ -84,20 +125,30 @@ export default function App() {
         />
       )
     case 'play': {
-      const { song, attempt } = screen
+      const { song, attempt, difficulty, practice } = screen
       return (
         <Play
-          key={`${song.id}-${attempt}`} song={song} band={bandFor(progress)} startPoints={progress.points}
-          hint={hintFor(song, progress)}
-          onFinish={(tally) => finish(song, tally)} onRestart={() => play(song)} onLeave={openMap} onHome={openHome}
+          key={`${song.id}-${difficulty}-${attempt}`} song={song} difficulty={difficulty} band={bandFor(progress)} startPoints={progress.points}
+          hint={practice ? `Hard part ${practice.index + 1} of ${practice.parts.length}. Play it with no Wrong.` : 'Press A, S, D or F when a block lands on the rope. Hold the long ones!'}
+          onFinish={(tally, misses) => finish(song, difficulty, tally, misses)}
+          onRestart={() => play(song, difficulty, practice)}
+          onLeave={() => setScreen({ name: practice ? 'training' : song.world === 'pop' ? 'pop' : 'map' })}
+          onHome={openHome}
         />
       )
     }
     case 'results': {
-      const { song, outcome } = screen
-      const candidate = SONGS[SONGS.indexOf(song) + 1]
-      const nextSong = candidate && isWorldUnlocked(worldById(candidate.world), progress.points) ? candidate : undefined
-      return <Results song={song} outcome={outcome} nextSong={nextSong} onReplay={() => play(song)} onPlay={play} onMap={openMap} onHome={openHome} />
+      const { song, outcome, difficulty } = screen
+      const list = song.world === 'pop' ? POP_SONGS : SONGS
+      const candidate = list[list.indexOf(song) + 1]
+      const nextSong = candidate && (candidate.world === 'pop' || isWorldUnlocked(worldById(candidate.world), progress.points)) ? candidate : undefined
+      return (
+        <Results
+          song={song} outcome={outcome} nextSong={nextSong}
+          onReplay={() => play(song, difficulty)} onPlay={(next) => play(next, difficulty)}
+          onMap={() => setScreen({ name: song.world === 'pop' ? 'pop' : 'map' })} onHome={openHome}
+        />
+      )
     }
   }
 }

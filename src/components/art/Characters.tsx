@@ -194,8 +194,24 @@ function Tsuki({ className }: { className?: string }) {
   )
 }
 
+function Critter({ title, body, ear, className }: { title: string; body: string; ear: string; className?: string }) {
+  return (
+    <Frame title={title} className={className}>
+      <path d="M46 96q-8 32 2 34h44q10-2 2-34z" fill={body} />
+      <path d="M38 48L28 16l28 16zM102 48l10-32-28 16z" fill={ear} />
+      <path d="M70 28c28 0 44 16 44 36s-18 34-44 34-44-14-44-34 16-36 44-36z" fill={body} />
+      <Face x={70} y={62} gap={18} />
+    </Frame>
+  )
+}
+
 const BUDDY_ART: Record<BuddyId, (props: { className?: string }) => ReactNode> = {
   kon: Kon, tako: Tako, mochi: Mochi, doron: Doron, tsuki: Tsuki,
+  suzu: (props) => <Critter title="Suzu the tanuki" body="#c4a484" ear="#8a6239" {...props} />,
+  cho: (props) => <Critter title="Cho the butterfly" body="#ffb3d0" ear="#f7819f" {...props} />,
+  yuki: (props) => <Critter title="Yuki the snow bunny" body="#f4f7ff" ear="#d5e4ff" {...props} />,
+  hana: (props) => <Critter title="Hana the sparrow" body="#f0c27a" ear="#e0894a" {...props} />,
+  hoshi: (props) => <Critter title="Hoshi the star child" body="#ffe08a" ear="#f0c14a" {...props} />,
 }
 
 export function BuddyArt({ id, className }: { id: BuddyId; className?: string }) {
