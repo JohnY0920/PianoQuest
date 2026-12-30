@@ -1,6 +1,6 @@
-import { BUDDIES, WORLDS, type Buddy, type BuddyId, type World } from '@/data/worlds'
+import { BUDDIES, WORLDS, buddyOf, type Buddy, type BuddyId, type World } from '@/data/worlds'
 import { starsFor, type Tally } from './judge'
-import { SONGS } from './songs'
+import { ALL_SONGS, monsterOf, type Song } from './songs'
 
 export interface SongBest {
   stars: number
@@ -8,8 +8,12 @@ export interface SongBest {
 }
 
 export interface Progress {
+  /** Empty until the player signs up with a name. */
+  name: string
   points: number
   best: Record<string, SongBest>
+  /** Chart notes that were Wrong last time, used by Training. */
+  misses: Record<string, number[]>
   /** Buddies the player has sent home; everyone else unlocked is in the band. */
   resting: BuddyId[]
   muted: boolean
@@ -22,6 +26,8 @@ export interface SongOutcome {
   newRecord: boolean
   pointsBefore: number
   pointsAfter: number
+  /** A monster song that did not earn 3 stars, so its points were not kept. */
+  monsterLost: boolean
   newBuddies: Buddy[]
   newWorlds: World[]
 }
@@ -29,8 +35,13 @@ export interface SongOutcome {
 const STORAGE_KEY = 'piano-quest:v1'
 const FIRST_STEP = 2000
 const STEP_GROWTH = 500
+const NAME_LIMIT = 16
 
-export const emptyProgress = (): Progress => ({ points: 0, best: {}, resting: [], muted: false })
+export const emptyProgress = (): Progress => ({ name: '', points: 0, best: {}, misses: {}, resting: [], muted: false })
+
+export function cleanName(value: string) {
+  return value.replace(/\s+/g, ' ').trim().slice(0, NAME_LIMIT)
+}
 
 /** Total points needed to reach a level. Each level takes 500 more than the last. */
 export function pointsForLevel(level: number): number {
@@ -51,40 +62,57 @@ export function levelProgress(points: number) {
   return { level, percent: ((points - start) / (end - start)) * 100, toNext: end - points }
 }
 
-export const unlockedBuddies = (points: number) => BUDDIES.filter((buddy) => levelFor(points) >= buddy.unlockLevel)
 export const isWorldUnlocked = (world: World, points: number) => levelFor(points) >= world.unlockLevel
-export const bandFor = (progress: Progress) =>
-  unlockedBuddies(progress.points).filter((buddy) => !progress.resting.includes(buddy.id))
 
-export function finishSong(progress: Progress, songId: string, tally: Tally): { progress: Progress; outcome: SongOutcome } {
+/** A buddy joins only after 3 stars on that world's monster song. */
+export function buddyMet(buddy: Buddy, best: Progress['best']) {
+  const monster = monsterOf(buddy.world)
+  return Boolean(monster && (best[monster.id]?.stars ?? 0) >= 3)
+}
+
+export const unlockedBuddies = (progress: Progress) => BUDDIES.filter((buddy) => buddyMet(buddy, progress.best))
+export const bandFor = (progress: Progress) =>
+  unlockedBuddies(progress).filter((buddy) => !progress.resting.includes(buddy.id))
+
+export function bestKey(song: Song, difficulty = 'medium') {
+  return song.world === 'pop' ? `${song.id}:${difficulty}` : song.id
+}
+
+export function finishSong(progress: Progress, song: Song, tally: Tally, misses: number[] = [], difficulty = 'medium') {
   const stars = starsFor(tally)
-  const previous = progress.best[songId]
-  const pointsAfter = progress.points + tally.points
+  const key = bestKey(song, difficulty)
+  const previous = progress.best[key]
+  const monsterLost = Boolean(song.monster && stars < 3)
+  const gained = monsterLost ? 0 : tally.points
+  const pointsAfter = progress.points + gained
   const before = levelFor(progress.points)
   const after = levelFor(pointsAfter)
-  const isNew = ({ unlockLevel }: { unlockLevel: number }) => unlockLevel > before && unlockLevel <= after
+  const buddy = song.monster && song.world !== 'pop' ? buddyOf(song.world) : undefined
+  const joined = Boolean(buddy && stars >= 3 && !buddyMet(buddy, progress.best))
   return {
     progress: {
       ...progress,
       points: pointsAfter,
       best: {
         ...progress.best,
-        [songId]: {
+        [key]: {
           stars: Math.max(stars, previous?.stars ?? 0),
-          points: Math.max(tally.points, previous?.points ?? 0),
+          points: Math.max(monsterLost ? 0 : tally.points, previous?.points ?? 0),
         },
       },
+      misses: { ...progress.misses, [key]: misses },
     },
     outcome: {
-      songId,
+      songId: song.id,
       tally,
       stars,
-      newRecord: previous !== undefined && tally.points > previous.points,
+      newRecord: previous !== undefined && !monsterLost && tally.points > previous.points,
       pointsBefore: progress.points,
       pointsAfter,
-      newBuddies: BUDDIES.filter(isNew),
-      newWorlds: WORLDS.filter(isNew),
-    },
+      monsterLost,
+      newBuddies: joined && buddy ? [buddy] : [],
+      newWorlds: WORLDS.filter((world) => world.unlockLevel > before && world.unlockLevel <= after),
+    } satisfies SongOutcome,
   }
 }
 
@@ -97,14 +125,20 @@ export function parseProgress(raw: string | null): Progress {
   try {
     const saved: unknown = JSON.parse(raw)
     if (typeof saved !== 'object' || saved === null) return progress
-    const { points, best, resting, muted } = saved as Record<string, unknown>
+    const { name, points, best, misses, resting, muted } = saved as Record<string, unknown>
+    if (typeof name === 'string') progress.name = cleanName(name)
     if (isCount(points)) progress.points = Math.floor(points)
     if (typeof best === 'object' && best !== null) {
-      for (const song of SONGS) {
-        const entry = (best as Record<string, Partial<SongBest> | undefined>)[song.id]
-        if (entry && isCount(entry.stars) && isCount(entry.points)) {
-          progress.best[song.id] = { stars: Math.min(3, entry.stars), points: entry.points }
+      for (const [key, entry] of Object.entries(best as Record<string, Partial<SongBest> | undefined>)) {
+        const known = ALL_SONGS.some((song) => key === song.id || key.startsWith(`${song.id}:`))
+        if (known && entry && isCount(entry.stars) && isCount(entry.points)) {
+          progress.best[key] = { stars: Math.min(3, entry.stars), points: entry.points }
         }
+      }
+    }
+    if (typeof misses === 'object' && misses !== null) {
+      for (const [key, list] of Object.entries(misses as Record<string, unknown>)) {
+        if (Array.isArray(list)) progress.misses[key] = list.filter((item) => isCount(item)).map((item) => Math.floor(item))
       }
     }
     if (Array.isArray(resting)) progress.resting = BUDDIES.map((buddy) => buddy.id).filter((id) => resting.includes(id))

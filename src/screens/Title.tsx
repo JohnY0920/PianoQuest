@@ -1,4 +1,4 @@
-import { PlayIcon, UsersRoundIcon } from 'lucide-react'
+import { DumbbellIcon, ListMusicIcon, PlayIcon, UsersRoundIcon } from 'lucide-react'
 import { Scenery } from '@/components/art/Scenery'
 import { KeyPad } from '@/components/KeyPad'
 import { Band, MuteButton, Particles } from '@/components/shared'
@@ -14,21 +14,24 @@ interface TitleProps {
   progress: Progress
   onStart: () => void
   onBuddies: () => void
+  onPop: () => void
+  onTraining: () => void
+  onTracker: () => void
   onMute: (muted: boolean) => void
 }
 
-export function Title({ progress, onStart, onBuddies, onMute }: TitleProps) {
+export function Title({ progress, onStart, onBuddies, onPop, onTraining, onTracker, onMute }: TitleProps) {
   return (
-    <main className="relative flex h-dvh min-h-[34rem] flex-col short:min-h-[19rem] items-center overflow-hidden">
+    <main className="relative flex h-dvh min-h-[34rem] flex-col short:min-h-[19rem] items-center overflow-y-auto">
       <Scenery world="forest" className="absolute inset-0 size-full" />
       <Particles world="forest" />
       <div className="absolute top-4 right-4 z-10">
         <MuteButton muted={progress.muted} onChange={onMute} />
       </div>
 
-      <div className="relative flex flex-1 flex-col items-center justify-center gap-5 px-4 pt-5 text-center sm:pt-10 short:gap-3 short:pt-3">
+      <div className="relative flex flex-1 flex-col items-center justify-center gap-2 px-4 pt-3 text-center sm:gap-3 sm:pt-8 short:gap-2 short:pt-2">
         <div>
-          <h1 className="logo text-[clamp(3.4rem,13vw,8rem)] short:text-[17dvh]">
+          <h1 className="logo text-[clamp(2.6rem,13vw,8rem)] short:text-[17dvh]">
             <span className="inline-block -rotate-3">Piano</span>{' '}
             <span className="inline-block rotate-2 text-gold">Quest</span>
           </h1>
@@ -36,17 +39,21 @@ export function Title({ progress, onStart, onBuddies, onMute }: TitleProps) {
             ピアノクエスト
           </p>
         </div>
-        <div className="flex flex-col items-center gap-3 short:flex-row">
-          <Button size="lg" onClick={onStart}>
+        <p className="font-heading text-xl short:text-base">Hi, {progress.name}!</p>
+        <div className="flex max-w-xl flex-wrap items-center justify-center gap-3">
+          <Button size="lg" className="max-sm:h-12 max-sm:px-5 max-sm:text-lg short:h-10 short:px-4 short:text-base" onClick={onStart}>
             <PlayIcon className="fill-current" />
             {progress.points > 0 ? 'Keep playing' : 'Start the festival'}
           </Button>
-          <Button size="lg" variant="secondary" onClick={onBuddies}><UsersRoundIcon /> Buddies</Button>
+          <Button size="lg" variant="secondary" className="max-sm:h-11 max-sm:px-4 max-sm:text-base short:h-10 short:px-3 short:text-sm" onClick={onPop}><ListMusicIcon /> Pop</Button>
+          <Button size="lg" variant="secondary" className="max-sm:h-11 max-sm:px-4 max-sm:text-base short:h-10 short:px-3 short:text-sm" onClick={onTraining}><DumbbellIcon /> Training</Button>
+          <Button size="lg" variant="secondary" className="max-sm:h-11 max-sm:px-4 max-sm:text-base short:h-10 short:px-3 short:text-sm" onClick={onTracker}>Buddy tracker</Button>
+          <Button size="lg" variant="secondary" className="max-sm:h-11 max-sm:px-4 max-sm:text-base short:h-10 short:px-3 short:text-sm" onClick={onBuddies}><UsersRoundIcon /> Buddies</Button>
         </div>
       </div>
 
-      <div className="relative w-full max-w-3xl px-3">
-        <Band buddies={bandFor(progress)} className="-mb-2 h-[clamp(5.5rem,19vh,10rem)] short:h-[19dvh]" />
+      <div className="relative mt-auto w-full max-w-3xl px-3">
+        <Band buddies={bandFor(progress)} className="-mb-2 h-[clamp(5.5rem,19vh,10rem)] short:hidden" />
         <div className="h-3 rounded-t-xl border-[3px] border-b-0 border-ink bg-primary" />
         <KeyPad onPress={play} className="h-[clamp(6rem,20vh,11rem)] short:h-[26dvh] pb-3" />
       </div>

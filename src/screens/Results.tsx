@@ -74,8 +74,9 @@ export function Results({ song, outcome, nextSong, onReplay, onPlay, onMap, onHo
             </div>
           ))}
         </dl>
+        {outcome.monsterLost && <p className="rounded-2xl border-[3px] border-ink bg-gold px-4 py-2 font-heading">The monster won. You need 3 stars, so these points do not count.</p>}
         <p>
-          <strong className="font-heading text-xl font-normal">+{formatPoints(tally.points)} points</strong>
+          <strong className="font-heading text-xl font-normal">+{formatPoints(outcome.monsterLost ? 0 : tally.points)} points</strong>
           <span className="block text-muted-foreground">{Math.round(accuracyFor(tally) * 100)}% accuracy, best combo {tally.maxCombo}{newRecord && '. That’s your best score on this song!'}</span>
         </p>
 

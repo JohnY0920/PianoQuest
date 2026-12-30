@@ -1,4 +1,4 @@
-import type { BuddyId } from '@/data/worlds'
+import { buddyById, type BuddyId } from '@/data/worlds'
 import type { BandEvent } from './arrange'
 
 const hz = (midi: number) => 440 * 2 ** ((midi - 69) / 12)
@@ -121,15 +121,16 @@ export class AudioEngine {
   solo(buddy: BuddyId) {
     const at = this.start().currentTime + 0.02
     const phrase = [69, 72, 76, 74, 72, 69]
-    if (buddy === 'doron') {
+    const part = buddyById(buddy).part
+    if (part === 'taiko') {
       for (const [beat, hit] of [[0, 'don'], [1, 'don'], [1.5, 'don'], [2, 'ka'], [2.5, 'ka'], [3, 'don']] as const) {
         this.play({ beat, beats: 1, instrument: hit, midi: 0, level: 1 }, at + beat * 0.24, 0.24, this.master)
       }
       return
     }
-    const instrument = ({ kon: 'flute', tako: 'shamisen', mochi: 'mokkin', tsuki: 'koto' } as const)[buddy]
+    const instrument = part
     phrase.forEach((midi, step) => {
-      const pitch = midi + (buddy === 'kon' || buddy === 'mochi' ? 12 : buddy === 'tako' ? -12 : 0)
+      const pitch = midi + (part === 'flute' || part === 'mokkin' ? 12 : part === 'shamisen' ? -12 : 0)
       this.play({ beat: step, beats: 1, instrument, midi: pitch, level: 1.3 }, at + step * 0.19, 0.18, this.master)
     })
   }

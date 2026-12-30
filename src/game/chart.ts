@@ -1,22 +1,18 @@
-import { WORLDS, type World } from '@/data/worlds'
+import { WORLDS } from '@/data/worlds'
 import type { Song, SongNote } from './songs'
 
-export type Lane = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7
+export type Lane = 0 | 1 | 2 | 3
 
-/** Left to right along the home row: four keys for the left hand, then four for the right. */
+/** The only keys in the game, left to right. */
 export const LANES: { key: string; code: string; color: string }[] = [
   { key: 'A', code: 'KeyA', color: '#f7819f' },
   { key: 'S', code: 'KeyS', color: '#3fb4c4' },
   { key: 'D', code: 'KeyD', color: '#f5b52e' },
   { key: 'F', code: 'KeyF', color: '#8dbb4b' },
-  { key: 'J', code: 'KeyJ', color: '#a98ae6' },
-  { key: 'K', code: 'KeyK', color: '#ff925c' },
-  { key: 'L', code: 'KeyL', color: '#5c9df0' },
-  { key: ';', code: 'Semicolon', color: '#e85a6b' },
 ]
-export const LEFT_HAND_KEYS = 4
+export const KEY_COUNT = LANES.length
 
-export const lanesIn = (world: World) => LANES.slice(0, world.keys)
+export type Difficulty = 'easy' | 'medium' | 'hard'
 
 export interface ChartNote {
   beat: number
@@ -30,16 +26,16 @@ export interface ChartNote {
 const HOLD_FROM_BEATS = 2
 const LONGEST_HOLD = 3.5
 const MAX_REPEATS = 2
-/** Pairs use the matching finger of the other hand, or the nearest key it has. */
-const pairLane = (lane: Lane, keys: number) => Math.min(LANES.length - 1 - lane, keys - 1) as Lane
+/** A pair uses the key two steps away, so the two notes stay easy to tell apart. */
+const pairLane = (lane: Lane) => ((lane + 2) % KEY_COUNT) as Lane
 
 /**
  * Lanes follow the tune: higher pitches sit further right within each phrase,
  * and a change of pitch always changes lane. Long runs on one pitch move over
  * after two notes so no key has to be hammered.
  */
-function followMelody(notes: readonly SongNote[], keys: number): Lane[] {
-  const last = keys - 1
+function followMelody(notes: readonly SongNote[]): Lane[] {
+  const last = KEY_COUNT - 1
   const lanes: Lane[] = []
   let repeats = 0
   notes.forEach((note, index) => {
@@ -62,7 +58,7 @@ function followMelody(notes: readonly SongNote[], keys: number): Lane[] {
   return lanes
 }
 
-/** Later worlds fill more of the gaps between melody notes with drum hits. */
+/** Later worlds, and harder pop songs, fill more of the gaps with drum hits. */
 function wantsFill(beat: number, difficulty: number) {
   const inBar = Math.floor(beat) % 4
   if (difficulty === 1) return inBar === 3
@@ -70,11 +66,15 @@ function wantsFill(beat: number, difficulty: number) {
   return difficulty >= 3
 }
 
-/** Turns a melody into something to play on the keys its world uses. */
-export function buildChart(song: Song): ChartNote[] {
-  const difficulty = WORLDS.findIndex((world) => world.id === song.world)
-  const { keys } = WORLDS[difficulty]
-  const lanes = followMelody(song.notes, keys)
+export function chartLevel(song: Song, difficulty: Difficulty = 'medium') {
+  if (song.world === 'pop') return { easy: 0, medium: 2, hard: 4 }[difficulty]
+  return WORLDS.findIndex((world) => world.id === song.world)
+}
+
+/** Turns a melody into something to play on A, S, D and F. */
+export function buildChart(song: Song, difficulty: Difficulty = 'medium'): ChartNote[] {
+  const level = chartLevel(song, difficulty)
+  const lanes = followMelody(song.notes)
   const chart: ChartNote[] = []
 
   song.notes.forEach((note, index) => {
@@ -84,15 +84,15 @@ export function buildChart(song: Song): ChartNote[] {
     if (hold) return
 
     const inBar = note.beat % 4
-    const paired = difficulty >= 2 && (inBar < 0.01 || (difficulty >= 4 && Math.abs(inBar - 2) < 0.01))
-    if (paired) chart.push({ beat: note.beat, lane: pairLane(lane, keys), hold: 0, midi: null })
+    const paired = level >= 2 && (inBar < 0.01 || (level >= 4 && Math.abs(inBar - 2) < 0.01))
+    if (paired) chart.push({ beat: note.beat, lane: pairLane(lane), hold: 0, midi: null })
 
-    if (note.beats >= 1 && index < lanes.length - 1 && wantsFill(note.beat, difficulty)) {
-      const free = Array.from({ length: keys }, (_, option) => option as Lane).filter(
-        (option) => option !== lane && option !== lanes[index + 1] && !(paired && option === pairLane(lane, keys)),
+    if (note.beats >= 1 && index < lanes.length - 1 && wantsFill(note.beat, level)) {
+      const free = Array.from({ length: KEY_COUNT }, (_, option) => option as Lane).filter(
+        (option) => option !== lane && option !== lanes[index + 1] && !(paired && option === pairLane(lane)),
       )
-      chart.push({ beat: note.beat + note.beats - 0.5, lane: free[index % free.length], hold: 0, midi: null })
+      if (free.length) chart.push({ beat: note.beat + note.beats - 0.5, lane: free[index % free.length], hold: 0, midi: null })
     }
   })
-  return chart.sort((a, b) => a.beat - b.beat)
+  return chart.sort((a, b) => a.beat - b.beat || a.lane - b.lane)
 }
