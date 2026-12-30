@@ -18,7 +18,7 @@ import { WorldMap } from '@/screens/WorldMap'
 
 type Screen =
   | { name: 'title' | 'map' | 'pop' | 'training' | 'tracker' }
-  | { name: 'pianoBuddy'; allowed: boolean }
+  | { name: 'pianoBuddy' }
   | { name: 'buddies'; from: 'title' | 'map' }
   | { name: 'play'; song: Song; difficulty: Difficulty; attempt: number; practice?: { parts: HardPart[]; index: number; full: Song } }
   | { name: 'results'; song: Song; outcome: SongOutcome; difficulty: Difficulty }
@@ -102,11 +102,7 @@ export default function App() {
           onPop={() => setScreen({ name: 'pop' })}
           onTraining={() => setScreen({ name: 'training' })}
           onTracker={() => setScreen({ name: 'tracker' })}
-          onPianoBuddy={() => {
-            const visit = spendPianoBuddy(progress)
-            update(visit.progress)
-            setScreen({ name: 'pianoBuddy', allowed: visit.allowed })
-          }}
+          onPianoBuddy={() => setScreen({ name: 'pianoBuddy' })}
         />
       )
     case 'map':
@@ -123,7 +119,17 @@ export default function App() {
     case 'tracker':
       return <BuddyTracker progress={progress} onHome={openHome} />
     case 'pianoBuddy':
-      return <PianoBuddy progress={progress} allowed={screen.allowed} onHome={openHome} />
+      return (
+        <PianoBuddy
+          progress={progress}
+          onAsk={() => {
+            const visit = spendPianoBuddy(progress)
+            if (visit.allowed) update(visit.progress)
+            return visit.allowed
+          }}
+          onHome={openHome}
+        />
+      )
     case 'buddies':
       return (
         <Buddies

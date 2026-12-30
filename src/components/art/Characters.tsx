@@ -215,6 +215,23 @@ const BUDDY_ART: Record<BuddyId, (props: { className?: string }) => ReactNode> =
   mimi: (props) => <Critter title="Mimi the kitten" body="#ffd0e0" ear="#f7819f" {...props} />,
 }
 
+/** Momo, the cute chat buddy who tells you what to play. */
+export function Momo({ className }: { className?: string }) {
+  return (
+    <Frame title="Momo the piano buddy" className={className}>
+      <path d="M48 108q-10 28 6 30h32q16-2 6-30z" fill="#ffd6e8" />
+      <path d="M34 52L22 14l34 22zM106 52l12-38-34 22z" fill="#ffb7d0" />
+      <path d="M40 40l-4-12 14 8zM100 40l4-12-14 8z" fill="#ff8fb0" stroke="none" />
+      <path d="M70 28c32 0 48 18 48 40s-20 38-48 38-48-16-48-38 16-40 48-40z" fill="#fff4f8" />
+      <Face x={70} y={64} gap={18} mood="cat" blush="#ff9db8" />
+      <path d="M58 86q12 8 24 0" fill="none" stroke={INK} strokeWidth="3" />
+      <path d="M70 18c-8-12-22-8-20 4 8-2 14 2 20 8 6-6 12-10 20-8 2-12-12-16-20-4z" fill="#f7819f" />
+      <circle cx="70" cy="24" r="4.5" fill="#ffe08a" />
+      <path d="M28 78q-8 2-4 10M112 78q8 2 4 10" stroke="#ffb7d0" strokeWidth="5" />
+    </Frame>
+  )
+}
+
 export function BuddyArt({ id, className }: { id: BuddyId; className?: string }) {
   const Art = BUDDY_ART[id]
   return <Art className={className} />
