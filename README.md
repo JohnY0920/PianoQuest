@@ -30,7 +30,7 @@ npm run build    # production files in dist/
 - **Piano buddy** is a chat with Momo, a cute piano, on the home screen. Opening it does not use a turn. Each message you send uses one of 3 chats a day. Momo tells you which song to play next and which song to practise. After 3 messages, Momo says to come back tomorrow.
 - **Buddy tracker** lists every buddy and the monster song you need to beat to get them.
 - **Buddies** shows the buddies you have met and the ones still unknown.
-- Mimi the kitten is a secret buddy. She joins when you get 2 or 3 stars on any pop song on medium. Easy and hard do not unlock her.
+- Poko the puppy is a secret buddy. Poko joins when you get 2 or 3 stars on any pop song on medium. Easy and hard do not unlock Poko.
 - A monster song keeps its points when you get 2 or 3 stars. With 1 star, the monster wins and those points do not count.
 
 Every world uses A S D F. The third song is the monster song.
@@ -41,12 +41,12 @@ Every world uses A S D F. The third song is the monster song.
 | Dragon Palace Sea | Level 2 | Urashima Taro, Soran Bushi, Umi no Komoriuta | Tako the octopus |
 | Wagashi Town | Level 3 | Chatsumi, Momotaro, Ame no Machi | Mochi the rice cake |
 | Mount Fuji Festival | Level 4 | Fuji no Yama, Mura Matsuri, Kemuri no Uta | Doron the dragon |
-| Moon Rabbit Sky | Level 5 | Usagi, Kojo no Tsuki, Hoshi no Komoriuta | Tsuki the moon rabbit |
-| Bamboo Grove | Level 6 | Take no Michi, Sasa no Yume, Take no Mamorigami | Suzu the tanuki |
-| Lantern Night | Level 7 | Akari no Yoru, Cho no Mai, Akari no Mamorigami | Cho the butterfly |
-| Snow Village | Level 8 | Yuki no Asa, Fuyu no Komichi, Yuki no Mamorigami | Yuki the snow bunny |
-| Firework Bay | Level 9 | Hanabi no Uta, Natsu no Sora, Hanabi no Mamorigami | Hana the sparrow |
-| Star Festival | Level 10 | Tanabata, Negai no Ito, Hoshi no Mamorigami | Hoshi the star child |
+| Moon Rabbit Sky | Level 5 | Usagi, Kojo no Tsuki, Hoshi no Komoriuta | Kumo the cloud puff |
+| Bamboo Grove | Level 6 | Take no Michi, Sasa no Yume, Take no Mamorigami | Pan the panda |
+| Lantern Night | Level 7 | Akari no Yoru, Cho no Mai, Akari no Mamorigami | Hotaru the firefly |
+| Snow Village | Level 8 | Yuki no Asa, Fuyu no Komichi, Yuki no Mamorigami | Penpen the penguin |
+| Firework Bay | Level 9 | Hanabi no Uta, Natsu no Sora, Hanabi no Mamorigami | Kingyo the goldfish |
+| Star Festival | Level 10 | Tanabata, Negai no Ito, Hoshi no Mamorigami | Tsuru the crane |
 
 Progress is saved in the browser's local storage, on that device only.
 

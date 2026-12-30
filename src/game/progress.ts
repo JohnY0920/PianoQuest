@@ -69,7 +69,7 @@ export function levelProgress(points: number) {
 
 export const isWorldUnlocked = (world: World, points: number) => levelFor(points) >= world.unlockLevel
 
-/** A buddy joins after 2 or 3 stars on that world's monster song. Mimi joins after 2 or 3 stars on any pop song played on medium. */
+/** A buddy joins after 2 or 3 stars on that world's monster song. Poko joins after 2 or 3 stars on any pop song played on medium. */
 export function buddyMet(buddy: Buddy, best: Progress['best']) {
   if (buddy.world === 'pop') {
     return POP_SONGS.some((song) => (best[bestKey(song, 'medium')]?.stars ?? 0) >= MONSTER_STARS)

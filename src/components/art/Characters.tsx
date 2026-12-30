@@ -170,49 +170,102 @@ function Doron({ className }: { className?: string }) {
   )
 }
 
-function Tsuki({ className }: { className?: string }) {
+function Kumo({ className }: { className?: string }) {
   return (
-    <Frame title="Tsuki the moon rabbit playing a koto" className={className}>
-      <path d="M44 96q-10 34 2 36h48q12-2 2-36z" fill="#7d6fc9" />
-      <path d="M60 94l10 16 10-16" fill="#fff" />
-      <path d="M48 42C30 26 30 2 42 3c12 0 20 20 20 34zM92 42c18-16 18-40 6-39-12 0-20 20-20 34z" fill="#fbf7ff" />
-      <path d="M49 32c-8-10-9-20-6-21 5 0 10 12 11 20zM91 32c8-10 9-20 6-21-5 0-10 12-11 20z" fill="#ffc3d4" stroke="none" />
-      <path d="M70 32c28 0 44 15 44 33s-18 33-44 33-44-15-44-33 16-33 44-33z" fill="#fbf7ff" />
-      <path d="M76 38a10 10 0 1 0 6 13 8 8 0 0 1-6-13z" fill="#f7c548" stroke="none" transform="translate(-2 -3)" />
-      <Face x={70} y={67} gap={19} mood="cat" />
-      <path d="M8 118l108-14 16 10-106 18z" fill="#b87a48" />
-      <path d="M26 132v5M128 115v6" strokeWidth="5" />
-      <path d="M14 119l106-13M18 123l106-14M23 127l104-15" stroke="#fff3dc" strokeWidth="1.600" />
-      <path d="M44 113l4 11M66 110l4 11M88 107l4 11" stroke="#f7c548" strokeWidth="3" />
-      <g className="tap-left" style={{ transformOrigin: '44px 98px' }}>
-        <path d="M42 98q-2 10 8 12 10 0 8-8" fill="#fbf7ff" />
-      </g>
-      <g className="tap-right" style={{ transformOrigin: '96px 96px' }}>
-        <path d="M82 98q-2 8 6 10 10 0 10-10" fill="#fbf7ff" />
-      </g>
+    <Frame title="Kumo the cloud puff playing a koto" className={className}>
+      <path d="M28 78c-8-18 8-34 24-28 4-18 28-22 38-6 16-8 34 6 28 22 14 4 16 24 2 30H34c-16-2-18-16-6-18z" fill="#eef4ff" />
+      <Face x={70} y={72} gap={16} mood="smile" />
+      <path d="M18 112h104l-8 14H28z" fill="#b87a48" />
+      <path d="M28 116h86M32 122h78" stroke="#fff3dc" strokeWidth="1.6" />
     </Frame>
   )
 }
 
-function Critter({ title, body, ear, className }: { title: string; body: string; ear: string; className?: string }) {
+function Pan({ className }: { className?: string }) {
   return (
-    <Frame title={title} className={className}>
-      <path d="M46 96q-8 32 2 34h44q10-2 2-34z" fill={body} />
-      <path d="M38 48L28 16l28 16zM102 48l10-32-28 16z" fill={ear} />
-      <path d="M70 28c28 0 44 16 44 36s-18 34-44 34-44-14-44-34 16-36 44-36z" fill={body} />
-      <Face x={70} y={62} gap={18} />
+    <Frame title="Pan the panda playing a flute" className={className}>
+      <circle cx="38" cy="40" r="14" fill="#3a2a33" />
+      <circle cx="102" cy="40" r="14" fill="#3a2a33" />
+      <path d="M70 28c30 0 44 16 44 36s-16 36-44 36-44-16-44-36 14-36 44-36z" fill="#fff" />
+      <ellipse cx="50" cy="64" rx="12" ry="14" fill="#3a2a33" stroke="none" />
+      <ellipse cx="90" cy="64" rx="12" ry="14" fill="#3a2a33" stroke="none" />
+      <Face x={70} y={64} gap={18} mood="smile" />
+      <path d="M48 100q-6 28 4 30h36q10-2 4-30z" fill="#fff" />
+      <path d="M46 108h48" stroke="#3a2a33" strokeWidth="8" />
+      <path d="M52 92h40" stroke="#6fbf73" strokeWidth="6" />
+    </Frame>
+  )
+}
+
+function Hotaru({ className }: { className?: string }) {
+  return (
+    <Frame title="Hotaru the firefly playing a shamisen" className={className}>
+      <ellipse cx="42" cy="70" rx="22" ry="14" fill="#fff6c8" transform="rotate(-24 42 70)" />
+      <ellipse cx="98" cy="70" rx="22" ry="14" fill="#fff6c8" transform="rotate(24 98 70)" />
+      <path d="M70 36c22 0 32 14 32 32s-12 34-32 34-32-16-32-34 10-32 32-32z" fill="#ffe08a" />
+      <circle cx="70" cy="108" r="12" fill="#f7c548" />
+      <Face x={70} y={64} gap={14} mood="cat" />
+      <path d="M58 28q12-16 24 0" stroke="#ff8a4c" strokeWidth="4" />
+    </Frame>
+  )
+}
+
+function Penpen({ className }: { className?: string }) {
+  return (
+    <Frame title="Penpen the penguin playing a xylophone" className={className}>
+      <path d="M70 24c28 0 40 20 40 46 0 30-16 48-40 48s-40-18-40-48c0-26 12-46 40-46z" fill="#3d4d73" />
+      <ellipse cx="70" cy="78" rx="24" ry="30" fill="#fff" stroke="none" />
+      <Face x={70} y={58} gap={14} mood="smile" />
+      <path d="M62 70h16l-8 8z" fill="#f0a14a" />
+      <path d="M34 108q-12 8-4 16M106 108q12 8 4 16" />
+      <path d="M40 124h60" stroke="#8eb7e8" strokeWidth="6" />
+    </Frame>
+  )
+}
+
+function Kingyo({ className }: { className?: string }) {
+  return (
+    <Frame title="Kingyo the goldfish playing a drum" className={className}>
+      <path d="M28 70c-16-18-8-36 8-28 4 16-2 24-8 28zM28 70c-16 18-8 36 8 28" fill="#ffb15a" />
+      <ellipse cx="78" cy="70" rx="40" ry="30" fill="#ff9a3c" />
+      <path d="M70 42c8 10 8 22 0 30" fill="#ffd08a" stroke="none" />
+      <Face x={86} y={66} gap={12} mood="smile" />
+      <path d="M48 112h52v14H48z" fill="#e8492f" />
+      <ellipse cx="74" cy="112" rx="26" ry="7" fill="#fff3dc" />
+    </Frame>
+  )
+}
+
+function Tsuru({ className }: { className?: string }) {
+  return (
+    <Frame title="Tsuru the crane playing a koto" className={className}>
+      <path d="M70 78c-28 8-40 28-28 40 18-8 28-18 28-28 0 10 10 20 28 28 12-12 0-32-28-40z" fill="#fff" />
+      <path d="M70 30c16 0 24 12 24 24s-10 22-24 22-24-10-24-22 8-24 24-24z" fill="#fff" />
+      <path d="M70 22l6 12h-12z" fill="#e8492f" />
+      <path d="M88 52h22l-8 6" />
+      <Face x={68} y={50} gap={10} mood="smile" />
+      <path d="M24 112h92l-6 12H32z" fill="#b87a48" />
+    </Frame>
+  )
+}
+
+function Poko({ className }: { className?: string }) {
+  return (
+    <Frame title="Poko the puppy playing a xylophone" className={className}>
+      <path d="M40 48c-16 4-22 22-12 34 8-8 14-16 16-26zM100 48c16 4 22 22 12 34-8-8-14-16-16-26z" fill="#c9854a" />
+      <path d="M70 30c28 0 42 16 42 36s-16 36-42 36-42-16-42-36 14-36 42-36z" fill="#f0c27a" />
+      <ellipse cx="70" cy="78" rx="16" ry="12" fill="#fff4e4" stroke="none" />
+      <Face x={70} y={60} gap={16} mood="open" />
+      <ellipse cx="70" cy="74" rx="5" ry="4" fill={INK} stroke="none" />
+      <path d="M104 96q18 8 10 22" />
+      <path d="M36 118h68" stroke="#f7819f" strokeWidth="6" />
     </Frame>
   )
 }
 
 const BUDDY_ART: Record<BuddyId, (props: { className?: string }) => ReactNode> = {
-  kon: Kon, tako: Tako, mochi: Mochi, doron: Doron, tsuki: Tsuki,
-  suzu: (props) => <Critter title="Suzu the tanuki" body="#c4a484" ear="#8a6239" {...props} />,
-  cho: (props) => <Critter title="Cho the butterfly" body="#ffb3d0" ear="#f7819f" {...props} />,
-  yuki: (props) => <Critter title="Yuki the snow bunny" body="#f4f7ff" ear="#d5e4ff" {...props} />,
-  hana: (props) => <Critter title="Hana the sparrow" body="#f0c27a" ear="#e0894a" {...props} />,
-  hoshi: (props) => <Critter title="Hoshi the star child" body="#ffe08a" ear="#f0c14a" {...props} />,
-  mimi: (props) => <Critter title="Mimi the kitten" body="#ffd0e0" ear="#f7819f" {...props} />,
+  kon: Kon, tako: Tako, mochi: Mochi, doron: Doron, tsuki: Kumo,
+  suzu: Pan, cho: Hotaru, yuki: Penpen, hana: Kingyo, hoshi: Tsuru, mimi: Poko,
 }
 
 /** Momo, a cute piano who tells you what to play. */

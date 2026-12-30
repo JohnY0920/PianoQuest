@@ -43,13 +43,13 @@ export const BUDDIES: Buddy[] = [
   { id: 'tako', name: 'Tako', kind: 'octopus', instrument: 'Shamisen', blurb: 'Eight arms, three strings, always on the offbeat.', world: 'ocean', part: 'shamisen' },
   { id: 'mochi', name: 'Mochi', kind: 'rice cake', instrument: 'Mokkin xylophone', blurb: 'Soft and squishy, but plays very quick notes.', world: 'candy', part: 'mokkin' },
   { id: 'doron', name: 'Doron', kind: 'dragon', instrument: 'Taiko drum', blurb: 'Brings the big festival beat. Don, don, ka!', world: 'volcano', part: 'taiko' },
-  { id: 'tsuki', name: 'Tsuki', kind: 'moon rabbit', instrument: 'Koto', blurb: 'Rolls sparkling chords down from the moon.', world: 'space', part: 'koto' },
-  { id: 'suzu', name: 'Suzu', kind: 'tanuki', instrument: 'Shinobue flute', blurb: 'Hums the tune from between the bamboo.', world: 'bamboo', part: 'flute' },
-  { id: 'cho', name: 'Cho', kind: 'butterfly', instrument: 'Shamisen', blurb: 'Flutters on the offbeat under the lanterns.', world: 'lantern', part: 'shamisen' },
-  { id: 'yuki', name: 'Yuki', kind: 'snow bunny', instrument: 'Mokkin xylophone', blurb: 'Taps bright notes that sound like falling snow.', world: 'snow', part: 'mokkin' },
-  { id: 'hana', name: 'Hana', kind: 'sparrow', instrument: 'Taiko drum', blurb: 'Keeps the firework beat. Don, don, ka!', world: 'firework', part: 'taiko' },
-  { id: 'hoshi', name: 'Hoshi', kind: 'star child', instrument: 'Koto', blurb: 'Plays wishes down from the summer stars.', world: 'star', part: 'koto' },
-  { id: 'mimi', name: 'Mimi', kind: 'kitten', instrument: 'Mokkin xylophone', blurb: 'Hums the pop songs and taps the bright notes.', world: 'pop', part: 'mokkin' },
+  { id: 'tsuki', name: 'Kumo', kind: 'cloud puff', instrument: 'Koto', blurb: 'Floats a soft chord down from the night clouds.', world: 'space', part: 'koto' },
+  { id: 'suzu', name: 'Pan', kind: 'panda', instrument: 'Shinobue flute', blurb: 'Munches bamboo, then plays a sleepy flute song.', world: 'bamboo', part: 'flute' },
+  { id: 'cho', name: 'Hotaru', kind: 'firefly', instrument: 'Shamisen', blurb: 'Blinks along on the offbeat under the lanterns.', world: 'lantern', part: 'shamisen' },
+  { id: 'yuki', name: 'Penpen', kind: 'penguin', instrument: 'Mokkin xylophone', blurb: 'Waddles in and taps bright notes like falling snow.', world: 'snow', part: 'mokkin' },
+  { id: 'hana', name: 'Kingyo', kind: 'goldfish', instrument: 'Taiko drum', blurb: 'Splashes in time with the fireworks. Don, don, ka!', world: 'firework', part: 'taiko' },
+  { id: 'hoshi', name: 'Tsuru', kind: 'crane', instrument: 'Koto', blurb: 'Folds wishes into the summer sky.', world: 'star', part: 'koto' },
+  { id: 'mimi', name: 'Poko', kind: 'puppy', instrument: 'Mokkin xylophone', blurb: 'Wags along and taps the bright pop notes.', world: 'pop', part: 'mokkin' },
 ]
 
 export const buddyHome = (buddy: Buddy) => (buddy.world === 'pop' ? 'Pop songs' : worldById(buddy.world).name)
