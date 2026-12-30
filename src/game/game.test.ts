@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { BUDDIES, WORLDS } from '@/data/worlds'
 import { arrange } from './arrange'
-import { buildChart, KEY_COUNT } from './chart'
+import { buildChart, chartLevel, KEY_COUNT } from './chart'
 import { emptyTally, Judge, starsFor } from './judge'
+import { pianoAdvice, spendPianoBuddy, usesLeft } from './pianoBuddy'
 import {
   bandFor, emptyProgress, finishSong, levelFor, levelProgress, parseProgress, pointsForLevel,
 } from './progress'
@@ -152,12 +153,35 @@ describe('levels and unlocks', () => {
     expect(bandFor(won.progress).map((buddy) => buddy.id)).toEqual(['kon'])
   })
 
+  it('welcomes the secret buddy only for 2 or 3 stars on a pop song played on medium', () => {
+    const pop = POP_SONGS[0]
+    const twoStars = { ...emptyTally(), perfect: 10, wrong: 10, points: 1000 }
+    expect(finishSong(emptyProgress(), pop, twoStars, [], 'easy').outcome.newBuddies).toEqual([])
+    expect(finishSong(emptyProgress(), pop, twoStars, [], 'hard').outcome.newBuddies).toEqual([])
+    expect(finishSong(emptyProgress(), pop, { ...emptyTally(), wrong: 20 }, [], 'medium').outcome.newBuddies).toEqual([])
+    const joined = finishSong(emptyProgress(), pop, twoStars, [], 'medium')
+    expect(joined.outcome.stars).toBe(2)
+    expect(joined.outcome.newBuddies.map((buddy) => buddy.id)).toEqual(['mimi'])
+    expect(bandFor(joined.progress).map((buddy) => buddy.id)).toEqual(['mimi'])
+    expect(finishSong(joined.progress, pop, perfectRun(20), [], 'medium').outcome.newBuddies).toEqual([])
+  })
+
   it('keeps the best stars and score when a replay goes worse', () => {
     const sakura = songById('sakura')!
     const first = finishSong(emptyProgress(), sakura, perfectRun(50)).progress
     const second = finishSong(first, sakura, { ...emptyTally(), wrong: 50 })
     expect(second.progress.best.sakura).toEqual({ stars: 3, points: 5000 })
     expect(second.outcome.newRecord).toBe(false)
+  })
+
+  it('makes each world a little harder than the one before, and leaves the first four worlds as they were', () => {
+    expect(WORLDS.slice(0, 4).map((world) => world.fallSeconds)).toEqual([2.1, 1.95, 1.8, 1.7])
+    WORLDS.slice(1).forEach((world, index) => {
+      expect(world.fallSeconds).toBeLessThan(WORLDS[index].fallSeconds)
+    })
+    expect(chartLevel(songById('fuji')!)).toBe(3)
+    expect(chartLevel(songById('usagi')!)).toBe(3)
+    expect(chartLevel(songById('take1')!)).toBe(4)
   })
 
   it('opens each next world, and the last buddy, by scoring 70% on every song so far', () => {
@@ -172,6 +196,30 @@ describe('levels and unlocks', () => {
 })
 
 describe('saved progress', () => {
+  it('lets Piano buddy help 3 times a day, then asks you to come back tomorrow', () => {
+    const morning = new Date(2026, 11, 30, 9)
+    let progress = emptyProgress()
+    expect(usesLeft(progress, morning)).toBe(3)
+    for (let visit = 0; visit < 3; visit++) {
+      const used = spendPianoBuddy(progress, morning)
+      expect(used.allowed).toBe(true)
+      progress = used.progress
+    }
+    expect(usesLeft(progress, morning)).toBe(0)
+    expect(spendPianoBuddy(progress, morning).allowed).toBe(false)
+    const tomorrow = new Date(2026, 11, 31, 9)
+    expect(usesLeft(progress, tomorrow)).toBe(3)
+    expect(spendPianoBuddy(progress, tomorrow).allowed).toBe(true)
+  })
+
+  it('tells you the next song and the song with the most missed notes', () => {
+    const fresh = pianoAdvice(emptyProgress())
+    expect(fresh.next.id).toBe('sakura')
+    const missed = pianoAdvice({ ...emptyProgress(), misses: { sakura: [1, 2, 4] } })
+    expect(missed.practice.id).toBe('sakura')
+    expect(missed.practiceWhy).toContain('3 notes')
+  })
+
   it('survives a round trip', () => {
     const { progress } = finishSong({ ...emptyProgress(), name: 'Mina' }, songById('fuji')!, perfectRun(55))
     const saved = { ...progress, resting: ['kon' as const], muted: true }

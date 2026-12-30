@@ -1,4 +1,4 @@
-import { DumbbellIcon, ListMusicIcon, PlayIcon, UsersRoundIcon } from 'lucide-react'
+import { DumbbellIcon, ListMusicIcon, MessageCircleIcon, PlayIcon, UsersRoundIcon } from 'lucide-react'
 import { Scenery } from '@/components/art/Scenery'
 import { KeyPad } from '@/components/KeyPad'
 import { Band, MuteButton, Particles } from '@/components/shared'
@@ -17,10 +17,11 @@ interface TitleProps {
   onPop: () => void
   onTraining: () => void
   onTracker: () => void
+  onPianoBuddy: () => void
   onMute: (muted: boolean) => void
 }
 
-export function Title({ progress, onStart, onBuddies, onPop, onTraining, onTracker, onMute }: TitleProps) {
+export function Title({ progress, onStart, onBuddies, onPop, onTraining, onTracker, onPianoBuddy, onMute }: TitleProps) {
   return (
     <main className="relative flex h-dvh min-h-[34rem] flex-col short:min-h-[19rem] items-center overflow-y-auto">
       <Scenery world="forest" className="absolute inset-0 size-full" />
@@ -49,6 +50,7 @@ export function Title({ progress, onStart, onBuddies, onPop, onTraining, onTrack
           <Button size="lg" variant="secondary" className="max-sm:h-11 max-sm:px-4 max-sm:text-base short:h-10 short:px-3 short:text-sm" onClick={onTraining}><DumbbellIcon /> Training</Button>
           <Button size="lg" variant="secondary" className="max-sm:h-11 max-sm:px-4 max-sm:text-base short:h-10 short:px-3 short:text-sm" onClick={onTracker}>Buddy tracker</Button>
           <Button size="lg" variant="secondary" className="max-sm:h-11 max-sm:px-4 max-sm:text-base short:h-10 short:px-3 short:text-sm" onClick={onBuddies}><UsersRoundIcon /> Buddies</Button>
+          <Button size="lg" variant="secondary" className="max-sm:h-11 max-sm:px-4 max-sm:text-base short:h-10 short:px-3 short:text-sm" onClick={onPianoBuddy}><MessageCircleIcon /> Piano buddy</Button>
         </div>
       </div>
 

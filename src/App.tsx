@@ -6,7 +6,9 @@ import type { Tally } from '@/game/judge'
 import { bandFor, bestKey, finishSong, isWorldUnlocked, loadProgress, saveProgress, type Progress, type SongOutcome } from '@/game/progress'
 import { POP_SONGS, songsInWorld, type Song } from '@/game/songs'
 import { hardParts, sliceSong, type HardPart } from '@/game/training'
+import { spendPianoBuddy } from '@/game/pianoBuddy'
 import { Buddies } from '@/screens/Buddies'
+import { PianoBuddy } from '@/screens/PianoBuddy'
 import { BuddyTracker, PopList, TrainingList } from '@/screens/Lists'
 import { NameScreen } from '@/screens/Name'
 import { Play } from '@/screens/Play'
@@ -16,6 +18,7 @@ import { WorldMap } from '@/screens/WorldMap'
 
 type Screen =
   | { name: 'title' | 'map' | 'pop' | 'training' | 'tracker' }
+  | { name: 'pianoBuddy'; allowed: boolean }
   | { name: 'buddies'; from: 'title' | 'map' }
   | { name: 'play'; song: Song; difficulty: Difficulty; attempt: number; practice?: { parts: HardPart[]; index: number; full: Song } }
   | { name: 'results'; song: Song; outcome: SongOutcome; difficulty: Difficulty }
@@ -99,6 +102,11 @@ export default function App() {
           onPop={() => setScreen({ name: 'pop' })}
           onTraining={() => setScreen({ name: 'training' })}
           onTracker={() => setScreen({ name: 'tracker' })}
+          onPianoBuddy={() => {
+            const visit = spendPianoBuddy(progress)
+            update(visit.progress)
+            setScreen({ name: 'pianoBuddy', allowed: visit.allowed })
+          }}
         />
       )
     case 'map':
@@ -114,6 +122,8 @@ export default function App() {
       return <TrainingList progress={progress} onPlay={startTraining} onHome={openHome} />
     case 'tracker':
       return <BuddyTracker progress={progress} onHome={openHome} />
+    case 'pianoBuddy':
+      return <PianoBuddy progress={progress} allowed={screen.allowed} onHome={openHome} />
     case 'buddies':
       return (
         <Buddies

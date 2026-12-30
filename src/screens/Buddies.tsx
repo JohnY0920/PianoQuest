@@ -5,7 +5,7 @@ import { BuddyArt } from '@/components/art/Characters'
 import { LevelBar } from '@/components/shared'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
-import { BUDDIES, worldById, type Buddy, type BuddyId } from '@/data/worlds'
+import { BUDDIES, buddyColor, buddyHome, type Buddy, type BuddyId } from '@/data/worlds'
 import { audio } from '@/game/audio'
 import { buddyMet, type Progress } from '@/game/progress'
 
@@ -50,8 +50,8 @@ export function Buddies({ progress, backTo, onToggle, onBack }: BuddiesProps) {
               <li key={buddy.id} className="sticker flex flex-col rounded-3xl bg-paper/60 p-4">
                 <Portrait buddy={buddy} artClassName="opacity-50 brightness-0" />
                 <h3 className="mt-3 font-heading text-xl"><span aria-hidden="true">???</span><span className="sr-only">Unknown buddy</span></h3>
-                <p>Someone from {worldById(buddy.world).name} is waiting to meet you.</p>
-                <p className="mt-2 flex items-center gap-1.5 font-heading"><LockIcon className="size-4" /> Joins after the monster song</p>
+                <p>{buddy.world === 'pop' ? 'A secret buddy is waiting to meet you.' : `Someone from ${buddyHome(buddy)} is waiting to meet you.`}</p>
+                <p className="mt-2 flex items-center gap-1.5 font-heading"><LockIcon className="size-4" /> {buddy.world === 'pop' ? 'Get 2 or 3 stars on a pop song on medium' : 'Joins after the monster song'}</p>
               </li>
             ))}
           </Cards>
@@ -76,7 +76,7 @@ function Cards({ children }: { children: ReactNode }) {
 
 function Portrait({ buddy, className, artClassName }: { buddy: Buddy; className?: string; artClassName?: string }) {
   return (
-    <div className={cn('grid place-items-center rounded-2xl py-3', className)} style={{ backgroundColor: `${worldById(buddy.world).color}55` }}>
+    <div className={cn('grid place-items-center rounded-2xl py-3', className)} style={{ backgroundColor: `${buddyColor(buddy)}55` }}>
       <BuddyArt id={buddy.id} className={cn('size-40', artClassName)} />
     </div>
   )

@@ -212,6 +212,7 @@ const BUDDY_ART: Record<BuddyId, (props: { className?: string }) => ReactNode> =
   yuki: (props) => <Critter title="Yuki the snow bunny" body="#f4f7ff" ear="#d5e4ff" {...props} />,
   hana: (props) => <Critter title="Hana the sparrow" body="#f0c27a" ear="#e0894a" {...props} />,
   hoshi: (props) => <Critter title="Hoshi the star child" body="#ffe08a" ear="#f0c14a" {...props} />,
+  mimi: (props) => <Critter title="Mimi the kitten" body="#ffd0e0" ear="#f7819f" {...props} />,
 }
 
 export function BuddyArt({ id, className }: { id: BuddyId; className?: string }) {

@@ -1,6 +1,6 @@
 import { BUDDIES, WORLDS, buddyOf, type Buddy, type BuddyId, type World } from '@/data/worlds'
 import { starsFor, type Tally } from './judge'
-import { ALL_SONGS, monsterOf, type Song } from './songs'
+import { ALL_SONGS, monsterOf, POP_SONGS, type Song } from './songs'
 
 export interface SongBest {
   stars: number
@@ -17,6 +17,9 @@ export interface Progress {
   /** Buddies the player has sent home; everyone else unlocked is in the band. */
   resting: BuddyId[]
   muted: boolean
+  /** Local calendar day, YYYY-MM-DD, for the Piano buddy uses. */
+  buddyDay: string
+  buddyUses: number
 }
 
 export interface SongOutcome {
@@ -39,7 +42,7 @@ const NAME_LIMIT = 16
 /** Stars needed to defeat a monster and welcome its world's buddy. */
 export const MONSTER_STARS = 2
 
-export const emptyProgress = (): Progress => ({ name: '', points: 0, best: {}, misses: {}, resting: [], muted: false })
+export const emptyProgress = (): Progress => ({ name: '', points: 0, best: {}, misses: {}, resting: [], muted: false, buddyDay: '', buddyUses: 0 })
 
 export function cleanName(value: string) {
   return value.replace(/\s+/g, ' ').trim().slice(0, NAME_LIMIT)
@@ -66,8 +69,11 @@ export function levelProgress(points: number) {
 
 export const isWorldUnlocked = (world: World, points: number) => levelFor(points) >= world.unlockLevel
 
-/** A buddy joins after 2 or 3 stars on that world's monster song. */
+/** A buddy joins after 2 or 3 stars on that world's monster song. Mimi joins after 2 or 3 stars on any pop song played on medium. */
 export function buddyMet(buddy: Buddy, best: Progress['best']) {
+  if (buddy.world === 'pop') {
+    return POP_SONGS.some((song) => (best[bestKey(song, 'medium')]?.stars ?? 0) >= MONSTER_STARS)
+  }
   const monster = monsterOf(buddy.world)
   return Boolean(monster && (best[monster.id]?.stars ?? 0) >= MONSTER_STARS)
 }
@@ -91,6 +97,10 @@ export function finishSong(progress: Progress, song: Song, tally: Tally, misses:
   const after = levelFor(pointsAfter)
   const buddy = song.monster && song.world !== 'pop' ? buddyOf(song.world) : undefined
   const joined = Boolean(buddy && stars >= MONSTER_STARS && !buddyMet(buddy, progress.best))
+  const secret = BUDDIES.find((item) => item.world === 'pop')
+  const secretJoined = Boolean(
+    secret && song.world === 'pop' && difficulty === 'medium' && stars >= MONSTER_STARS && !buddyMet(secret, progress.best),
+  )
   return {
     progress: {
       ...progress,
@@ -112,7 +122,7 @@ export function finishSong(progress: Progress, song: Song, tally: Tally, misses:
       pointsBefore: progress.points,
       pointsAfter,
       monsterLost,
-      newBuddies: joined && buddy ? [buddy] : [],
+      newBuddies: [...(joined && buddy ? [buddy] : []), ...(secretJoined && secret ? [secret] : [])],
       newWorlds: WORLDS.filter((world) => world.unlockLevel > before && world.unlockLevel <= after),
     } satisfies SongOutcome,
   }
@@ -127,7 +137,7 @@ export function parseProgress(raw: string | null): Progress {
   try {
     const saved: unknown = JSON.parse(raw)
     if (typeof saved !== 'object' || saved === null) return progress
-    const { name, points, best, misses, resting, muted } = saved as Record<string, unknown>
+    const { name, points, best, misses, resting, muted, buddyDay, buddyUses } = saved as Record<string, unknown>
     if (typeof name === 'string') progress.name = cleanName(name)
     if (isCount(points)) progress.points = Math.floor(points)
     if (typeof best === 'object' && best !== null) {
@@ -145,6 +155,8 @@ export function parseProgress(raw: string | null): Progress {
     }
     if (Array.isArray(resting)) progress.resting = BUDDIES.map((buddy) => buddy.id).filter((id) => resting.includes(id))
     progress.muted = muted === true
+    if (typeof buddyDay === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(buddyDay)) progress.buddyDay = buddyDay
+    if (isCount(buddyUses)) progress.buddyUses = Math.min(3, Math.floor(buddyUses))
   } catch {
     return progress
   }

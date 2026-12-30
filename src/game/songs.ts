@@ -178,29 +178,29 @@ const SOURCES: SongSource[] = [
   },
   {
     id: 'usagi', title: 'Usagi', japanese: 'うさぎ', meaning: 'The rabbit who jumps at the moon',
-    credit: 'Traditional, Edo period', world: 'space', bpm: 124,
+    credit: 'Traditional, Edo period', world: 'space', bpm: 112,
     melody: `
-      F4:1 F4:.5 A4:.5 B4:.5 A4:.5 B4:1 | F4:.5 F4:.5 F4:.5 A4:.5 B4:.5 A4:.5 B4:1 |
-      A4:.5 B4:.5 C5:.5 C5:.5 B4:.5 A4:.5 F4:.5 E4:.5 | A4:.5 F4:.5 E4:1 F4:.5 E4:.5 D4:1 | E4:4 |
-      F4:.5 F4:.5 F4:.5 A4:.5 B4:.5 A4:.5 B4:.5 B4:.5 | F4:.5 F4:.5 F4:.5 A4:.5 B4:.5 A4:.5 B4:.5 B4:.5 |
-      A4:.5 B4:.5 C5:.5 C5:.5 B4:.5 A4:.5 F4:.5 E4:.5 | A4:.5 F4:.5 E4:.5 E4:.5 F4:.5 E4:.5 D4:.5 D4:.5 |
-      E4:.5 E4:.5 E4:1 E4:2`,
+      F4:1 F4:.5 A4:.5 B4:1 A4:1 | F4:1 F4:.5 A4:.5 B4:1 A4:1 |
+      A4:1 B4:1 C5:1 A4:1 | A4:1 F4:1 E4:1 D4:1 | E4:4 |
+      F4:1 F4:.5 A4:.5 B4:1 A4:1 | F4:1 F4:.5 A4:.5 B4:1 A4:1 |
+      A4:1 B4:1 C5:1 A4:1 | A4:1 F4:1 E4:1 D4:1 |
+      E4:2 E4:2`,
     harmony: `
       Dm:2 E5:2 | Dm:2 E5:2 | Am:2 F:2 | F:2 Dm:2 | E5:4 |
       Dm:2 E5:2 | Dm:2 E5:2 | Am:2 F:2 | F:2 Dm:2 | E5:4`,
   },
   {
     id: 'kojo', title: 'Kojo no Tsuki', japanese: '荒城の月', meaning: 'Moon over the ruined castle',
-    credit: 'Rentaro Taki, 1901', world: 'space', bpm: 126,
+    credit: 'Rentaro Taki, 1901', world: 'space', bpm: 110,
     melody: `
       F#4:1 F#4:1 B4:1 C#5:1 | D5:1 C#5:1 B4:2 | G4:1 G4:1 F#4:1 F4:1 | F#4:4 |
-      F#4:1 F#4:1 B4:1 C#5:1 | D5:1 C#5:1 B4:2 | G4:1 E4:1 F#4:1.5 F#4:.5 | B3:4 |
-      D4:1 D4:1 C#4:1 B3:1 | G4:1.5 G4:.5 F#4:2 | E4:1 F#4:1 G4:1 G4:1 | F#4:4 |
-      F#4:1 F#4:1 B4:1 C#5:1 | D5:1 C#5:1 B4:2 | G4:1 E4:1 F#4:1 F#4:1 | B3:4 |
-      D4:.5 D4:.5 D4:.5 D4:.5 C#4:.5 C#4:.5 B3:.5 B3:.5 | G4:1 G4:.5 G4:.5 F#4:2 |
-      E4:.5 E4:.5 F#4:.5 F#4:.5 G4:.5 G4:.5 G4:.5 G4:.5 | F#4:1 F#4:1 F#4:2 |
-      F#4:.5 F#4:.5 F#4:.5 F#4:.5 B4:.5 B4:.5 C#5:.5 C#5:.5 | D5:.5 D5:.5 C#5:.5 C#5:.5 B4:2 |
-      G4:.5 G4:.5 E4:.5 E4:.5 F#4:.5 F#4:.5 F#4:1 | B3:4`,
+      F#4:1 F#4:1 B4:1 C#5:1 | D5:1 C#5:1 B4:2 | G4:1 E4:1 F#4:2 | B3:4 |
+      D4:1 D4:1 C#4:1 B3:1 | G4:2 F#4:2 | E4:1 F#4:1 G4:2 | F#4:4 |
+      F#4:1 F#4:1 B4:1 C#5:1 | D5:1 C#5:1 B4:2 | G4:1 E4:1 F#4:2 | B3:4 |
+      D4:1 D4:1 C#4:1 B3:1 | G4:1 G4:1 F#4:2 |
+      E4:1 E4:1 F#4:1 G4:1 | F#4:1 F#4:1 F#4:2 |
+      F#4:1 F#4:1 B4:1 C#5:1 | D5:1 C#5:1 B4:2 |
+      G4:1 E4:1 F#4:2 | B3:4`,
     harmony: `
       Bm:4 | Bm:4 | Em:2 F#:2 | F#:4 | Bm:4 | Bm:4 | Em:2 F#:2 | Bm:4 |
       Bm:4 | Em:2 F#:2 | Em:4 | F#:4 | Bm:4 | Bm:4 | Em:2 F#:2 | Bm:4 |

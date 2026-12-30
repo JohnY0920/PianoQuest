@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import { BuddyArt } from '@/components/art/Characters'
 import { Stars } from '@/components/shared'
 import { Button } from '@/components/ui/button'
-import { BUDDIES, WORLDS, worldById } from '@/data/worlds'
+import { BUDDIES, WORLDS, buddyHome, worldById } from '@/data/worlds'
 import type { Difficulty } from '@/game/chart'
 import { bestKey, buddyMet, isWorldUnlocked, type Progress } from '@/game/progress'
 import { ALL_SONGS, monsterOf, POP_SONGS, type Song } from '@/game/songs'
@@ -88,20 +88,20 @@ export function TrainingList({ progress, onPlay, onHome }: { progress: Progress;
 export function BuddyTracker({ progress, onHome }: { progress: Progress; onHome: () => void }) {
   return (
     <Frame title="Buddy tracker" onHome={onHome}>
-      <p>Each buddy joins when you get 2 or 3 stars on that world’s monster song.</p>
+      <p>Each world buddy joins when you get 2 or 3 stars on that world’s monster song. A secret buddy joins when you get 2 or 3 stars on any pop song on medium.</p>
       {BUDDIES.map((buddy) => {
-        const world = worldById(buddy.world)
-        const monster = monsterOf(world.id)!
         const met = buddyMet(buddy, progress.best)
-        const open = isWorldUnlocked(world, progress.points)
+        const world = buddy.world === 'pop' ? undefined : worldById(buddy.world)
+        const monster = world ? monsterOf(world.id)! : undefined
+        const open = world ? isWorldUnlocked(world, progress.points) : true
         return (
           <div key={buddy.id} className="sticker flex items-center gap-4 rounded-2xl bg-white p-3">
             <BuddyArt id={buddy.id} className={`size-20 shrink-0 ${met ? '' : 'opacity-50 brightness-0'}`} />
             <div>
               <p className="font-heading text-lg">{met ? `${buddy.name} the ${buddy.kind}` : '???'}</p>
-              <p className="text-sm">{world.name}</p>
+              <p className="text-sm">{buddyHome(buddy)}</p>
               <p className="text-sm text-muted-foreground">
-                {met ? 'Mission finished.' : open ? `Mission: get 2 or 3 stars on ${monster.title}.` : `Opens at level ${world.unlockLevel}. Mission: get 2 or 3 stars on ${monster.title}.`}
+                {met ? 'Mission finished.' : buddy.world === 'pop' ? 'Mission: get 2 or 3 stars on any pop song on medium.' : open ? `Mission: get 2 or 3 stars on ${monster!.title}.` : `Opens at level ${world!.unlockLevel}. Mission: get 2 or 3 stars on ${monster!.title}.`}
               </p>
             </div>
           </div>
