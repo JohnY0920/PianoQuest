@@ -63,3 +63,15 @@ export function pianoAdvice(progress: Progress): BuddyAdvice {
 
   return { next, nextWhy, practice, practiceWhy }
 }
+
+/** A cute reply to what the player typed. The greeting itself does not spend a use. */
+export function buddyReply(progress: Progress, text: string) {
+  const advice = pianoAdvice(progress)
+  const said = text.trim().toLowerCase()
+  const wantsPractice = /practi[cs]e|train|miss|wrong|hard/.test(said)
+  const wantsNext = /next|play|song|what|do|help/.test(said)
+  if (wantsPractice && !wantsNext) return `Okay, little star. ${advice.practiceWhy}`
+  if (wantsNext && !wantsPractice) return `Yay! ${advice.nextWhy}`
+  if (/^(hi|hello|hey|yo)\b/.test(said)) return `Hi hi! ${advice.nextWhy} ${advice.practiceWhy}`
+  return `I heard you. ${advice.nextWhy} ${advice.practiceWhy}`
+}

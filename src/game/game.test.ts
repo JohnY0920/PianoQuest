@@ -3,7 +3,7 @@ import { BUDDIES, WORLDS } from '@/data/worlds'
 import { arrange } from './arrange'
 import { buildChart, chartLevel, KEY_COUNT } from './chart'
 import { emptyTally, Judge, starsFor } from './judge'
-import { pianoAdvice, spendPianoBuddy, usesLeft } from './pianoBuddy'
+import { buddyReply, pianoAdvice, spendPianoBuddy, usesLeft } from './pianoBuddy'
 import {
   bandFor, emptyProgress, finishSong, levelFor, levelProgress, parseProgress, pointsForLevel,
 } from './progress'
@@ -218,6 +218,8 @@ describe('saved progress', () => {
     const missed = pianoAdvice({ ...emptyProgress(), misses: { sakura: [1, 2, 4] } })
     expect(missed.practice.id).toBe('sakura')
     expect(missed.practiceWhy).toContain('3 notes')
+    expect(buddyReply(emptyProgress(), 'what should I play next')).toContain('Sakura Sakura')
+    expect(buddyReply({ ...emptyProgress(), misses: { sakura: [1, 2, 4] } }, 'which song should I practise')).toContain('3 notes')
   })
 
   it('survives a round trip', () => {
