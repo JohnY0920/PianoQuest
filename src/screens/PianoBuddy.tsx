@@ -22,7 +22,7 @@ export function PianoBuddy({ progress, onAsk, onHome }: {
     from: 'buddy',
     text: left === 0
       ? 'Come back tomorrow. I can chat 3 times a day.'
-      : `Hi! I’m Momo. Ask me what to play, or which song to practise. Just looking doesn’t use a turn. You can chat ${left} ${left === 1 ? 'time' : 'times'} today.`,
+      : `Hi! I’m Momo, your piano buddy. Ask me what to play, or which song to practise. Just looking doesn’t use a turn. You can chat ${left} ${left === 1 ? 'time' : 'times'} today.`,
   }])
 
   const send = (event: FormEvent) => {
