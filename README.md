@@ -27,7 +27,7 @@ npm run build    # production files in dist/
 - The first time you open the game, it asks for your name and remembers it on this device. There is no verification code.
 - **Pop** lists 30 original songs. Each one can be played on easy, medium or hard.
 - **Training** plays the hard parts of songs that do not have 3 stars yet, and repeats a part until it has no Wrong.
-- **Piano buddy** is a chat with Momo on the home screen. Opening it does not use a turn. Each message you send uses one of 3 chats a day. Momo tells you which song to play next and which song to practise. After 3 messages, Momo says to come back tomorrow.
+- **Piano buddy** is a chat with Momo, a cute piano, on the home screen. Opening it does not use a turn. Each message you send uses one of 3 chats a day. Momo tells you which song to play next and which song to practise. After 3 messages, Momo says to come back tomorrow.
 - **Buddy tracker** lists every buddy and the monster song you need to beat to get them.
 - **Buddies** shows the buddies you have met and the ones still unknown.
 - Mimi the kitten is a secret buddy. She joins when you get 2 or 3 stars on any pop song on medium. Easy and hard do not unlock her.

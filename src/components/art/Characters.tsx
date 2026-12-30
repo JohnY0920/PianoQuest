@@ -215,19 +215,20 @@ const BUDDY_ART: Record<BuddyId, (props: { className?: string }) => ReactNode> =
   mimi: (props) => <Critter title="Mimi the kitten" body="#ffd0e0" ear="#f7819f" {...props} />,
 }
 
-/** Momo, the cute chat buddy who tells you what to play. */
+/** Momo, a cute piano who tells you what to play. */
 export function Momo({ className }: { className?: string }) {
   return (
-    <Frame title="Momo the piano buddy" className={className}>
-      <path d="M48 108q-10 28 6 30h32q16-2 6-30z" fill="#ffd6e8" />
-      <path d="M34 52L22 14l34 22zM106 52l12-38-34 22z" fill="#ffb7d0" />
-      <path d="M40 40l-4-12 14 8zM100 40l4-12-14 8z" fill="#ff8fb0" stroke="none" />
-      <path d="M70 28c32 0 48 18 48 40s-20 38-48 38-48-16-48-38 16-40 48-40z" fill="#fff4f8" />
-      <Face x={70} y={64} gap={18} mood="cat" blush="#ff9db8" />
-      <path d="M58 86q12 8 24 0" fill="none" stroke={INK} strokeWidth="3" />
-      <path d="M70 18c-8-12-22-8-20 4 8-2 14 2 20 8 6-6 12-10 20-8 2-12-12-16-20-4z" fill="#f7819f" />
-      <circle cx="70" cy="24" r="4.5" fill="#ffe08a" />
-      <path d="M28 78q-8 2-4 10M112 78q8 2 4 10" stroke="#ffb7d0" strokeWidth="5" />
+    <Frame title="Momo the piano" className={className}>
+      <path d="M28 118v12M112 118v12" strokeWidth="6" />
+      <path d="M22 78h96v40H22z" fill="#f7819f" />
+      <path d="M22 42h96v36H22z" fill="#ffd0e0" />
+      <path d="M30 28h80v14H30z" fill="#f7819f" />
+      <path d="M70 16c-7-10-18-6-16 3 6-1 11 2 16 7 5-5 10-8 16-7 2-9-9-13-16-3z" fill="#ffe08a" />
+      <circle cx="70" cy="22" r="3.6" fill="#f7c548" />
+      <Face x={70} y={58} gap={16} mood="smile" blush="#ff9db8" />
+      <path d="M30 86h80v24H30z" fill="#fff8ec" />
+      <path d="M46 86v16M62 86v16M78 86v16M94 86v16" />
+      <path d="M40 86h8v10h-8zM56 86h8v10h-8zM80 86h8v10h-8zM96 86h8v10h-8z" fill={INK} stroke="none" />
     </Frame>
   )
 }
