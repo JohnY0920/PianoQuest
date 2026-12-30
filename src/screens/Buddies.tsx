@@ -39,7 +39,7 @@ export function Buddies({ progress, backTo, onToggle, onBack }: BuddiesProps) {
             </Cards>
           </>
         ) : (
-          <p>You haven’t met anyone yet. Get 3 stars on a world’s monster song, and that world’s buddy will join you.</p>
+          <p>You haven’t met anyone yet. Get 2 or 3 stars on a world’s monster song, and that world’s buddy will join you.</p>
         )}
       </Group>
 

@@ -4,7 +4,7 @@ import { audio } from '@/game/audio'
 import type { Difficulty } from '@/game/chart'
 import type { Tally } from '@/game/judge'
 import { bandFor, bestKey, finishSong, isWorldUnlocked, loadProgress, saveProgress, type Progress, type SongOutcome } from '@/game/progress'
-import { POP_SONGS, SONGS, type Song } from '@/game/songs'
+import { POP_SONGS, songsInWorld, type Song } from '@/game/songs'
 import { hardParts, sliceSong, type HardPart } from '@/game/training'
 import { Buddies } from '@/screens/Buddies'
 import { BuddyTracker, PopList, TrainingList } from '@/screens/Lists'
@@ -139,8 +139,8 @@ export default function App() {
     }
     case 'results': {
       const { song, outcome, difficulty } = screen
-      const list = song.world === 'pop' ? POP_SONGS : SONGS
-      const candidate = list[list.indexOf(song) + 1]
+      const list = song.world === 'pop' ? POP_SONGS : WORLDS.flatMap((item) => songsInWorld(item.id))
+      const candidate = list[list.findIndex((item) => item.id === song.id) + 1]
       const nextSong = candidate && (candidate.world === 'pop' || isWorldUnlocked(worldById(candidate.world), progress.points)) ? candidate : undefined
       return (
         <Results
