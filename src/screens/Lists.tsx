@@ -88,7 +88,7 @@ export function TrainingList({ progress, onPlay, onHome }: { progress: Progress;
 export function BuddyTracker({ progress, onHome }: { progress: Progress; onHome: () => void }) {
   return (
     <Frame title="Buddy tracker" onHome={onHome}>
-      <p>Each buddy joins when you get 3 stars on that world’s monster song.</p>
+      <p>Each buddy joins when you get 2 or 3 stars on that world’s monster song.</p>
       {BUDDIES.map((buddy) => {
         const world = worldById(buddy.world)
         const monster = monsterOf(world.id)!
@@ -101,7 +101,7 @@ export function BuddyTracker({ progress, onHome }: { progress: Progress; onHome:
               <p className="font-heading text-lg">{met ? `${buddy.name} the ${buddy.kind}` : '???'}</p>
               <p className="text-sm">{world.name}</p>
               <p className="text-sm text-muted-foreground">
-                {met ? 'Mission finished.' : open ? `Mission: get 3 stars on ${monster.title}.` : `Opens at level ${world.unlockLevel}. Mission: get 3 stars on ${monster.title}.`}
+                {met ? 'Mission finished.' : open ? `Mission: get 2 or 3 stars on ${monster.title}.` : `Opens at level ${world.unlockLevel}. Mission: get 2 or 3 stars on ${monster.title}.`}
               </p>
             </div>
           </div>

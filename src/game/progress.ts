@@ -26,7 +26,7 @@ export interface SongOutcome {
   newRecord: boolean
   pointsBefore: number
   pointsAfter: number
-  /** A monster song that did not earn 3 stars, so its points were not kept. */
+  /** A monster song that earned only 1 star, so its points were not kept. */
   monsterLost: boolean
   newBuddies: Buddy[]
   newWorlds: World[]
@@ -36,6 +36,8 @@ const STORAGE_KEY = 'piano-quest:v1'
 const FIRST_STEP = 2000
 const STEP_GROWTH = 500
 const NAME_LIMIT = 16
+/** Stars needed to defeat a monster and welcome its world's buddy. */
+export const MONSTER_STARS = 2
 
 export const emptyProgress = (): Progress => ({ name: '', points: 0, best: {}, misses: {}, resting: [], muted: false })
 
@@ -64,10 +66,10 @@ export function levelProgress(points: number) {
 
 export const isWorldUnlocked = (world: World, points: number) => levelFor(points) >= world.unlockLevel
 
-/** A buddy joins only after 3 stars on that world's monster song. */
+/** A buddy joins after 2 or 3 stars on that world's monster song. */
 export function buddyMet(buddy: Buddy, best: Progress['best']) {
   const monster = monsterOf(buddy.world)
-  return Boolean(monster && (best[monster.id]?.stars ?? 0) >= 3)
+  return Boolean(monster && (best[monster.id]?.stars ?? 0) >= MONSTER_STARS)
 }
 
 export const unlockedBuddies = (progress: Progress) => BUDDIES.filter((buddy) => buddyMet(buddy, progress.best))
@@ -82,13 +84,13 @@ export function finishSong(progress: Progress, song: Song, tally: Tally, misses:
   const stars = starsFor(tally)
   const key = bestKey(song, difficulty)
   const previous = progress.best[key]
-  const monsterLost = Boolean(song.monster && stars < 3)
+  const monsterLost = Boolean(song.monster && stars < MONSTER_STARS)
   const gained = monsterLost ? 0 : tally.points
   const pointsAfter = progress.points + gained
   const before = levelFor(progress.points)
   const after = levelFor(pointsAfter)
   const buddy = song.monster && song.world !== 'pop' ? buddyOf(song.world) : undefined
-  const joined = Boolean(buddy && stars >= 3 && !buddyMet(buddy, progress.best))
+  const joined = Boolean(buddy && stars >= MONSTER_STARS && !buddyMet(buddy, progress.best))
   return {
     progress: {
       ...progress,

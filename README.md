@@ -1,6 +1,6 @@
 # Piano Quest
 
-A kawaii Japanese festival piano game for the browser. It is a rhythm game: notes fall in time with the song, and you hit them with A, S, D and F. "Perfect!", "OK" or "Wrong" floats up, points raise your level, and levels open new worlds. Each world ends with a monster song. Get 3 stars on it and that world's buddy joins your band.
+A kawaii Japanese festival piano game for the browser. It is a rhythm game: notes fall in time with the song, and you hit them with A, S, D and F. "Perfect!", "OK" or "Wrong" floats up, points raise your level, and levels open new worlds. Each world ends with a monster song. The monster shows up while you play it. Get 2 or 3 stars and the monster is defeated, and that world's buddy joins your band.
 
 ## Run it
 
@@ -29,7 +29,7 @@ npm run build    # production files in dist/
 - **Training** plays the hard parts of songs that do not have 3 stars yet, and repeats a part until it has no Wrong.
 - **Buddy tracker** lists every buddy and the monster song you need to beat to get them.
 - **Buddies** shows the buddies you have met and the ones still unknown.
-- A monster song only keeps its points when you get 3 stars.
+- A monster song keeps its points when you get 2 or 3 stars. With 1 star, the monster wins and those points do not count.
 
 Every world uses A S D F. The third song is the monster song.
 

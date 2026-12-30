@@ -105,7 +105,7 @@ function WorldPanel({ world, progress, open, onOpen, onPlay }: { world: World; p
           <div className="flex items-end gap-2">
             <BuddyArt id={buddy.id} className={cn('w-24 shrink-0 lg:w-36', !buddyJoined && 'opacity-60 brightness-0')} />
             <p className="mb-3 rounded-2xl rounded-bl-none border-[3px] border-ink bg-white px-3.5 py-2">
-              {buddyJoined ? `${buddy.name} the ${buddy.kind} is in your band!` : 'Get 3 stars on the monster song, and a buddy will join you.'}
+              {buddyJoined ? `${buddy.name} the ${buddy.kind} is in your band!` : 'Get 2 or 3 stars on the monster song, and a buddy will join you.'}
             </p>
           </div>
           <p className="flex w-fit items-center gap-1 rounded-full border-[3px] border-ink bg-paper py-1 pr-1.5 pl-3 text-sm font-extrabold">

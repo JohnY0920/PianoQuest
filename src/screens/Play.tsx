@@ -1,6 +1,7 @@
 import { cn } from 'cn'
 import { PauseIcon } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Monster } from '@/components/art/Monster'
 import { Scenery } from '@/components/art/Scenery'
 import { FallingNotes } from '@/components/FallingNotes'
 import { KeyPad } from '@/components/KeyPad'
@@ -186,6 +187,13 @@ export function Play({ song, difficulty, band: initialBand, startPoints, hint, o
           <LevelBar points={points} compact className="col-span-3 short:flex-1" />
         </div>
       </header>
+
+      {song.monster && (
+        <div className="pointer-events-none absolute top-[4.6rem] right-2 z-30 flex flex-col items-center short:top-12">
+          <Monster world={song.world} className="h-[clamp(4.5rem,12vh,7.5rem)] w-auto drop-shadow" />
+          <p className="rounded-full border-[3px] border-ink bg-paper px-2 font-heading text-sm">Monster</p>
+        </div>
+      )}
 
       <Band buddies={band} beatSeconds={beatSeconds} paused={paused} className="relative z-10 -mb-1.5 h-[clamp(4.25rem,12vh,8rem)] w-full max-w-3xl shrink-0 pt-2 lg:hidden short:hidden" />
 
