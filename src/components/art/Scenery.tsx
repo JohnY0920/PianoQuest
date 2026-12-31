@@ -317,38 +317,39 @@ function KoiPond() {
   )
 }
 
-function Maple({ x, y, scale = 1, tint = '#e2552f' }: { x: number; y: number; scale?: number; tint?: string }) {
+function Rice({ x, y, scale = 1 }: { x: number; y: number; scale?: number }) {
   return (
-    <g transform={`translate(${x} ${y}) scale(${scale})`}>
-      <path d="M-8 0q4-46-2-86h20q-6 40-2 86z" fill="#7a4634" />
-      <g fill={tint}>
-        <circle cx="-36" cy="-100" r="34" /><circle cx="36" cy="-104" r="36" /><circle cy="-136" r="42" /><circle cy="-98" r="38" />
-      </g>
-      <g fill="#ffd27a" opacity="0.55">
-        <circle cx="-16" cy="-148" r="10" /><circle cx="22" cy="-120" r="8" />
-      </g>
+    <g transform={`translate(${x} ${y}) scale(${scale})`} stroke="#c9a227" strokeWidth="4" strokeLinecap="round">
+      <path d="M0 0v-70" /><path d="M-16 0v-54" /><path d="M16 0v-58" />
+      <path d="M0-70q-10-16-4-28M0-70q12-14 6-28M-16-54q-8-12-2-22M16-58q8-12 2-22" fill="none" />
+      <ellipse cx="0" cy="-96" rx="7" ry="12" fill="#f2d36b" stroke="none" />
+      <ellipse cx="-16" cy="-76" rx="6" ry="10" fill="#e7c14a" stroke="none" />
+      <ellipse cx="16" cy="-80" rx="6" ry="10" fill="#f6de86" stroke="none" />
     </g>
   )
 }
 
-function MapleMountain() {
+function RiceField() {
   return (
     <>
-      <circle cx="400" cy="220" r="78" fill="#ffe0b0" />
-      <path d="M40 640L250 300l110 150 80-110 250 300z" fill="#c45c3e" />
-      <path d="M250 300l40 70-70 10z" fill="#f0a14a" />
-      <path d="M440 340l36 64-64 8z" fill="#f0a14a" />
-      <path d="M0 620q180-50 360-10t440-16v220H0z" fill="#e8924a" />
-      <Maple x={180} y={700} scale={1.15} tint="#d9442c" />
-      <Maple x={620} y={708} scale={1.2} tint="#e86a2c" />
-      <Maple x={400} y={730} scale={0.95} tint="#f0a14a" />
-      <path d="M340 760q60-28 120 0v40H340z" fill="#f6d7a8" />
-      <g fill="#f2c14e">
-        <path d="M120 560l8 14-16 4 14 8-4 16-12-10-12 10-4-16 14-8-16-4z" />
-        <path d="M680 540l7 12-14 4 12 7-3 14-10-9-10 9-3-14 12-7-14-4z" />
-        <path d="M500 500l6 11-12 3 11 6-3 12-9-8-9 8-3-12 11-6-12-3z" />
+      <circle cx="400" cy="220" r="80" fill="#fff3b0" />
+      <path d="M0 430q160-70 340-16t460-20v410H0z" fill="#e7f0b0" />
+      <path d="M40 560L220 360l90 120 80-90 200 170z" fill="#b7c98a" />
+      <path d="M0 600q180-40 380-8t420-12v230H0z" fill="#d4b44a" />
+      <path d="M0 640h800v28H0z" fill="#8ec4d8" opacity="0.85" />
+      <path d="M0 700h800v24H0z" fill="#7eb6d0" opacity="0.8" />
+      <Rice x={180} y={690} scale={1.15} />
+      <Rice x={280} y={710} />
+      <Rice x={520} y={700} scale={1.1} />
+      <Rice x={630} y={720} />
+      <g transform="translate(400 730)">
+        <path d="M-8 0v-120" stroke="#8a5a4a" strokeWidth="8" />
+        <path d="M-46-78h92" stroke="#8a5a4a" strokeWidth="8" />
+        <circle cy="-128" r="22" fill="#f2d36b" />
+        <path d="M-28-150h56l-8 16h-40z" fill="#c45c3e" />
+        <path d="M-18-96h36v28h-36z" fill="#f4efe2" />
       </g>
-      <path d="M0 770q200-18 400-4t400-8v50H0z" fill="#c45c3e" />
+      <path d="M0 768q200-16 400-4t400-8v52H0z" fill="#c9a227" />
     </>
   )
 }
@@ -390,33 +391,26 @@ function OnsenVillage() {
   )
 }
 
-function BellShrine() {
+function StarFestival() {
   return (
     <>
-      <circle cx="400" cy="210" r="76" fill="#ffe7a3" />
-      <path d="M0 500q170-60 350-12t450-18v340H0z" fill="#f3e6bc" />
-      <path d="M0 640q190-36 390-8t410-12v190H0z" fill="#e0c36a" />
-      <g fill="#c45c3e">
-        <path d="M292 700l10-210h22l-6 210zM508 700l-10-210h-22l6 210z" />
-        <rect x="268" y="500" width="264" height="18" rx="3" />
-        <path d="M236 456q164 28 328 0l-10 32q-154 18-308 0z" />
-        <path d="M228 442q172 30 344 0l4 14q-176 26-352 0z" fill="#4a3346" />
-        <rect x="388" y="478" width="24" height="28" fill="#f7c548" />
+      <g fill="#fff6d0">
+        <circle cx="120" cy="120" r="3" /><circle cx="220" cy="80" r="2.5" /><circle cx="640" cy="100" r="3" /><circle cx="700" cy="180" r="2" /><circle cx="80" cy="240" r="2" /><circle cx="520" cy="70" r="2.5" />
       </g>
-      <g transform="translate(400 620)">
-        <path d="M-8-70h16v28H-8z" fill="#6b3b34" />
-        <path d="M-46-42h92v18q-8 8-46 8t-46-8z" fill="#d4a017" />
-        <path d="M-40-24h80v52q-40 22-80 0z" fill="#f7c548" />
-        <path d="M-28-8h56M-30 10h60M-24 28h48" stroke="#fff6d0" strokeWidth="3" opacity="0.7" />
-        <circle cy="40" r="7" fill="#c45c3e" />
+      <circle cx="560" cy="180" r="46" fill="#fff4c4" />
+      <path d="M0 520q180-50 380-10t420-16v320H0z" fill="#3d4f9a" />
+      <path d="M0 640q190-30 390-6t410-10v190H0z" fill="#2c3b78" />
+      <g stroke="#6fbf73" strokeWidth="10" strokeLinecap="round">
+        <path d="M250 760V360" /><path d="M400 770V320" /><path d="M550 760V350" />
       </g>
-      <path d="M330 700h140l24 70H306z" fill="#f6e6c8" />
-      <path d="M348 724h104M338 748h124" stroke="#e0c36a" strokeWidth="6" />
-      <g fill="#c45c3e">
-        <rect x="150" y="640" width="16" height="70" /><rect x="250" y="640" width="16" height="70" />
-        <path d="M136 640h144l-10-22H146z" />
+      <g>
+        <path d="M250 400h28v46h-28z" fill="#ff9db8" /><path d="M292 430h26v42h-26z" fill="#ffe08a" />
+        <path d="M400 360h30v50h-30z" fill="#a8d8ff" /><path d="M444 400h26v44h-26z" fill="#ffb1c0" />
+        <path d="M550 390h28v48h-28z" fill="#fff3b0" /><path d="M590 430h24v40h-24z" fill="#c9b6ff" />
       </g>
-      <path d="M0 772q200-12 400-2t400-6v44H0z" fill="#c9a227" />
+      <Lantern x={160} y={680} color="#ffb83d" />
+      <Lantern x={640} y={684} color="#ff9db8" />
+      <path d="M0 770q200-12 400-2t400-6v46H0z" fill="#243266" />
     </>
   )
 }
@@ -439,9 +433,9 @@ const SCENES: Record<WorldId, { sky: [string, string]; Scene: () => ReactNode }>
   space: { sky: ['#e7f6d4', '#f7f1d2'], Scene: TeaGarden },
   bamboo: { sky: ['#e7f6d8', '#b7dd8a'], Scene: PandaHill },
   lantern: { sky: ['#d7f1fb', '#8ec9e0'], Scene: KoiPond },
-  snow: { sky: ['#ffe8d2', '#f0b27a'], Scene: MapleMountain },
+  snow: { sky: ['#fff4c8', '#f0d878'], Scene: RiceField },
   firework: { sky: ['#e7f3fb', '#c5dff0'], Scene: OnsenVillage },
-  star: { sky: ['#fff4d2', '#f0d48a'], Scene: BellShrine },
+  star: { sky: ['#1c2758', '#3d4f9a'], Scene: StarFestival },
   pop: { sky: ['#ffe0f0', '#ffd0a8'], Scene: () => <Hills ground="#f7819f" hill="#ffd0e0" /> },
 }
 

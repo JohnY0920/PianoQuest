@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
-import { WORLDS, worldById, type WorldId } from '@/data/worlds'
+import { WORLDS, type WorldId } from '@/data/worlds'
 import { audio } from '@/game/audio'
 import type { Difficulty } from '@/game/chart'
 import type { Tally } from '@/game/judge'
-import { bandFor, bestKey, finishSong, isWorldUnlocked, loadProgress, saveProgress, type Progress, type SongOutcome } from '@/game/progress'
+import { bandFor, bestKey, finishSong, isSongUnlocked, isWorldUnlocked, loadProgress, saveProgress, type Progress, type SongOutcome } from '@/game/progress'
 import { POP_SONGS, songsInWorld, type Song } from '@/game/songs'
 import { hardParts, sliceSong, type HardPart } from '@/game/training'
 import { spendPianoBuddy } from '@/game/pianoBuddy'
@@ -29,7 +29,7 @@ export default function App() {
   const [saveFailed, setSaveFailed] = useState(false)
   const [picked, setPicked] = useState<Song | null>(null)
   const [world, setWorld] = useState<WorldId>(
-    () => WORLDS.findLast((candidate) => isWorldUnlocked(candidate, progress.points))!.id,
+    () => WORLDS.findLast((candidate) => isWorldUnlocked(candidate, progress.best))!.id,
   )
 
   const update = (next: Progress) => {
@@ -50,6 +50,7 @@ export default function App() {
   const openHome = () => setScreen({ name: 'title' })
 
   const play = (song: Song, difficulty: Difficulty = 'medium', practice?: { parts: HardPart[]; index: number; full: Song }) => {
+    if (!practice && !isSongUnlocked(song, progress.best)) return
     audio.start()
     if (song.world !== 'pop') setWorld(song.world)
     setScreen((current) => ({
@@ -157,7 +158,7 @@ export default function App() {
       const { song, outcome, difficulty } = screen
       const list = song.world === 'pop' ? POP_SONGS : WORLDS.flatMap((item) => songsInWorld(item.id))
       const candidate = list[list.findIndex((item) => item.id === song.id) + 1]
-      const nextSong = candidate && (candidate.world === 'pop' || isWorldUnlocked(worldById(candidate.world), progress.points)) ? candidate : undefined
+      const nextSong = candidate && isSongUnlocked(candidate, progress.best) ? candidate : undefined
       return (
         <Results
           song={song} outcome={outcome} nextSong={nextSong}

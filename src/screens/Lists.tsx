@@ -3,10 +3,10 @@ import type { ReactNode } from 'react'
 import { BuddyArt } from '@/components/art/Characters'
 import { Stars } from '@/components/shared'
 import { Button } from '@/components/ui/button'
-import { BUDDIES, WORLDS, buddyHome, worldById } from '@/data/worlds'
+import { BUDDIES, WORLDS, buddyHome, popBuddyNeed, worldById } from '@/data/worlds'
 import type { Difficulty } from '@/game/chart'
-import { bestKey, buddyMet, isWorldUnlocked, type Progress } from '@/game/progress'
-import { ALL_SONGS, monsterOf, POP_SONGS, type Song } from '@/game/songs'
+import { bestKey, buddyMet, isSongUnlocked, isWorldUnlocked, songBefore, type Progress } from '@/game/progress'
+import { ALL_SONGS, monsterOf, POP_SONGS, songsInWorld, type Song } from '@/game/songs'
 import { hardParts } from '@/game/training'
 
 function Frame({ title, onHome, children }: { title: string; onHome: () => void; children: ReactNode }) {
@@ -58,7 +58,7 @@ export function PopList({ progress, picked, onPick, onPlay, onHome }: {
 
 export function TrainingList({ progress, onPlay, onHome }: { progress: Progress; onPlay: (song: Song) => void; onHome: () => void }) {
   const songs = ALL_SONGS.filter((song) => {
-    if (song.world !== 'pop' && !isWorldUnlocked(worldById(song.world), progress.points)) return false
+    if (song.world !== 'pop' && !isSongUnlocked(song, progress.best)) return false
     const stars = song.world === 'pop'
       ? Math.max(progress.best[bestKey(song, 'easy')]?.stars ?? 0, progress.best[bestKey(song, 'medium')]?.stars ?? 0, progress.best[bestKey(song, 'hard')]?.stars ?? 0)
       : progress.best[song.id]?.stars ?? 0
@@ -88,12 +88,12 @@ export function TrainingList({ progress, onPlay, onHome }: { progress: Progress;
 export function BuddyTracker({ progress, onHome }: { progress: Progress; onHome: () => void }) {
   return (
     <Frame title="Buddy tracker" onHome={onHome}>
-      <p>Each world buddy joins when you get 2 or 3 stars on that world’s monster song. A secret buddy joins when you get 2 or 3 stars on any pop song on medium.</p>
+      <p>Each world buddy joins when you get 2 or 3 stars on that world’s monster song. Secret pop buddies join as you get 2 or 3 stars on more pop songs on medium or hard.</p>
       {BUDDIES.map((buddy) => {
         const met = buddyMet(buddy, progress.best)
         const world = buddy.world === 'pop' ? undefined : worldById(buddy.world)
         const monster = world ? monsterOf(world.id)! : undefined
-        const open = world ? isWorldUnlocked(world, progress.points) : true
+        const open = world ? isWorldUnlocked(world, progress.best) : true
         return (
           <div key={buddy.id} className="sticker flex items-center gap-4 rounded-2xl bg-white p-3">
             <BuddyArt id={buddy.id} className={`size-20 shrink-0 ${met ? '' : 'opacity-50 brightness-0'}`} />
@@ -101,7 +101,7 @@ export function BuddyTracker({ progress, onHome }: { progress: Progress; onHome:
               <p className="font-heading text-lg">{met ? `${buddy.name} the ${buddy.kind}` : '???'}</p>
               <p className="text-sm">{buddyHome(buddy)}</p>
               <p className="text-sm text-muted-foreground">
-                {met ? 'Mission finished.' : buddy.world === 'pop' ? 'Mission: get 2 or 3 stars on any pop song on medium.' : open ? `Mission: get 2 or 3 stars on ${monster!.title}.` : `Opens at level ${world!.unlockLevel}. Mission: get 2 or 3 stars on ${monster!.title}.`}
+                {met ? 'Mission finished.' : buddy.world === 'pop' ? `Mission: get 2 or 3 stars on ${popBuddyNeed(buddy)} pop ${popBuddyNeed(buddy) === 1 ? 'song' : 'songs'} on medium or hard.` : open ? `Mission: get 2 or 3 stars on ${monster!.title}.` : `Get 2 or 3 stars on ${songBefore(songsInWorld(world!.id)[0])?.title ?? 'the song before'}. Mission: get 2 or 3 stars on ${monster!.title}.`}
               </p>
             </div>
           </div>

@@ -1,13 +1,13 @@
 import { cn } from 'cn'
 import { HomeIcon, LockIcon, PlayIcon, UsersRoundIcon } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { BuddyArt } from '@/components/art/Characters'
 import { Scenery } from '@/components/art/Scenery'
 import { LevelBar, MuteButton, Stars } from '@/components/shared'
 import { Button } from '@/components/ui/button'
 import { BUDDIES, WORLDS, type World, type WorldId } from '@/data/worlds'
 import { LANES } from '@/game/chart'
-import { buddyMet, isWorldUnlocked, type Progress } from '@/game/progress'
+import { buddyMet, isSongUnlocked, isWorldUnlocked, songBefore, type Progress } from '@/game/progress'
 import { songsInWorld, type Song } from '@/game/songs'
 
 interface WorldMapProps {
@@ -66,13 +66,21 @@ function Roller() {
 
 function WorldPanel({ world, progress, open, onOpen, onPlay }: { world: World; progress: Progress; open: boolean; onOpen: () => void; onPlay: (song: Song) => void }) {
   const [nudged, setNudged] = useState(false)
-  const unlocked = isWorldUnlocked(world, progress.points)
+  const panel = useRef<HTMLElement>(null)
+  const unlocked = isWorldUnlocked(world, progress.best)
+  useEffect(() => {
+    if (open && unlocked && window.matchMedia('(max-width: 1023px)').matches) {
+      panel.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+    }
+  }, [open, unlocked])
+  const gate = songBefore(songsInWorld(world.id)[0])
   const buddy = BUDDIES.find((candidate) => candidate.world === world.id)!
   const buddyJoined = buddyMet(buddy, progress.best)
   const showSongs = open && unlocked
 
   return (
     <section
+      ref={panel}
       aria-label={world.name}
       className={cn(
         'relative isolate flex min-h-24 flex-col overflow-hidden border-ink transition-[flex-grow] duration-300 not-last:border-b-[3px] motion-reduce:transition-none lg:min-h-0 lg:min-w-0 lg:basis-0 lg:not-last:border-r-[3px] lg:not-last:border-b-0',
@@ -95,7 +103,7 @@ function WorldPanel({ world, progress, open, onOpen, onPlay }: { world: World; p
         </span>
         {!unlocked && (
           <span key={String(nudged)} onAnimationEnd={() => setNudged(false)} className={cn('ml-auto inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border-[3px] border-ink bg-white px-3 py-1 font-heading lg:mx-auto lg:my-auto', nudged && 'stamp')}>
-            <LockIcon className="size-4" /> Level {world.unlockLevel}
+            <LockIcon className="size-4" /> 2 stars on {gate?.title}
           </span>
         )}
       </button>
@@ -116,20 +124,23 @@ function WorldPanel({ world, progress, open, onOpen, onPlay }: { world: World; p
           </p>
           {songsInWorld(world.id).map((song) => {
             const best = progress.best[song.id]
+            const openSong = isSongUnlocked(song, progress.best)
+            const need = songBefore(song)
             return (
               <button
                 key={song.id}
+                disabled={!openSong}
                 onClick={() => onPlay(song)}
-                className="sticker flex items-center gap-3 rounded-2xl bg-paper px-4 py-3 text-left outline-none transition-transform hover:-translate-y-0.5 focus-visible:ring-4 focus-visible:ring-ring active:translate-y-0.5"
+                className="sticker flex items-center gap-3 rounded-2xl bg-paper px-4 py-3 text-left outline-none transition-transform hover:-translate-y-0.5 focus-visible:ring-4 focus-visible:ring-ring active:translate-y-0.5 disabled:opacity-70"
               >
                 <span className="min-w-0 flex-1">
                   <span className="block font-heading text-lg leading-tight">
                     {song.title} <span lang="ja" className="inline-block text-base text-primary">{song.japanese}</span>
                   </span>
-                  <span className="mt-0.5 block text-sm text-muted-foreground">{song.monster ? `Monster song. ${song.meaning}` : song.meaning}</span>
+                  <span className="mt-0.5 block text-sm text-muted-foreground">{openSong ? (song.monster ? `Monster song. ${song.meaning}` : song.meaning) : `Get 2 or 3 stars on ${need?.title} to open this song.`}</span>
                   <span className="mt-1.5 block"><Stars count={best?.stars ?? 0} label={best ? `Best: ${best.stars} of 3 stars` : 'Not played yet'} /></span>
                 </span>
-                <span className="grid size-12 shrink-0 place-items-center rounded-full border-[3px] border-ink bg-primary text-white"><PlayIcon className="ml-0.5 size-5 fill-current" /></span>
+                <span className="grid size-12 shrink-0 place-items-center rounded-full border-[3px] border-ink bg-primary text-white">{openSong ? <PlayIcon className="ml-0.5 size-5 fill-current" /> : <LockIcon className="size-5" />}</span>
               </button>
             )
           })}

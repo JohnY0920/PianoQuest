@@ -5,7 +5,7 @@ import { BuddyArt } from '@/components/art/Characters'
 import { LevelBar } from '@/components/shared'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
-import { BUDDIES, buddyColor, buddyHome, type Buddy, type BuddyId } from '@/data/worlds'
+import { BUDDIES, buddyColor, buddyHome, popBuddyNeed, type Buddy, type BuddyId } from '@/data/worlds'
 import { audio } from '@/game/audio'
 import { buddyMet, type Progress } from '@/game/progress'
 
@@ -51,7 +51,7 @@ export function Buddies({ progress, backTo, onToggle, onBack }: BuddiesProps) {
                 <Portrait buddy={buddy} artClassName="opacity-50 brightness-0" />
                 <h3 className="mt-3 font-heading text-xl"><span aria-hidden="true">???</span><span className="sr-only">Unknown buddy</span></h3>
                 <p>{buddy.world === 'pop' ? 'A secret buddy is waiting to meet you.' : `Someone from ${buddyHome(buddy)} is waiting to meet you.`}</p>
-                <p className="mt-2 flex items-center gap-1.5 font-heading"><LockIcon className="size-4" /> {buddy.world === 'pop' ? 'Get 2 or 3 stars on a pop song on medium' : 'Joins after the monster song'}</p>
+                <p className="mt-2 flex items-center gap-1.5 font-heading"><LockIcon className="size-4" /> {buddy.world === 'pop' ? `Get 2 or 3 stars on ${popBuddyNeed(buddy)} pop ${popBuddyNeed(buddy) === 1 ? 'song' : 'songs'} on medium or hard` : 'Joins after the monster song'}</p>
               </li>
             ))}
           </Cards>
