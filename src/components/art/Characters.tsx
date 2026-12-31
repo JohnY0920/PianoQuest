@@ -719,10 +719,140 @@ function Maestro({ className }: { className?: string }) {
   )
 }
 
+function Mei({ className }: { className?: string }) {
+  return (
+    <Frame title="Mei the red panda playing a dizi" className={className}>
+      <path d="M98 118c24 8 34-16 24-36-6 10-22 12-30 26z" fill="#c45a32" />
+      <path d="M46 96q-8 32 4 36h40q12-4 4-36z" fill="#d4683c" />
+      <path d="M32 48L28 16l28 18zM108 48l4-32-28 18z" fill="#d4683c" />
+      <path d="M70 28c28 0 44 16 44 36s-18 34-44 34-44-14-44-34 16-36 44-36z" fill="#e07a45" />
+      <path d="M40 62c8-4 18-2 24 8M100 62c-8-4-18-2-24 8" fill="#fff4e4" stroke="none" />
+      <Face x={70} y={62} gap={16} mood="smile" />
+      <path d="M48 100L120 84" stroke="#f0d2a0" strokeWidth="7" />
+      <circle cx="78" cy="94" r="1.6" fill={INK} stroke="none" />
+      <circle cx="92" cy="91" r="1.6" fill={INK} stroke="none" />
+    </Frame>
+  )
+}
+
+function Bao({ className }: { className?: string }) {
+  return (
+    <Frame title="Bao the lion playing a lion drum" className={className}>
+      <circle cx="70" cy="62" r="40" fill="#f0c84a" />
+      <circle cx="70" cy="64" r="26" fill="#ffe0a0" />
+      <Face x={70} y={62} gap={12} mood="open" />
+      <path d="M42 108h56v16H42z" fill="#e23f3f" />
+      <circle cx="70" cy="108" r="16" fill="#f7c548" />
+      <path d="M54 108h32" />
+    </Frame>
+  )
+}
+
+function Yu({ className }: { className?: string }) {
+  return (
+    <Frame title="Yu the cormorant playing an erhu" className={className}>
+      <path d="M46 100q-8 28 6 32h36q12-4 4-32z" fill="#3a4a62" />
+      <path d="M70 30c26 0 40 16 40 34s-16 32-40 32-40-14-40-32 14-34 40-34z" fill="#4a5d78" />
+      <path d="M96 58l28 6-26 10z" fill="#f0c84a" />
+      <Face x={66} y={58} gap={12} mood="smile" />
+      <path d="M88 78v40" strokeWidth="4" />
+      <ellipse cx="88" cy="118" rx="10" ry="8" fill="#8a5434" />
+      <path d="M78 70l28-16" strokeWidth="3" />
+    </Frame>
+  )
+}
+
+function Hua({ className }: { className?: string }) {
+  return (
+    <Frame title="Hua the goat playing a pipa" className={className}>
+      <path d="M40 46q-8-28 10-30 8 12 4 26M100 46q8-28-10-30-8 12-4 26" fill="#f0e0c0" />
+      <path d="M70 32c26 0 40 16 40 34s-16 32-40 32-40-14-40-32 14-34 40-34z" fill="#f7f1e4" />
+      <Face x={70} y={60} gap={14} mood="smile" />
+      <ellipse cx="96" cy="100" rx="16" ry="22" fill="#c9854a" />
+      <path d="M96 78v-28" strokeWidth="4" />
+    </Frame>
+  )
+}
+
+function Yan({ className }: { className?: string }) {
+  return (
+    <Frame title="Yan the swallow playing a guzheng" className={className}>
+      <path d="M28 78c-16-10-8-28 10-18M112 78c16-10 8-28-10-18" fill="#3a4a62" />
+      <path d="M70 36c24 0 38 16 38 32s-16 30-38 30-38-14-38-30 14-32 38-32z" fill="#4a5d78" />
+      <path d="M58 78q12 16 24 0" fill="#fff4e4" stroke="none" />
+      <Face x={70} y={60} gap={12} mood="smile" />
+      <path d="M30 112h80l-8-16H38z" fill="#c9854a" />
+      <path d="M42 100h56M46 106h48" stroke="#f7c548" strokeWidth="2" />
+    </Frame>
+  )
+}
+
+function Mao({ className }: { className?: string }) {
+  return (
+    <Frame title="Mao the cat playing a suona" className={className}>
+      <path d="M34 46L30 14l26 18zM106 46l4-32-26 18z" fill="#f0a06a" />
+      <path d="M70 30c26 0 40 16 40 34s-16 32-40 32-40-14-40-32 14-34 40-34z" fill="#f4b183" />
+      <Face x={70} y={60} gap={14} mood="cat" />
+      <path d="M78 78l36-8 8 10-40 12z" fill="#f7c548" />
+      <path d="M48 100q-8 28 6 32h32q12-4 4-32z" fill="#f0a06a" />
+    </Frame>
+  )
+}
+
+function Long({ className }: { className?: string }) {
+  return (
+    <Frame title="Long the little dragon playing a drum" className={className}>
+      <path d="M40 48q-16-24 4-28 8 14 2 26M100 48q16-24-4-28-8 14-2 26" fill="#f7c548" />
+      <path d="M70 32c28 0 42 16 42 34s-16 32-42 32-42-14-42-32 14-34 42-34z" fill="#3ec6b0" />
+      <Face x={70} y={60} gap={14} mood="open" />
+      <path d="M44 108h52v14H44z" fill="#e23f3f" />
+      <circle cx="70" cy="108" r="14" fill="#f7c548" />
+    </Frame>
+  )
+}
+
+function Tuo({ className }: { className?: string }) {
+  return (
+    <Frame title="Tuo the camel playing a horsehead fiddle" className={className}>
+      <path d="M48 70q-20-8-16-28 16 4 22 18M92 62q18-20 28-8-8 16-22 18" fill="#e0a05a" />
+      <path d="M70 36c24 8 36 24 32 42-4 18-18 28-36 26-22-2-34-18-30-38 4-16 16-28 34-30z" fill="#e8b56a" />
+      <Face x={68} y={62} gap={12} mood="smile" />
+      <path d="M92 86v36" strokeWidth="4" />
+      <circle cx="92" cy="78" r="7" fill="#8a5434" />
+      <path d="M84 70l22-18" strokeWidth="3" />
+    </Frame>
+  )
+}
+
+function Yang({ className }: { className?: string }) {
+  return (
+    <Frame title="Yang the ram ringing a temple bell" className={className}>
+      <path d="M36 52q-18-8-8-28 16 6 18 22M104 52q18-8 8-28-16 6-18 22" fill="#f0e0c0" />
+      <path d="M70 34c26 0 40 16 40 34s-16 32-40 32-40-14-40-32 14-34 40-34z" fill="#f7f1e4" />
+      <Face x={70} y={62} gap={14} mood="smile" />
+      <path d="M92 78h20l6 28H86z" fill="#f7c548" />
+      <path d="M102 78v-10" />
+    </Frame>
+  )
+}
+
+function Yue({ className }: { className?: string }) {
+  return (
+    <Frame title="Yue the moon rabbit playing a guqin" className={className}>
+      <path d="M48 52q-6-36 8-40 8 16 4 36M92 52q6-36-8-40-8 16-4 36" fill="#fff" />
+      <path d="M70 40c24 0 38 14 38 32s-16 30-38 30-38-12-38-30 14-32 38-32z" fill="#fff8ec" />
+      <Face x={70} y={66} gap={13} mood="smile" />
+      <path d="M28 112h84l-6-14H34z" fill="#8a5434" />
+      <path d="M40 102h60" stroke="#f7c548" strokeWidth="2" />
+    </Frame>
+  )
+}
+
 const BUDDY_ART: Record<BuddyId, (props: { className?: string }) => ReactNode> = {
   kon: Kon, tako: Tako, mochi: Mochi, doron: Doron, tsuki: Neko,
   suzu: Pan, cho: Koi, yuki: Suzume, hana: Saru, hoshi: Tsuru, mimi: Poko,
   alto: Alto, rin: Rin, boom: Boom, pip: Pip, duet: Duet, chord: Chord, clef: Clef, metro: Metro, scale: Scale, maestro: Maestro,
+  mei: Mei, bao: Bao, yu: Yu, hua: Hua, yan: Yan, mao: Mao, long: Long, tuo: Tuo, yang: Yang, yue: Yue,
   usa: Usa, kuma: Kuma, pen: Pen, hitsuji: Hitsuji, kero: Kero, risu: Risu, tanu: Tanu,
   piyo: Piyo, hamu: Hamu, aza: Aza, kame: Kame, kujira: Kujira, fuku: Fuku, chiku: Chiku,
 }

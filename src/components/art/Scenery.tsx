@@ -440,6 +440,139 @@ function KeyGarden({ color, label }: { color: string; label: string }) {
   )
 }
 
+function GreatWall() {
+  return (
+    <>
+      <circle cx="620" cy="180" r="64" fill="#fff6c8" />
+      <path d="M0 520q160-80 340-20t460-30v330H0z" fill="#d7b57a" />
+      <path d="M0 610h800v190H0z" fill="#b8894e" />
+      <path d="M40 470h720v70H40z" fill="#c4a46a" />
+      <path d="M40 470h720" stroke="#8a6232" strokeWidth="8" />
+      <path d="M120 400h70v140h-70zM360 360h80v180h-80zM610 400h70v140h-70z" fill="#e7c48a" />
+      <path d="M132 430h46M372 400h56M622 430h46" stroke="#8a6232" strokeWidth="8" />
+    </>
+  )
+}
+
+function Palace() {
+  return (
+    <>
+      <circle cx="400" cy="220" r="70" fill="#fff6c8" />
+      <path d="M0 620h800v180H0z" fill="#e7b089" />
+      <path d="M180 620V430h440v190z" fill="#e23f3f" />
+      <path d="M150 430q250-90 500 0l-20 36q-230-70-460 0z" fill="#f7c548" />
+      <path d="M250 620V500h80v120zM470 620V500h80v120z" fill="#7a2430" />
+      <path d="M360 620V470h80v150z" fill="#ffe08a" />
+    </>
+  )
+}
+
+function LiRiver() {
+  return (
+    <>
+      <circle cx="180" cy="170" r="58" fill="#fff6c8" />
+      <path d="M80 620L180 280l90 340zM300 620L430 220l120 400zM560 620L680 300l90 320z" fill="#6fbf9a" />
+      <path d="M0 640q200-40 400-10t400-16v190H0z" fill="#3aa0c8" />
+      <path d="M0 720q220-20 420 0t380-8v90H0z" fill="#2b7f9a" />
+    </>
+  )
+}
+
+function TeaMountain() {
+  return (
+    <>
+      <circle cx="640" cy="170" r="56" fill="#fff6c8" />
+      <path d="M0 500q180-70 360-16t440-24v340H0z" fill="#8dcc7a" />
+      <path d="M0 580q200-30 400-8t400-12v80H0z" fill="#6fbf73" />
+      <path d="M0 660q200-24 400-6t400-10v70H0z" fill="#4f9a58" />
+      <path d="M0 740h800v60H0z" fill="#3d7d48" />
+    </>
+  )
+}
+
+function MoonGate() {
+  return (
+    <>
+      <circle cx="400" cy="250" r="120" fill="#fff6c8" />
+      <path d="M0 640q200-40 400-8t400-14v190H0z" fill="#d4b44a" />
+      <circle cx="400" cy="470" r="150" fill="#fff8ec" />
+      <circle cx="400" cy="470" r="108" fill="#f0d878" />
+      <path d="M250 640V500h40v140zM510 640V500h40v140z" fill="#c4a46a" />
+    </>
+  )
+}
+
+function LanternStreet() {
+  return (
+    <>
+      <circle cx="640" cy="150" r="48" fill="#fff6c8" />
+      <path d="M0 640h800v160H0z" fill="#5a3358" />
+      <path d="M80 300h40v340H80zM680 300h40v340h-40z" fill="#7a2430" />
+      <path d="M120 340h560" stroke="#f7c548" strokeWidth="8" />
+      {[180, 300, 420, 540].map((x) => (
+        <g key={x}>
+          <path d={`M${x} 340v36`} stroke="#f7c548" strokeWidth="6" />
+          <ellipse cx={x} cy="410" rx="34" ry="42" fill="#e8492f" />
+          <path d={`M${x} 452v18`} stroke="#f7c548" strokeWidth="6" />
+        </g>
+      ))}
+    </>
+  )
+}
+
+function DragonBoat() {
+  return (
+    <>
+      <circle cx="160" cy="160" r="54" fill="#fff6c8" />
+      <path d="M0 560q180-40 380-8t420-12v260H0z" fill="#2fa8b8" />
+      <path d="M90 620q160-40 340-8t280 10v50q-180 30-340 8T90 660z" fill="#e23f3f" />
+      <path d="M90 620q-30-50 20-70 20 30 8 62" fill="#f7c548" />
+      <circle cx="128" cy="568" r="8" fill="#4a2a3d" />
+      <path d="M250 600v-70M340 592v-78M430 590v-74" stroke="#fff8ec" strokeWidth="8" />
+    </>
+  )
+}
+
+function SilkRoad() {
+  return (
+    <>
+      <circle cx="620" cy="180" r="70" fill="#fff1b0" />
+      <path d="M0 560q180-50 380-10t420-16v270H0z" fill="#e0a05a" />
+      <path d="M0 680q220-24 430-4t370-8v140H0z" fill="#c9854a" />
+      <path d="M180 640q40-70 90-20 20-50 70-10" fill="#f0d2a0" />
+    </>
+  )
+}
+
+function TempleHill() {
+  return (
+    <>
+      <circle cx="400" cy="180" r="60" fill="#fff6c8" />
+      <path d="M0 560L400 300l400 260v240H0z" fill="#8d7ab8" />
+      <path d="M300 560V430h200v130z" fill="#e23f3f" />
+      <path d="M270 430q130-50 260 0l-16 28q-114-36-228 0z" fill="#f7c548" />
+      <path d="M385 500h30v60h-30z" fill="#ffe08a" />
+      <circle cx="400" cy="390" r="22" fill="#f7c548" />
+    </>
+  )
+}
+
+function MoonFestival() {
+  return (
+    <>
+      <circle cx="400" cy="230" r="110" fill="#fff6c8" />
+      <path d="M0 600q200-50 400-12t400-16v230H0z" fill="#3d4f9a" />
+      <path d="M0 700h800v100H0z" fill="#2a376e" />
+      {[160, 320, 480, 640].map((x) => (
+        <g key={x}>
+          <path d={`M${x} 430v40`} stroke="#f7c548" strokeWidth="6" />
+          <ellipse cx={x} cy="500" rx="28" ry="36" fill="#e8492f" />
+        </g>
+      ))}
+    </>
+  )
+}
+
 function Hills({ ground, hill }: { ground: string; hill: string }) {
   return (
     <>
@@ -471,6 +604,16 @@ const SCENES: Record<WorldId, { sky: [string, string]; Scene: () => ReactNode }>
   notesf: { sky: ['#d7f6fb', '#e7f6d4'], Scene: () => <KeyGarden color="#6fbf9a" label="S F" /> },
   fourkeys: { sky: ['#f3e0ff', '#ffe0f0'], Scene: () => <KeyGarden color="#c47ad4" label="A S D F" /> },
   concert: { sky: ['#e4e8ff', '#c9d0ff'], Scene: () => <KeyGarden color="#6d7fe0" label="♪" /> },
+  wall: { sky: ['#ffe7c2', '#f0d2a0'], Scene: GreatWall },
+  palace: { sky: ['#ffe0d6', '#f7c1b0'], Scene: Palace },
+  li: { sky: ['#d7f1fb', '#8ec9e0'], Scene: LiRiver },
+  tea: { sky: ['#e7f6d4', '#b7dd8a'], Scene: TeaMountain },
+  moongate: { sky: ['#fff4c8', '#f0d878'], Scene: MoonGate },
+  lanternst: { sky: ['#3a2458', '#7a3a62'], Scene: LanternStreet },
+  dragonboat: { sky: ['#bff0ea', '#46aebf'], Scene: DragonBoat },
+  silk: { sky: ['#ffe7b0', '#f0c878'], Scene: SilkRoad },
+  temple: { sky: ['#e4dcff', '#c9b8f0'], Scene: TempleHill },
+  moonfest: { sky: ['#1c2758', '#3d4f9a'], Scene: MoonFestival },
   pop: { sky: ['#ffe0f0', '#ffd0a8'], Scene: () => <Hills ground="#f7819f" hill="#ffd0e0" /> },
 }
 

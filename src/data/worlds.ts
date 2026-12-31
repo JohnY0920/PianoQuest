@@ -2,10 +2,12 @@ export type WorldId =
   | 'forest' | 'ocean' | 'candy' | 'volcano' | 'space'
   | 'bamboo' | 'lantern' | 'snow' | 'firework' | 'star'
   | 'notea' | 'notes' | 'noted' | 'notef' | 'notas' | 'notdf' | 'notad' | 'notesf' | 'fourkeys' | 'concert'
+  | 'wall' | 'palace' | 'li' | 'tea' | 'moongate' | 'lanternst' | 'dragonboat' | 'silk' | 'temple' | 'moonfest'
   | 'pop'
 export type BuddyId =
   | 'kon' | 'tako' | 'mochi' | 'doron' | 'tsuki' | 'suzu' | 'cho' | 'yuki' | 'hana' | 'hoshi'
   | 'alto' | 'rin' | 'boom' | 'pip' | 'duet' | 'chord' | 'clef' | 'metro' | 'scale' | 'maestro'
+  | 'mei' | 'bao' | 'yu' | 'hua' | 'yan' | 'mao' | 'long' | 'tuo' | 'yang' | 'yue'
   | 'mimi' | 'usa' | 'kuma' | 'pen' | 'hitsuji' | 'kero' | 'risu' | 'tanu' | 'piyo' | 'hamu' | 'aza' | 'kame' | 'kujira' | 'fuku' | 'chiku'
 export type BuddyPart = 'flute' | 'shamisen' | 'mokkin' | 'taiko' | 'koto' | 'suzu' | 'shakuhachi' | 'biwa' | 'kotori' | 'kane'
 
@@ -51,6 +53,16 @@ export const WORLDS: World[] = [
   { id: 'notesf', name: 'S and F Path', japanese: 'S F', fallSeconds: 1.18, color: '#6fbf9a' },
   { id: 'fourkeys', name: 'Four Keys Square', japanese: 'A S D F', fallSeconds: 1.16, color: '#c47ad4' },
   { id: 'concert', name: 'Grand Piano Concert', japanese: 'ピアノ', fallSeconds: 1.14, color: '#6d7fe0' },
+  { id: 'wall', name: 'Great Wall', japanese: '', fallSeconds: 1.12, color: '#c4a46a' },
+  { id: 'palace', name: 'Palace Courtyard', japanese: '', fallSeconds: 1.1, color: '#e23f3f' },
+  { id: 'li', name: 'Li River', japanese: '', fallSeconds: 1.08, color: '#3aa0c8' },
+  { id: 'tea', name: 'Tea Mountain', japanese: '', fallSeconds: 1.06, color: '#6fbf73' },
+  { id: 'moongate', name: 'Moon Gate Garden', japanese: '', fallSeconds: 1.04, color: '#d4b44a' },
+  { id: 'lanternst', name: 'Lantern Street', japanese: '', fallSeconds: 1.02, color: '#e8492f' },
+  { id: 'dragonboat', name: 'Dragon Boat River', japanese: '', fallSeconds: 1, color: '#2fa8b8' },
+  { id: 'silk', name: 'Silk Road', japanese: '', fallSeconds: 0.98, color: '#e0a05a' },
+  { id: 'temple', name: 'Temple Bell Hill', japanese: '', fallSeconds: 0.96, color: '#8d7ab8' },
+  { id: 'moonfest', name: 'Moon Festival', japanese: '', fallSeconds: 0.94, color: '#f0c84a' },
 ]
 
 export const BUDDIES: Buddy[] = [
@@ -74,6 +86,16 @@ export const BUDDIES: Buddy[] = [
   { id: 'metro', name: 'Metro', kind: 'metronome', instrument: 'Kane', blurb: 'Ticks the beat so nobody rushes.', world: 'notesf', part: 'kane', color: '#6fbf9a' },
   { id: 'scale', name: 'Scale', kind: 'music scale', instrument: 'Kotori-bue', blurb: 'Climbs up and down the notes.', world: 'fourkeys', part: 'kotori', color: '#c47ad4' },
   { id: 'maestro', name: 'Maestro', kind: 'conductor', instrument: 'Shamisen', blurb: 'Waves the baton for the grand concert.', world: 'concert', part: 'shamisen', color: '#6d7fe0' },
+  { id: 'mei', name: 'Mei', kind: 'red panda', instrument: 'Dizi flute', blurb: 'Whistles a bright dizi tune along the wall.', world: 'wall', part: 'flute', color: '#c4a46a' },
+  { id: 'bao', name: 'Bao', kind: 'lion', instrument: 'Lion drum', blurb: 'Booms the lion-dance drum in the courtyard.', world: 'palace', part: 'taiko', color: '#e23f3f' },
+  { id: 'yu', name: 'Yu', kind: 'cormorant', instrument: 'Erhu', blurb: 'Sings a slow erhu song over the river.', world: 'li', part: 'shamisen', color: '#3aa0c8' },
+  { id: 'hua', name: 'Hua', kind: 'goat', instrument: 'Pipa', blurb: 'Plucks a pipa between the tea rows.', world: 'tea', part: 'biwa', color: '#6fbf73' },
+  { id: 'yan', name: 'Yan', kind: 'swallow', instrument: 'Guzheng', blurb: 'Brushes a guzheng under the moon gate.', world: 'moongate', part: 'koto', color: '#d4b44a' },
+  { id: 'mao', name: 'Mao', kind: 'cat', instrument: 'Suona', blurb: 'Toots a happy suona down lantern street.', world: 'lanternst', part: 'shakuhachi', color: '#e8492f' },
+  { id: 'long', name: 'Long', kind: 'little dragon', instrument: 'Dragon drum', blurb: 'Keeps the dragon-boat beat. Dong, dong!', world: 'dragonboat', part: 'taiko', color: '#2fa8b8' },
+  { id: 'tuo', name: 'Tuo', kind: 'camel', instrument: 'Horsehead fiddle', blurb: 'Plays a sandy fiddle song on the Silk Road.', world: 'silk', part: 'biwa', color: '#e0a05a' },
+  { id: 'yang', name: 'Yang', kind: 'ram', instrument: 'Temple bell', blurb: 'Rings the temple bell on the hill. Dang!', world: 'temple', part: 'kane', color: '#8d7ab8' },
+  { id: 'yue', name: 'Yue', kind: 'moon rabbit', instrument: 'Guqin', blurb: 'Plucks a quiet guqin under the festival moon.', world: 'moonfest', part: 'koto', color: '#f0c84a' },
   { id: 'mimi', name: 'Poko', kind: 'puppy', instrument: 'Mokkin xylophone', blurb: 'Wags along and taps the bright pop notes.', world: 'pop', part: 'mokkin', color: '#f7819f' },
   { id: 'usa', name: 'Usa', kind: 'rabbit', instrument: 'Suzu bells', blurb: 'Hops on the beat and rings tiny bells.', world: 'pop', part: 'suzu', color: '#f2a0c0' },
   { id: 'kuma', name: 'Kuma', kind: 'bear', instrument: 'Taiko drum', blurb: 'Gives the pop songs a warm, round drum.', world: 'pop', part: 'taiko', color: '#c9854a' },

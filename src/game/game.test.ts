@@ -200,6 +200,14 @@ describe('levels and unlocks', () => {
     expect(chartLevel(songById('ode')!)).toBe(4)
   })
 
+  it('opens planet 3 after 2 stars on Ode Finale', () => {
+    const jasmine = songById('jasmine')!
+    expect(isSongUnlocked(jasmine, {})).toBe(false)
+    const opened = finishSong(emptyProgress(), songById('finale')!, { ...emptyTally(), perfect: 10, wrong: 10, points: 1000 }).progress
+    expect(isSongUnlocked(jasmine, opened.best)).toBe(true)
+    expect(isWorldUnlocked(WORLDS.find((world) => world.id === 'wall')!, opened.best)).toBe(true)
+  })
+
   it('opens part two after 2 stars on the Star Festival monster song', () => {
     const ode = songById('ode')!
     expect(isSongUnlocked(ode, {})).toBe(false)
@@ -286,7 +294,7 @@ describe('saved progress', () => {
 
 describe('songs', () => {
   it('puts three songs in every world, and the last one is the monster', () => {
-    expect(WORLDS).toHaveLength(20)
+    expect(WORLDS).toHaveLength(30)
     expect(POP_SONGS).toHaveLength(30)
     for (const world of WORLDS) {
       expect(songsInWorld(world.id)).toHaveLength(3)

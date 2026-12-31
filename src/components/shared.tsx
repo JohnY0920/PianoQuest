@@ -77,6 +77,16 @@ const PARTICLES: Record<WorldId, { path: string; colors: string[]; rises?: boole
   notesf: { path: 'M10 2a7 7 0 1 0 .01 0z', colors: ['#b7e7ef', '#d7efb0'], rises: true },
   fourkeys: { path: 'M10 1l2.500 5 6-1-2 5.500 2 5.500-6-1-2.500 5-2.500-5-6 1 2-5.500-2-5.500 6 1z', colors: ['#f7819f', '#3fb4c4', '#f5b52e', '#8dbb4b'] },
   concert: { path: 'M10 1l2 7 7 2-7 2-2 7-2-7-7-2 7-2z', colors: ['#fff3b8', '#c9d4ff'] },
+  wall: { path: 'M10 2q6 8 0 16-6-8 0-16z', colors: ['#f0d2a0', '#c4a46a'] },
+  palace: { path: 'M10 1l2.500 5 6-1-2 5.500 2 5.500-6-1-2.500 5-2.500-5-6 1 2-5.500-2-5.500 6 1z', colors: ['#f7c548', '#e23f3f'] },
+  li: { path: 'M10 2a8 8 0 1 0 .01 0z', colors: ['#ffffff', '#d5fbf7'], rises: true },
+  tea: { path: 'M10 2q6 8 0 16-6-8 0-16z', colors: ['#d7efb0', '#6fbf73'] },
+  moongate: { path: 'M10 2a7 7 0 1 0 .01 0z', colors: ['#fff6c8', '#f0d878'] },
+  lanternst: { path: 'M10 2a7 7 0 1 0 .01 0z', colors: ['#ffd0a0', '#e8492f'], rises: true },
+  dragonboat: { path: 'M10 2a8 8 0 1 0 .01 0z', colors: ['#ffffff', '#bff0ea'], rises: true },
+  silk: { path: 'M10 4a5 5 0 1 0 .01 0z', colors: ['#ffe08a', '#e0a05a'], rises: true },
+  temple: { path: 'M10 1l2 7 7 2-7 2-2 7-2-7-7-2 7-2z', colors: ['#f7c548', '#c9b8f0'] },
+  moonfest: { path: 'M10 1l2 7 7 2-7 2-2 7-2-7-7-2 7-2z', colors: ['#fff3b8', '#f0c84a'] },
   pop: { path: 'M10 2a6 6 0 1 0 .01 0z', colors: ['#ffffff', '#ffd0e0', '#ffe08a'], rises: true },
 }
 

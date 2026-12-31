@@ -124,7 +124,7 @@ function WorldPanel({ world, progress, open, onOpen, onPlay }: { world: World; p
       >
         <span className="rounded-xl border-[3px] border-ink bg-paper px-3.5 py-2">
           <span className={cn('block font-heading leading-tight', open ? 'text-xl lg:text-2xl' : 'text-lg')}>{world.name}</span>
-          <span lang="ja" className="block text-sm font-extrabold text-muted-foreground">{world.japanese}</span>
+          {world.japanese && <span lang="ja" className="block text-sm font-extrabold text-muted-foreground">{world.japanese}</span>}
         </span>
         {!unlocked && (
           <span key={String(nudged)} onAnimationEnd={() => setNudged(false)} className={cn('ml-auto inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border-[3px] border-ink bg-white px-3 py-1 font-heading lg:mx-auto lg:my-auto', nudged && 'stamp')}>
@@ -162,7 +162,7 @@ function WorldPanel({ world, progress, open, onOpen, onPlay }: { world: World; p
               >
                 <span className="min-w-0 flex-1">
                   <span className="block font-heading text-lg leading-tight">
-                    {song.title} <span lang="ja" className="inline-block text-base text-primary">{song.japanese}</span>
+                    {song.title} {song.japanese && <span lang="ja" className="inline-block text-base text-primary">{song.japanese}</span>}
                   </span>
                   <span className="mt-0.5 block text-sm text-muted-foreground">{openSong ? (song.monster ? `Monster song. ${song.meaning}` : song.meaning) : `Get 2 or 3 stars on ${need?.title} to open this song.`}</span>
                   <span className="mt-1.5 block"><Stars count={best?.stars ?? 0} label={best ? `Best: ${best.stars} of 3 stars` : 'Not played yet'} /></span>
