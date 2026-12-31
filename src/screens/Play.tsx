@@ -181,7 +181,7 @@ export function Play({ song, difficulty, band: initialBand, gear, startPoints, h
           <Button variant="secondary" size="icon" aria-label="Pause" onClick={() => setPause(true)}><PauseIcon className="fill-current" /></Button>
           <h1 className="min-w-0 font-heading text-base leading-tight sm:text-xl">
             {song.title}
-            <span lang="ja" className="block text-sm text-primary sm:ml-2 sm:inline sm:text-base">{song.japanese}</span>
+            {song.japanese && <span lang="ja" className="block text-sm text-primary sm:ml-2 sm:inline sm:text-base">{song.japanese}</span>}
           </h1>
           <p className="text-right font-heading text-2xl leading-none tabular-nums sm:text-3xl short:order-last" data-testid="points">
             {formatPoints(tally.points)}<span className="ml-1 text-sm">points</span>

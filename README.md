@@ -59,14 +59,24 @@ Every world uses A S D F. The third song is the monster song.
 | S and F Path | Habanera | Gymnopédie, Clair de Lune, Flight of the Bumblebee | Metro the metronome |
 | Four Keys Square | Flight of the Bumblebee | The Entertainer, Maple Leaf Rag, Hungarian Dance | Scale the music scale |
 | Grand Piano Concert | Hungarian Dance | Moonlight Sonata, Symphony No. 5, Ode Finale | Maestro the conductor |
+| Great Wall | Ode Finale | Jasmine Flower, Purple Bamboo, Fengyang Flower Drum | Mei the red panda |
+| Palace Courtyard | Fengyang Flower Drum | Plum Blossom Melody, Yangguan Pass, Hundred Birds | Bao the lion |
+| Li River | Hundred Birds | Fisherman Song, High Mountain Flowing Water, Li River Moon | Yu the cormorant |
+| Tea Mountain | Li River Moon | Tea Picking Song, Mountain Song, Spring Tea | Hua the goat |
+| Moon Gate Garden | Spring Tea | Autumn Moon, Cloud Ladder, Moon Gate | Yan the swallow |
+| Lantern Street | Moon Gate | Lantern Song, Lantern Riddle, Night Fair | Mao the cat |
+| Dragon Boat River | Night Fair | Dragon Boat Beat, River Drum, Boat Race | Long the little dragon |
+| Silk Road | Boat Race | Silk Road Song, Camel Bell, Desert Moon | Tuo the camel |
+| Temple Bell Hill | Desert Moon | Temple Bell, Incense Path, Hilltop Bell | Yang the ram |
+| Moon Festival | Hilltop Bell | Mooncake Song, Moon Rabbit, Full Moon Finale | Yue the moon rabbit |
 
-The world map labels the first 10 worlds Planet 1 and the next 10 worlds Planet 2. Part two opens after 2 or 3 stars on Tanabata no Mamorigami. Those worlds are about the A, S, D and F keys, and the songs are simplified public-domain classical pieces.
+The world map labels the first 10 worlds Planet 1, the next 10 worlds Planet 2, and the last 10 worlds Planet 3. Part two opens after 2 or 3 stars on Tanabata no Mamorigami. Those worlds are about the A, S, D and F keys, and the songs are simplified public-domain classical pieces. Planet 3 opens after 2 or 3 stars on Ode Finale. Those worlds are Chinese places with Chinese music, and the songs are simplified traditional Chinese melodies.
 
 Progress is saved in the browser's local storage, on that device only. Game chat rooms are saved online, so other players can see them.
 
 ## How it works
 
-- `src/game/songs.ts` holds the melodies and chords in a small text notation. Part one uses traditional tunes and school songs first published between the Edo period and 1921. Part two uses simplified public-domain classical pieces, in `src/game/classicalSongs.ts`.
+- `src/game/songs.ts` holds the melodies and chords in a small text notation. Part one uses traditional tunes and school songs first published between the Edo period and 1921. Part two uses simplified public-domain classical pieces, in `src/game/classicalSongs.ts`. Planet 3 uses simplified traditional Chinese melodies, in `src/game/chinaSongs.ts`.
 - `api/chat.ts` keeps game chat rooms. Local play stores them in `.data/chat`. The live site stores them in Vercel Blob.
 - `src/game/player.ts` runs a song on the Web Audio clock. The falling notes, the scoring and the band all read time from it, so they stay in step.
 - `src/game/chart.ts` turns each melody into notes for the lanes: which key, which notes are held, and where pairs and drum notes go. Lanes follow the shape of the tune.
