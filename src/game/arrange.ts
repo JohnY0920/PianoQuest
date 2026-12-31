@@ -1,7 +1,8 @@
+import type { Gear, PlayPart } from '@/data/shop'
 import { buddyById, type BuddyId } from '@/data/worlds'
 import type { Song } from './songs'
 
-export type Instrument = 'bass' | 'pad' | 'wood' | 'flute' | 'shamisen' | 'mokkin' | 'don' | 'ka' | 'koto' | 'suzu' | 'shakuhachi' | 'biwa' | 'kotori' | 'kane'
+export type Instrument = 'bass' | 'pad' | 'wood' | 'flute' | 'shamisen' | 'mokkin' | 'don' | 'ka' | 'koto' | 'suzu' | 'shakuhachi' | 'biwa' | 'kotori' | 'kane' | 'piano' | 'recorder' | 'violin' | 'harp' | 'guitar' | 'trumpet' | 'cello' | 'accordion'
 
 export interface BandEvent {
   beat: number
@@ -14,12 +15,12 @@ export interface BandEvent {
 const BEATS_PER_BAR = 4
 
 /** Writes the backing track: a quiet base, plus one part for each buddy in the band. */
-export function arrange(song: Song, band: readonly BuddyId[]): BandEvent[] {
+export function arrange(song: Song, band: readonly BuddyId[], gear: Gear = {}): BandEvent[] {
   const events: BandEvent[] = []
   const add = (instrument: Instrument, beat: number, beats: number, midi: number, level: number) =>
     events.push({ instrument, beat, beats, midi, level })
 
-  const parts = new Set(band.map((id) => buddyById(id).part))
+  const parts = new Set<PlayPart>(band.map((id) => gear[id] ?? buddyById(id).part))
 
   for (const chord of song.chords) {
     const [low, middle, high] = chord.tones
@@ -76,6 +77,33 @@ export function arrange(song: Song, band: readonly BuddyId[]): BandEvent[] {
   }
   if (parts.has('kotori')) {
     for (const note of song.notes) add('kotori', note.beat, Math.min(0.45, note.beats * 0.7), note.midi + 12, 0.5)
+  }
+  if (parts.has('piano')) {
+    for (const note of song.notes) add('piano', note.beat, note.beats * 0.9, note.midi, 0.55)
+  }
+  if (parts.has('recorder')) {
+    for (const note of song.notes) add('recorder', note.beat, note.beats * 0.9, note.midi + 12, 0.48)
+  }
+  if (parts.has('violin')) {
+    for (const note of song.notes) add('violin', note.beat, note.beats * 0.92, note.midi, 0.42)
+  }
+  if (parts.has('trumpet')) {
+    for (const note of song.notes) add('trumpet', note.beat, Math.min(0.7, note.beats * 0.8), note.midi, 0.4)
+  }
+  if (parts.has('accordion')) {
+    for (const note of song.notes) add('accordion', note.beat, note.beats * 0.85, note.midi, 0.38)
+  }
+
+  for (const chord of song.chords) {
+    const [low, middle, high] = chord.tones
+    if (parts.has('harp')) {
+      ;[low, middle, high, middle].forEach((midi, step) => add('harp', chord.beat + step * 0.25, 0.5, midi + 12, 0.42))
+    }
+    if (parts.has('guitar')) {
+      add('guitar', chord.beat + 0.5, 0.5, low, 0.5)
+      add('guitar', chord.beat + 1.5, 0.5, high - 12, 0.4)
+    }
+    if (parts.has('cello')) add('cello', chord.beat, chord.beats * 0.9, low - 12, 0.4)
   }
 
   return events.sort((a, b) => a.beat - b.beat)

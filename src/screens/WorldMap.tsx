@@ -111,7 +111,7 @@ function WorldPanel({ world, progress, open, onOpen, onPlay }: { world: World; p
       {showSongs && (
         <div className="mt-auto flex flex-col gap-3 p-3 lg:p-5">
           <div className="flex items-end gap-2">
-            <BuddyArt id={buddy.id} className={cn('w-24 shrink-0 lg:w-36', !buddyJoined && 'opacity-60 brightness-0')} />
+            <BuddyArt id={buddy.id} gear={progress.gear[buddy.id]} className={cn('w-24 shrink-0 lg:w-36', !buddyJoined && 'opacity-60 brightness-0')} />
             <p className="mb-3 rounded-2xl rounded-bl-none border-[3px] border-ink bg-white px-3.5 py-2">
               {buddyJoined
                 ? (progress.resting.includes(buddy.id) ? `${buddy.name} the ${buddy.kind} is waiting in your inventory.` : `${buddy.name} the ${buddy.kind} is in your band!`)

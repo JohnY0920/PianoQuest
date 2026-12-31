@@ -3,7 +3,7 @@ import { WORLDS, type WorldId } from '@/data/worlds'
 import { audio } from '@/game/audio'
 import type { Difficulty } from '@/game/chart'
 import type { Tally } from '@/game/judge'
-import { bandFor, bestKey, finishSong, isSongUnlocked, isWorldUnlocked, loadProgress, saveProgress, type Progress, type SongOutcome } from '@/game/progress'
+import { bandFor, bestKey, buyInstrument, equipInstrument, finishSong, isSongUnlocked, isWorldUnlocked, loadProgress, saveProgress, type Progress, type SongOutcome } from '@/game/progress'
 import { POP_SONGS, songsInWorld, type Song } from '@/game/songs'
 import { hardParts, sliceSong, type HardPart } from '@/game/training'
 import { spendPianoBuddy } from '@/game/pianoBuddy'
@@ -14,12 +14,13 @@ import { BuddyTracker, PopList, TrainingList } from '@/screens/Lists'
 import { NameScreen } from '@/screens/Name'
 import { Play } from '@/screens/Play'
 import { Results } from '@/screens/Results'
+import { Shop } from '@/screens/Shop'
 import { Title } from '@/screens/Title'
 import { WorldMap } from '@/screens/WorldMap'
 
 type Screen =
   | { name: 'title' | 'map' | 'pop' | 'training' | 'tracker' }
-  | { name: 'pianoBuddy' | 'chat' }
+  | { name: 'pianoBuddy' | 'chat' | 'shop' }
   | { name: 'buddies'; from: 'title' | 'map' }
   | { name: 'play'; song: Song; difficulty: Difficulty; attempt: number; practice?: { parts: HardPart[]; index: number; full: Song } }
   | { name: 'results'; song: Song; outcome: SongOutcome; difficulty: Difficulty }
@@ -106,6 +107,7 @@ export default function App() {
           onTracker={() => setScreen({ name: 'tracker' })}
           onPianoBuddy={() => setScreen({ name: 'pianoBuddy' })}
           onChat={() => setScreen({ name: 'chat' })}
+          onShop={() => setScreen({ name: 'shop' })}
         />
       )
     case 'map':
@@ -135,6 +137,17 @@ export default function App() {
       )
     case 'chat':
       return <GameChat name={progress.name} onHome={openHome} />
+    case 'shop':
+      return (
+        <Shop
+          progress={progress}
+          onBuy={(id) => {
+            const next = buyInstrument(progress, id)
+            if (next) update(next)
+          }}
+          onHome={openHome}
+        />
+      )
     case 'buddies':
       return (
         <Buddies
@@ -146,13 +159,14 @@ export default function App() {
               resting: inBand ? progress.resting.filter((resting) => resting !== id) : [...progress.resting, id],
             })
           }}
+          onEquip={(id, gear) => update(equipInstrument(progress, id, gear))}
         />
       )
     case 'play': {
       const { song, attempt, difficulty, practice } = screen
       return (
         <Play
-          key={`${song.id}-${difficulty}-${attempt}`} song={song} difficulty={difficulty} band={bandFor(progress)} startPoints={progress.points}
+          key={`${song.id}-${difficulty}-${attempt}`} song={song} difficulty={difficulty} band={bandFor(progress)} gear={progress.gear} startPoints={progress.points}
           hint={practice ? `Hard part ${practice.index + 1} of ${practice.parts.length}. Play it with no Wrong.` : 'Press A, S, D or F when a block lands on the rope. Hold the long ones!'}
           onFinish={(tally, misses) => finish(song, difficulty, tally, misses)}
           onRestart={() => play(song, difficulty, practice)}

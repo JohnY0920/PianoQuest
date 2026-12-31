@@ -31,6 +31,7 @@ npm run build    # production files in dist/
 - **Buddy tracker** lists every buddy and the monster song you need to beat to get them.
 - **Buddies** shows the buddies you have met and the ones still unknown. Only 5 buddies can play in the band. Pia stays the host and does not count. If the band already has 5, a new buddy waits in the inventory. Swap them on the Buddies screen.
 - **Game chat** is on the home screen. Join a room with a code of 4 to 8 letters or numbers. Other players who use the same code can see the messages, and the room stays there later. Each message shows the player’s game name.
+- **Shop** sells 8 new instruments for 45,000 to 50,000 points. Buy one once. Each buddy keeps their starting instrument for free and can learn 2 shop instruments. Switch instruments on the Buddies screen. The sound and the picture both change.
 - There are 15 secret pop buddies. The first joins after 2 or 3 stars on 1 pop song on medium or hard. Each later buddy needs 2 more of those songs. The last one needs 29 songs. Easy does not count, and the same song counts once.
 - A monster song keeps its points when you get 2 or 3 stars. With 1 star, the monster wins and those points do not count.
 
