@@ -1,9 +1,11 @@
 export type WorldId =
   | 'forest' | 'ocean' | 'candy' | 'volcano' | 'space'
   | 'bamboo' | 'lantern' | 'snow' | 'firework' | 'star'
+  | 'notea' | 'notes' | 'noted' | 'notef' | 'notas' | 'notdf' | 'notad' | 'notesf' | 'fourkeys' | 'concert'
   | 'pop'
 export type BuddyId =
   | 'kon' | 'tako' | 'mochi' | 'doron' | 'tsuki' | 'suzu' | 'cho' | 'yuki' | 'hana' | 'hoshi'
+  | 'alto' | 'rin' | 'boom' | 'pip' | 'duet' | 'chord' | 'clef' | 'metro' | 'scale' | 'maestro'
   | 'mimi' | 'usa' | 'kuma' | 'pen' | 'hitsuji' | 'kero' | 'risu' | 'tanu' | 'piyo' | 'hamu' | 'aza' | 'kame' | 'kujira' | 'fuku' | 'chiku'
 export type BuddyPart = 'flute' | 'shamisen' | 'mokkin' | 'taiko' | 'koto' | 'suzu' | 'shakuhachi' | 'biwa' | 'kotori' | 'kane'
 
@@ -39,6 +41,16 @@ export const WORLDS: World[] = [
   { id: 'snow', name: 'Rice Field', japanese: 'たんぼ', fallSeconds: 1.46, color: '#d4b44a' },
   { id: 'firework', name: 'Onsen Village', japanese: 'おんせんのむら', fallSeconds: 1.4, color: '#7eb6d9' },
   { id: 'star', name: 'Star Festival', japanese: 'たなばたまつり', fallSeconds: 1.34, color: '#5b6fd6' },
+  { id: 'notea', name: 'A Note Garden', japanese: 'A', fallSeconds: 1.32, color: '#f7819f' },
+  { id: 'notes', name: 'S Bell Lane', japanese: 'S', fallSeconds: 1.3, color: '#3fb4c4' },
+  { id: 'noted', name: 'D Drum Hall', japanese: 'D', fallSeconds: 1.28, color: '#f5b52e' },
+  { id: 'notef', name: 'F Flute Hill', japanese: 'F', fallSeconds: 1.26, color: '#8dbb4b' },
+  { id: 'notas', name: 'A and S Bridge', japanese: 'A S', fallSeconds: 1.24, color: '#e38ab0' },
+  { id: 'notdf', name: 'D and F Stage', japanese: 'D F', fallSeconds: 1.22, color: '#d4b44a' },
+  { id: 'notad', name: 'A and D Tower', japanese: 'A D', fallSeconds: 1.2, color: '#f0a06a' },
+  { id: 'notesf', name: 'S and F Path', japanese: 'S F', fallSeconds: 1.18, color: '#6fbf9a' },
+  { id: 'fourkeys', name: 'Four Keys Square', japanese: 'A S D F', fallSeconds: 1.16, color: '#c47ad4' },
+  { id: 'concert', name: 'Grand Piano Concert', japanese: 'ピアノ', fallSeconds: 1.14, color: '#6d7fe0' },
 ]
 
 export const BUDDIES: Buddy[] = [
@@ -52,6 +64,16 @@ export const BUDDIES: Buddy[] = [
   { id: 'yuki', name: 'Suzume', kind: 'sparrow', instrument: 'Kotori-bue', blurb: 'Chirps a tiny bird flute over the rice field.', world: 'snow', part: 'kotori' },
   { id: 'hana', name: 'Saru', kind: 'monkey', instrument: 'Kane', blurb: 'Strikes the shrine bell after a warm bath. Kan!', world: 'firework', part: 'kane' },
   { id: 'hoshi', name: 'Tsuru', kind: 'crane', instrument: 'Koto', blurb: 'Plucks a long koto under the festival stars.', world: 'star', part: 'koto' },
+  { id: 'alto', name: 'Alto', kind: 'singing note', instrument: 'Shinobue flute', blurb: 'Sings the A notes and whistles along.', world: 'notea', part: 'flute', color: '#f7819f' },
+  { id: 'rin', name: 'Rin', kind: 'bell', instrument: 'Suzu bells', blurb: 'Rings a bright S-key chime.', world: 'notes', part: 'suzu', color: '#3fb4c4' },
+  { id: 'boom', name: 'Boom', kind: 'drum', instrument: 'Taiko drum', blurb: 'Keeps the D-key beat. Don, don!', world: 'noted', part: 'taiko', color: '#f5b52e' },
+  { id: 'pip', name: 'Pip', kind: 'flute', instrument: 'Shakuhachi', blurb: 'Plays a clear F-key tune.', world: 'notef', part: 'shakuhachi', color: '#8dbb4b' },
+  { id: 'duet', name: 'Duet', kind: 'note pair', instrument: 'Mokkin xylophone', blurb: 'Two notes that always play together.', world: 'notas', part: 'mokkin', color: '#e38ab0' },
+  { id: 'chord', name: 'Chord', kind: 'chord', instrument: 'Koto', blurb: 'Stacks three notes into one happy sound.', world: 'notdf', part: 'koto', color: '#d4b44a' },
+  { id: 'clef', name: 'Clef', kind: 'treble clef', instrument: 'Biwa', blurb: 'Marks the start of every staff.', world: 'notad', part: 'biwa', color: '#f0a06a' },
+  { id: 'metro', name: 'Metro', kind: 'metronome', instrument: 'Kane', blurb: 'Ticks the beat so nobody rushes.', world: 'notesf', part: 'kane', color: '#6fbf9a' },
+  { id: 'scale', name: 'Scale', kind: 'music scale', instrument: 'Kotori-bue', blurb: 'Climbs up and down the notes.', world: 'fourkeys', part: 'kotori', color: '#c47ad4' },
+  { id: 'maestro', name: 'Maestro', kind: 'conductor', instrument: 'Shamisen', blurb: 'Waves the baton for the grand concert.', world: 'concert', part: 'shamisen', color: '#6d7fe0' },
   { id: 'mimi', name: 'Poko', kind: 'puppy', instrument: 'Mokkin xylophone', blurb: 'Wags along and taps the bright pop notes.', world: 'pop', part: 'mokkin', color: '#f7819f' },
   { id: 'usa', name: 'Usa', kind: 'rabbit', instrument: 'Suzu bells', blurb: 'Hops on the beat and rings tiny bells.', world: 'pop', part: 'suzu', color: '#f2a0c0' },
   { id: 'kuma', name: 'Kuma', kind: 'bear', instrument: 'Taiko drum', blurb: 'Gives the pop songs a warm, round drum.', world: 'pop', part: 'taiko', color: '#c9854a' },

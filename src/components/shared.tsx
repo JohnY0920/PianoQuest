@@ -66,6 +66,16 @@ const PARTICLES: Record<WorldId, { path: string; colors: string[]; rises?: boole
   snow: { path: 'M10 2q6 8 0 16-6-8 0-16z', colors: ['#f2d36b', '#e7c14a'] },
   firework: { path: 'M10 1l2 7 7 2-7 2-2 7-2-7-7-2 7-2z', colors: ['#ffe08a', '#ff9ad5'], rises: true },
   star: { path: 'M10 1l2 7 7 2-7 2-2 7-2-7-7-2 7-2z', colors: ['#fff3b8', '#c9d4ff'] },
+  notea: { path: 'M10 2q8 5 5 14l-5-3-5 3q-3-9 5-14z', colors: ['#ff9db8', '#fff'] },
+  notes: { path: 'M10 2a8 8 0 1 0 .01 0z', colors: ['#ffffff', '#b7e7ef'], rises: true },
+  noted: { path: 'M10 4a5 5 0 1 0 .01 0z', colors: ['#ffd873', '#f5b52e'], rises: true },
+  notef: { path: 'M10 2q6 8 0 16-6-8 0-16z', colors: ['#d7efb0', '#8dbb4b'] },
+  notas: { path: 'M10 1l2 7 7 2-7 2-2 7-2-7-7-2 7-2z', colors: ['#ffd0e0', '#b7e7ef'] },
+  notdf: { path: 'M10 1l2 7 7 2-7 2-2 7-2-7-7-2 7-2z', colors: ['#ffe08a', '#d7efb0'] },
+  notad: { path: 'M10 2q8 5 5 14l-5-3-5 3q-3-9 5-14z', colors: ['#ffb08a', '#ffe08a'] },
+  notesf: { path: 'M10 2a7 7 0 1 0 .01 0z', colors: ['#b7e7ef', '#d7efb0'], rises: true },
+  fourkeys: { path: 'M10 1l2.500 5 6-1-2 5.500 2 5.500-6-1-2.500 5-2.500-5-6 1 2-5.500-2-5.500 6 1z', colors: ['#f7819f', '#3fb4c4', '#f5b52e', '#8dbb4b'] },
+  concert: { path: 'M10 1l2 7 7 2-7 2-2 7-2-7-7-2 7-2z', colors: ['#fff3b8', '#c9d4ff'] },
   pop: { path: 'M10 2a6 6 0 1 0 .01 0z', colors: ['#ffffff', '#ffd0e0', '#ffe08a'], rises: true },
 }
 

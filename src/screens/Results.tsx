@@ -28,7 +28,7 @@ interface ResultsProps {
 }
 
 export function Results({ song, outcome, nextSong, onReplay, onPlay, onMap, onHome }: ResultsProps) {
-  const { tally, stars, newRecord, pointsBefore, pointsAfter, newBuddies, newWorlds } = outcome
+  const { tally, stars, newRecord, pointsBefore, pointsAfter, newBuddies, waitingBuddies, newWorlds } = outcome
   const [shownPoints, setShownPoints] = useState(pointsBefore)
   const leveledUp = levelFor(pointsAfter) > levelFor(pointsBefore)
 
@@ -83,15 +83,18 @@ export function Results({ song, outcome, nextSong, onReplay, onPlay, onMap, onHo
 
         <LevelBar points={shownPoints} className="text-left" />
 
-        {newBuddies.map((buddy) => (
-          <div key={buddy.id} className="stamp flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-blossom p-3 text-left" style={{ animationDelay: '1.1s' }}>
-            <BuddyArt id={buddy.id} className="size-24 shrink-0" />
-            <p>
-              <strong className="block font-heading text-xl font-normal">{buddy.name} joined your band!</strong>
-              {buddy.instrument}. {buddy.blurb}
-            </p>
-          </div>
-        ))}
+        {newBuddies.map((buddy) => {
+          const waiting = waitingBuddies.some((item) => item.id === buddy.id)
+          return (
+            <div key={buddy.id} className="stamp flex items-center gap-4 rounded-2xl border-[3px] border-ink bg-blossom p-3 text-left" style={{ animationDelay: '1.1s' }}>
+              <BuddyArt id={buddy.id} className="size-24 shrink-0" />
+              <p>
+                <strong className="block font-heading text-xl font-normal">{waiting ? `${buddy.name} went to your inventory!` : `${buddy.name} joined your band!`}</strong>
+                {waiting ? 'The band already has 5 buddies. Open Buddies to swap them in.' : `${buddy.instrument}. ${buddy.blurb}`}
+              </p>
+            </div>
+          )
+        })}
         {newWorlds.map((world) => (
           <div key={world.id} className="stamp relative isolate flex min-h-24 items-end overflow-hidden rounded-2xl border-[3px] border-ink p-3 text-left" style={{ animationDelay: '1.3s' }}>
             <Scenery world={world.id} className="absolute inset-0 -z-10 size-full" />

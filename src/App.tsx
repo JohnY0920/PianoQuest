@@ -8,6 +8,7 @@ import { POP_SONGS, songsInWorld, type Song } from '@/game/songs'
 import { hardParts, sliceSong, type HardPart } from '@/game/training'
 import { spendPianoBuddy } from '@/game/pianoBuddy'
 import { Buddies } from '@/screens/Buddies'
+import { GameChat } from '@/screens/GameChat'
 import { PianoBuddy } from '@/screens/PianoBuddy'
 import { BuddyTracker, PopList, TrainingList } from '@/screens/Lists'
 import { NameScreen } from '@/screens/Name'
@@ -18,7 +19,7 @@ import { WorldMap } from '@/screens/WorldMap'
 
 type Screen =
   | { name: 'title' | 'map' | 'pop' | 'training' | 'tracker' }
-  | { name: 'pianoBuddy' }
+  | { name: 'pianoBuddy' | 'chat' }
   | { name: 'buddies'; from: 'title' | 'map' }
   | { name: 'play'; song: Song; difficulty: Difficulty; attempt: number; practice?: { parts: HardPart[]; index: number; full: Song } }
   | { name: 'results'; song: Song; outcome: SongOutcome; difficulty: Difficulty }
@@ -104,6 +105,7 @@ export default function App() {
           onTraining={() => setScreen({ name: 'training' })}
           onTracker={() => setScreen({ name: 'tracker' })}
           onPianoBuddy={() => setScreen({ name: 'pianoBuddy' })}
+          onChat={() => setScreen({ name: 'chat' })}
         />
       )
     case 'map':
@@ -131,14 +133,19 @@ export default function App() {
           onHome={openHome}
         />
       )
+    case 'chat':
+      return <GameChat name={progress.name} onHome={openHome} />
     case 'buddies':
       return (
         <Buddies
           progress={progress} backTo={screen.from === 'title' ? 'Home screen' : 'Worlds'} onBack={() => setScreen({ name: screen.from })}
-          onToggle={(id, inBand) => update({
-            ...progress,
-            resting: inBand ? progress.resting.filter((resting) => resting !== id) : [...progress.resting, id],
-          })}
+          onToggle={(id, inBand) => {
+            if (inBand && bandFor(progress).length >= 5) return
+            update({
+              ...progress,
+              resting: inBand ? progress.resting.filter((resting) => resting !== id) : [...progress.resting, id],
+            })
+          }}
         />
       )
     case 'play': {

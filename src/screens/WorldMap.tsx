@@ -44,7 +44,7 @@ export function WorldMap({ progress, world: selected, saveFailed, onWorld, onPla
       <h1 className="sr-only">Choose a world</h1>
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
         <Roller />
-        <div className="flex min-h-0 flex-1 flex-col border-ink max-lg:border-x-[3px] lg:my-3 lg:flex-row lg:border-y-[3px]">
+        <div className="flex min-h-0 flex-1 flex-col border-ink max-lg:border-x-[3px] lg:my-3 lg:flex-row lg:overflow-x-auto lg:border-y-[3px]">
           {WORLDS.map((world) => (
             <WorldPanel key={world.id} world={world} progress={progress} open={world.id === selected} onOpen={() => onWorld(world.id)} onPlay={onPlay} />
           ))}
@@ -69,8 +69,8 @@ function WorldPanel({ world, progress, open, onOpen, onPlay }: { world: World; p
   const panel = useRef<HTMLElement>(null)
   const unlocked = isWorldUnlocked(world, progress.best)
   useEffect(() => {
-    if (open && unlocked && window.matchMedia('(max-width: 1023px)').matches) {
-      panel.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+    if (open && unlocked) {
+      panel.current?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' })
     }
   }, [open, unlocked])
   const gate = songBefore(songsInWorld(world.id)[0])
@@ -83,8 +83,8 @@ function WorldPanel({ world, progress, open, onOpen, onPlay }: { world: World; p
       ref={panel}
       aria-label={world.name}
       className={cn(
-        'relative isolate flex min-h-24 flex-col overflow-hidden border-ink transition-[flex-grow] duration-300 not-last:border-b-[3px] motion-reduce:transition-none lg:min-h-0 lg:min-w-0 lg:basis-0 lg:not-last:border-r-[3px] lg:not-last:border-b-0',
-        open ? 'max-lg:min-h-[26rem] lg:grow-[3.2]' : 'lg:grow',
+        'relative isolate flex min-h-24 flex-col overflow-hidden border-ink transition-[flex-grow] duration-300 not-last:border-b-[3px] motion-reduce:transition-none lg:min-h-0 lg:shrink-0 lg:not-last:border-r-[3px] lg:not-last:border-b-0',
+        open ? 'max-lg:min-h-[26rem] lg:min-w-[22rem] lg:grow' : 'lg:min-w-[5.5rem] lg:grow',
       )}
     >
       <Scenery world={world.id} className={cn('absolute inset-0 -z-10 size-full', !unlocked && 'opacity-45 saturate-[0.35]')} />
@@ -113,7 +113,9 @@ function WorldPanel({ world, progress, open, onOpen, onPlay }: { world: World; p
           <div className="flex items-end gap-2">
             <BuddyArt id={buddy.id} className={cn('w-24 shrink-0 lg:w-36', !buddyJoined && 'opacity-60 brightness-0')} />
             <p className="mb-3 rounded-2xl rounded-bl-none border-[3px] border-ink bg-white px-3.5 py-2">
-              {buddyJoined ? `${buddy.name} the ${buddy.kind} is in your band!` : 'Get 2 or 3 stars on the monster song, and a buddy will join you.'}
+              {buddyJoined
+                ? (progress.resting.includes(buddy.id) ? `${buddy.name} the ${buddy.kind} is waiting in your inventory.` : `${buddy.name} the ${buddy.kind} is in your band!`)
+                : 'Get 2 or 3 stars on the monster song, and a buddy will join you.'}
             </p>
           </div>
           <p className="flex w-fit items-center gap-1 rounded-full border-[3px] border-ink bg-paper py-1 pr-1.5 pl-3 text-sm font-extrabold">
