@@ -169,34 +169,254 @@ function Volcano() {
   )
 }
 
-function Space() {
+function TeaBush({ x, y, scale = 1 }: { x: number; y: number; scale?: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${scale})`}>
+      <ellipse cy="8" rx="78" ry="28" fill="#2f6b34" />
+      <ellipse cx="-28" cy="-10" rx="36" ry="26" fill="#3f8a42" />
+      <ellipse cx="26" cy="-14" rx="40" ry="28" fill="#4c9a4a" />
+      <ellipse cy="-22" rx="34" ry="24" fill="#63b35a" />
+      <g fill="#d7f0a8" opacity="0.7">
+        <ellipse cx="-18" cy="-28" rx="8" ry="4" /><ellipse cx="16" cy="-20" rx="7" ry="3.5" />
+      </g>
+    </g>
+  )
+}
+
+function TeaGarden() {
   return (
     <>
-      <g fill="#fff">
-        {[[80, 120, 4], [190, 260, 3], [120, 420, 5], [300, 90, 4], [560, 110, 3], [700, 200, 5], [740, 380, 3], [640, 60, 4], [40, 560, 3], [760, 540, 4], [470, 60, 3]].map(([x, y, r], i) => (
-          <circle key={x} cx={x} cy={y} r={r} className="twinkle" style={{ animationDelay: `${i * -0.7}s` }} />
-        ))}
+      <circle cx="400" cy="250" r="92" fill="#fff4b8" />
+      <g fill="#fff" opacity="0.75">
+        <path d="M70 210q12-40 58-34 20-34 62-12 46-8 42 36 16 28-22 30H96q-36-2-26-20z" />
+        <path d="M560 170q10-34 50-28 18-30 54-10 40-6 38 32 14 24-20 26H580q-32-2-20-20z" />
       </g>
-      <circle cx="400" cy="400" r="214" fill="#ffe9a3" opacity="0.18" />
-      <circle cx="400" cy="400" r="178" fill="#ffe08a" />
-      <g fill="#f3c463" opacity="0.75">
-        <path d="M352 470q-18-54 22-76-22-50-8-72 20 4 24 58 10-3 18 0 6-52 26-56 12 24-12 74 26 20 12 72z" />
-        <path d="M456 476v-54h52v54q-26 10-52 0z" />
+      <path d="M0 500q160-70 340-16t460-20v340H0z" fill="#c5e39a" />
+      <path d="M0 610q180-50 380-12t420-16v230H0z" fill="#7fb35c" />
+      <TeaBush x={150} y={620} scale={1.05} />
+      <TeaBush x={650} y={628} scale={1.1} />
+      <TeaBush x={250} y={700} scale={0.85} />
+      <TeaBush x={560} y={708} scale={0.9} />
+      <g transform="translate(400 690)">
+        <path d="M-150 40h300v28H-150z" fill="#d8c4a0" />
+        <path d="M-118 40v-92h236v92z" fill="#f7f1e4" />
+        <path d="M-150-52h300l-28-46H-122z" fill="#c45c3e" />
+        <path d="M-168-92h336l-10 18H-158z" fill="#8a3d32" />
+        <rect x="-28" y="-8" width="56" height="48" rx="4" fill="#6b3b34" />
+        <rect x="-96" y="-28" width="36" height="32" rx="3" fill="#8ec9e0" />
+        <rect x="60" y="-28" width="36" height="32" rx="3" fill="#8ec9e0" />
+        <path d="M-8-70h16v18H-8z" fill="#f7c548" />
       </g>
-      <g fill="#b7a6ee">
-        <path d="M-20 470h190q26 0 26 24t-26 24h70q26 0 26 24t-26 24H-20z" opacity="0.55" />
-        <path d="M820 400H640q-26 0-26 22t26 22h-64q-26 0-26 22t26 22h244z" opacity="0.45" />
+      <g transform="translate(250 742)">
+        <rect x="-10" y="-70" width="20" height="70" fill="#b7b1a4" />
+        <path d="M-28-70h56l-8-16h-40z" fill="#9a9488" />
+        <rect x="-22" y="-108" width="44" height="38" rx="4" fill="#cfc8ba" />
+        <path d="M-30-108h60l-8-14h-44z" fill="#8d877c" />
+        <rect x="-8" y="-98" width="16" height="16" fill="#ffe7a3" />
       </g>
-      <path d="M0 690q210-80 400-30t400-20v164H0z" fill="#4a3f8f" />
-      <g stroke="#f0d9a8" strokeWidth="7" strokeLinecap="round" fill="none">
-        <path d="M120 760q-10-110 26-168M160 764q6-100 54-142M84 764q-20-90-10-150" />
-        <path d="M690 760q10-110-26-168M646 764q-6-100-50-142M726 764q20-90 10-150" />
+      <g transform="translate(548 748)">
+        <ellipse cy="8" rx="28" ry="10" fill="#e8d7b0" />
+        <path d="M-16-8h32v16q-16 10-32 0z" fill="#f4efe2" />
+        <path d="M16-2q16 2 14 12" stroke="#f4efe2" strokeWidth="5" fill="none" />
+        <path d="M-6-22q6-16 0-28M8-20q6-14 0-26" stroke="#fff" strokeWidth="4" fill="none" opacity="0.8" />
       </g>
-      <g transform="translate(400 700)">
-        <path d="M-70 26h140l-16 50H-54z" fill="#c98b57" /><rect x="-92" y="12" width="184" height="18" rx="4" fill="#e0a873" />
-        <g fill="#fffaf0" stroke="#e6d9f2" strokeWidth="3"><circle cx="-46" cy="-10" r="24" /><circle cy="-10" r="24" /><circle cx="46" cy="-10" r="24" /><circle cx="-23" cy="-48" r="24" /><circle cx="23" cy="-48" r="24" /><circle cy="-86" r="24" /></g>
+      <path d="M360 760q40-18 80 0v40h-80z" fill="#efe2c4" />
+      <path d="M0 768q200-24 400-6t400-10v56H0z" fill="#5f9448" />
+    </>
+  )
+}
+
+function Bamboo({ x, y, h, lean = 0 }: { x: number; y: number; h: number; lean?: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${lean})`}>
+      <path d={`M0 0V${-h}`} stroke="#2f7a38" strokeWidth="16" strokeLinecap="round" />
+      <path d={`M0 0V${-h}`} stroke="#8fd46a" strokeWidth="6" strokeLinecap="round" />
+      {Array.from({ length: Math.floor(h / 46) }, (_, i) => (
+        <path key={i} d={`M-8 ${-28 - i * 46}h16`} stroke="#246330" strokeWidth="3" />
+      ))}
+      <ellipse cx="22" cy={-h + 18} rx="26" ry="10" fill="#5cb85a" transform={`rotate(-28 22 ${-h + 18})`} />
+      <ellipse cx="-20" cy={-h + 36} rx="24" ry="9" fill="#7dcc62" transform={`rotate(24 -20 ${-h + 36})`} />
+    </g>
+  )
+}
+
+function PandaHill() {
+  return (
+    <>
+      <circle cx="400" cy="230" r="84" fill="#fff6c8" />
+      <path d="M0 470q150-90 320-20t280-40 200 30v360H0z" fill="#e4f6c4" />
+      <path d="M0 600q180-60 360-16t440-20v250H0z" fill="#8fd18a" />
+      <Bamboo x={250} y={760} h={340} lean={-4} />
+      <Bamboo x={310} y={770} h={400} lean={3} />
+      <Bamboo x={490} y={768} h={380} lean={-2} />
+      <Bamboo x={552} y={760} h={330} lean={5} />
+      <Bamboo x={400} y={790} h={280} lean={1} />
+      <path d="M0 700q200-36 400-8t400-12v130H0z" fill="#5eae62" />
+      <g transform="translate(400 742)">
+        <ellipse cy="18" rx="54" ry="16" fill="#3f7a3a" opacity="0.35" />
+        <ellipse cy="0" rx="46" ry="34" fill="#fff" />
+        <circle cx="-28" cy="-28" r="14" fill="#2c2428" />
+        <circle cx="28" cy="-28" r="14" fill="#2c2428" />
+        <ellipse cx="-16" cy="-4" rx="12" ry="14" fill="#2c2428" />
+        <ellipse cx="16" cy="-4" rx="12" ry="14" fill="#2c2428" />
+        <circle cx="-16" cy="-2" r="3.5" fill="#fff" />
+        <circle cx="16" cy="-2" r="3.5" fill="#fff" />
+        <ellipse cy="12" rx="7" ry="5" fill="#2c2428" />
+        <path d="M-8 20q8 8 16 0" stroke="#2c2428" strokeWidth="3" fill="none" />
+        <ellipse cx="-34" cy="16" rx="12" ry="8" fill="#2c2428" />
+        <ellipse cx="34" cy="16" rx="12" ry="8" fill="#2c2428" />
       </g>
-      <path d="M0 766q200-26 400-6t400-8v52H0z" fill="#352c70" />
+      <g fill="#f4e7a8">
+        <circle cx="180" cy="730" r="7" /><circle cx="620" cy="724" r="6" /><circle cx="300" cy="756" r="5" />
+      </g>
+    </>
+  )
+}
+
+function Koi({ x, y, flip = false, color = '#f28a4a' }: { x: number; y: number; flip?: boolean; color?: string }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${flip ? -1 : 1} 1)`}>
+      <path d="M-34 0q-18-16-8-28 10 8 16 18" fill={color} />
+      <ellipse rx="32" ry="14" fill={color} />
+      <path d="M-6-10q10 8 0 18" fill="#fff" />
+      <circle cx="18" cy="-3" r="3" fill="#4a2a3d" />
+      <path d="M8 8q10 10 22 2" fill={color} />
+    </g>
+  )
+}
+
+function KoiPond() {
+  return (
+    <>
+      <circle cx="400" cy="230" r="80" fill="#fff3c4" />
+      <g fill="#fff" opacity="0.7">
+        <path d="M80 190q10-32 48-26 16-28 50-10 38-6 34 30 12 22-18 24H104q-30-2-24-18z" />
+      </g>
+      <path d="M0 500q170-60 350-10t450-16v330H0z" fill="#9fd0a4" />
+      <path d="M0 620q190-40 400-8t400-14v210H0z" fill="#6eae78" />
+      <ellipse cx="400" cy="700" rx="250" ry="86" fill="#2f8fb8" />
+      <ellipse cx="400" cy="700" rx="210" ry="64" fill="#6ec4de" />
+      <ellipse cx="400" cy="700" rx="150" ry="40" fill="#8fd6ea" opacity="0.7" />
+      <g fill="#7dba6a">
+        <ellipse cx="300" cy="690" rx="28" ry="12" /><ellipse cx="500" cy="716" rx="24" ry="10" /><ellipse cx="430" cy="668" rx="18" ry="8" />
+      </g>
+      <circle cx="300" cy="686" r="6" fill="#ffd0e0" /><circle cx="500" cy="712" r="5" fill="#ffe08a" />
+      <Koi x={340} y={704} />
+      <Koi x={470} y={722} flip color="#fff6ea" />
+      <Koi x={410} y={678} color="#f2b14a" />
+      <g transform="translate(400 640)">
+        <path d="M-150 18q150-46 300 0" stroke="#8a5434" strokeWidth="14" fill="none" />
+        <path d="M-150 18q150-46 300 0" stroke="#d8a869" strokeWidth="6" fill="none" />
+        <path d="M-120 8v36M-60-4v42M0-10v46M60-4v42M120 8v36" stroke="#6b3b34" strokeWidth="6" />
+      </g>
+      <g fill="#cfc4b0">
+        <ellipse cx="180" cy="742" rx="28" ry="14" /><ellipse cx="620" cy="748" rx="32" ry="16" /><ellipse cx="230" cy="768" rx="18" ry="10" />
+      </g>
+      <path d="M0 770q200-16 400-4t400-8v50H0z" fill="#4e9460" />
+    </>
+  )
+}
+
+function Maple({ x, y, scale = 1, tint = '#e2552f' }: { x: number; y: number; scale?: number; tint?: string }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${scale})`}>
+      <path d="M-8 0q4-46-2-86h20q-6 40-2 86z" fill="#7a4634" />
+      <g fill={tint}>
+        <circle cx="-36" cy="-100" r="34" /><circle cx="36" cy="-104" r="36" /><circle cy="-136" r="42" /><circle cy="-98" r="38" />
+      </g>
+      <g fill="#ffd27a" opacity="0.55">
+        <circle cx="-16" cy="-148" r="10" /><circle cx="22" cy="-120" r="8" />
+      </g>
+    </g>
+  )
+}
+
+function MapleMountain() {
+  return (
+    <>
+      <circle cx="400" cy="220" r="78" fill="#ffe0b0" />
+      <path d="M40 640L250 300l110 150 80-110 250 300z" fill="#c45c3e" />
+      <path d="M250 300l40 70-70 10z" fill="#f0a14a" />
+      <path d="M440 340l36 64-64 8z" fill="#f0a14a" />
+      <path d="M0 620q180-50 360-10t440-16v220H0z" fill="#e8924a" />
+      <Maple x={180} y={700} scale={1.15} tint="#d9442c" />
+      <Maple x={620} y={708} scale={1.2} tint="#e86a2c" />
+      <Maple x={400} y={730} scale={0.95} tint="#f0a14a" />
+      <path d="M340 760q60-28 120 0v40H340z" fill="#f6d7a8" />
+      <g fill="#f2c14e">
+        <path d="M120 560l8 14-16 4 14 8-4 16-12-10-12 10-4-16 14-8-16-4z" />
+        <path d="M680 540l7 12-14 4 12 7-3 14-10-9-10 9-3-14 12-7-14-4z" />
+        <path d="M500 500l6 11-12 3 11 6-3 12-9-8-9 8-3-12 11-6-12-3z" />
+      </g>
+      <path d="M0 770q200-18 400-4t400-8v50H0z" fill="#c45c3e" />
+    </>
+  )
+}
+
+function OnsenVillage() {
+  return (
+    <>
+      <circle cx="180" cy="210" r="70" fill="#fff6d8" />
+      <path d="M0 430q160-80 340-20t260-30 200 40v380H0z" fill="#d7e8f4" />
+      <path d="M80 520L220 340l90 120 70-80 180 140z" fill="#9bb7cc" />
+      <path d="M0 600q190-40 390-8t410-14v230H0z" fill="#b7d4e6" />
+      <g transform="translate(250 640)">
+        <rect x="-70" y="-20" width="140" height="78" fill="#f4efe6" />
+        <path d="M-88-20h176l-18-36H-70z" fill="#5d7f9c" />
+        <path d="M-100-52h200l-8 14h-184z" fill="#3f5d78" />
+        <rect x="-16" y="10" width="32" height="48" fill="#6b3b34" />
+        <rect x="-54" y="0" width="24" height="22" fill="#8ec9e0" />
+        <rect x="30" y="0" width="24" height="22" fill="#8ec9e0" />
+      </g>
+      <g transform="translate(545 652)">
+        <rect x="-62" y="-10" width="124" height="68" fill="#f4efe6" />
+        <path d="M-78-10h156l-16-32H-62z" fill="#5d7f9c" />
+        <rect x="-14" y="16" width="28" height="42" fill="#6b3b34" />
+      </g>
+      <g transform="translate(400 742)">
+        <ellipse rx="120" ry="36" fill="#6a8aaa" />
+        <ellipse rx="100" ry="26" fill="#7ec8e3" />
+        <ellipse rx="70" ry="16" fill="#b7e6f4" />
+        <path d="M-70-8h18v22h-18zM52-8h18v22H52z" fill="#d8c4a0" />
+      </g>
+      <g fill="#fff" opacity="0.78">
+        <ellipse cx="360" cy="680" rx="26" ry="16" /><ellipse cx="400" cy="656" rx="34" ry="20" /><ellipse cx="444" cy="678" rx="24" ry="14" />
+        <ellipse cx="300" cy="620" rx="18" ry="12" /><ellipse cx="520" cy="628" rx="20" ry="12" />
+      </g>
+      <Lantern x={150} y={700} color="#ef4d3c" />
+      <Lantern x={650} y={704} color="#ffb83d" />
+      <path d="M0 772q200-14 400-2t400-6v44H0z" fill="#6a9bb8" />
+    </>
+  )
+}
+
+function BellShrine() {
+  return (
+    <>
+      <circle cx="400" cy="210" r="76" fill="#ffe7a3" />
+      <path d="M0 500q170-60 350-12t450-18v340H0z" fill="#f3e6bc" />
+      <path d="M0 640q190-36 390-8t410-12v190H0z" fill="#e0c36a" />
+      <g fill="#c45c3e">
+        <path d="M292 700l10-210h22l-6 210zM508 700l-10-210h-22l6 210z" />
+        <rect x="268" y="500" width="264" height="18" rx="3" />
+        <path d="M236 456q164 28 328 0l-10 32q-154 18-308 0z" />
+        <path d="M228 442q172 30 344 0l4 14q-176 26-352 0z" fill="#4a3346" />
+        <rect x="388" y="478" width="24" height="28" fill="#f7c548" />
+      </g>
+      <g transform="translate(400 620)">
+        <path d="M-8-70h16v28H-8z" fill="#6b3b34" />
+        <path d="M-46-42h92v18q-8 8-46 8t-46-8z" fill="#d4a017" />
+        <path d="M-40-24h80v52q-40 22-80 0z" fill="#f7c548" />
+        <path d="M-28-8h56M-30 10h60M-24 28h48" stroke="#fff6d0" strokeWidth="3" opacity="0.7" />
+        <circle cy="40" r="7" fill="#c45c3e" />
+      </g>
+      <path d="M330 700h140l24 70H306z" fill="#f6e6c8" />
+      <path d="M348 724h104M338 748h124" stroke="#e0c36a" strokeWidth="6" />
+      <g fill="#c45c3e">
+        <rect x="150" y="640" width="16" height="70" /><rect x="250" y="640" width="16" height="70" />
+        <path d="M136 640h144l-10-22H146z" />
+      </g>
+      <path d="M0 772q200-12 400-2t400-6v44H0z" fill="#c9a227" />
     </>
   )
 }
@@ -216,12 +436,12 @@ const SCENES: Record<WorldId, { sky: [string, string]; Scene: () => ReactNode }>
   ocean: { sky: ['#bff0ea', '#46aebf'], Scene: Ocean },
   candy: { sky: ['#ffe0ea', '#fff1cf'], Scene: Candy },
   volcano: { sky: ['#4b3f86', '#f28a6a'], Scene: Volcano },
-  space: { sky: ['#231d57', '#5a4aa8'], Scene: Space },
-  bamboo: { sky: ['#e7f6d8', '#b7dd8a'], Scene: () => <Hills ground="#6fbf73" hill="#d7efb0" /> },
-  lantern: { sky: ['#3b2a55', '#ff9a62'], Scene: () => <Hills ground="#6a3d55" hill="#c46a62" /> },
-  snow: { sky: ['#e7f1ff', '#c5daf5'], Scene: () => <Hills ground="#f4f7ff" hill="#d5e4f5" /> },
-  firework: { sky: ['#24183f', '#5a3d8a'], Scene: () => <Hills ground="#2c2158" hill="#3d2d72" /> },
-  star: { sky: ['#1d1848', '#4a3f8f'], Scene: () => <Hills ground="#2a2460" hill="#3a3278" /> },
+  space: { sky: ['#e7f6d4', '#f7f1d2'], Scene: TeaGarden },
+  bamboo: { sky: ['#e7f6d8', '#b7dd8a'], Scene: PandaHill },
+  lantern: { sky: ['#d7f1fb', '#8ec9e0'], Scene: KoiPond },
+  snow: { sky: ['#ffe8d2', '#f0b27a'], Scene: MapleMountain },
+  firework: { sky: ['#e7f3fb', '#c5dff0'], Scene: OnsenVillage },
+  star: { sky: ['#fff4d2', '#f0d48a'], Scene: BellShrine },
   pop: { sky: ['#ffe0f0', '#ffd0a8'], Scene: () => <Hills ground="#f7819f" hill="#ffd0e0" /> },
 }
 

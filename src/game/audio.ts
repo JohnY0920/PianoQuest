@@ -114,6 +114,14 @@ export class AudioEngine {
         return this.tone('sine', hz(midi) * 3.93, at, 0.06, 0.1 * level, out)
       case 'don': return this.don(at, 0.75 * level, out)
       case 'ka': return this.ka(at, 0.5 * level, out)
+      case 'suzu': return this.tone('sine', hz(midi) * 2, at, 0.35, 0.16 * level, out)
+      case 'shakuhachi': return this.flute(midi, at, seconds, 0.13 * level, out)
+      case 'biwa': return this.pluck(midi, at, 'bright', 0.46 * level, out)
+      case 'tsuzumi': return this.tone('triangle', 220, at, 0.16, 0.45 * level, out)
+      case 'kane':
+        this.tone('sine', hz(midi), at, 0.7, 0.2 * level, out)
+        return this.tone('sine', hz(midi) * 2.7, at, 0.4, 0.08 * level, out)
+      case 'hyoshigi': return this.clap(at, out, 0.45 * level)
     }
   }
 
@@ -122,9 +130,10 @@ export class AudioEngine {
     const at = this.start().currentTime + 0.02
     const phrase = [69, 72, 76, 74, 72, 69]
     const part = buddyById(buddy).part
-    if (part === 'taiko') {
-      for (const [beat, hit] of [[0, 'don'], [1, 'don'], [1.5, 'don'], [2, 'ka'], [2.5, 'ka'], [3, 'don']] as const) {
-        this.play({ beat, beats: 1, instrument: hit, midi: 0, level: 1 }, at + beat * 0.24, 0.24, this.master)
+    if (part === 'taiko' || part === 'tsuzumi' || part === 'hyoshigi' || part === 'kane') {
+      const hit = part === 'taiko' ? 'don' : part
+      for (const beat of [0, 1, 1.5, 2, 2.5, 3]) {
+        this.play({ beat, beats: 1, instrument: hit, midi: 72, level: 1 }, at + beat * 0.24, 0.24, this.master)
       }
       return
     }

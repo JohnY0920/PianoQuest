@@ -20,7 +20,7 @@ npm run build    # production files in dist/
 - Squares are quick notes. Long blocks are held: keep the key down until the whole block has slid into the piano. Letting go early is Wrong, and letting go late is fine.
 - From Wagashi Town on, some notes come in pairs. Press both keys together.
 - Within 0.08 seconds is Perfect (100 points). Within 0.18 seconds is OK (50 points). A wrong key or a missed note is Wrong (0 points). Holding a note to the end scores another Perfect.
-- Each world is a little harder than the one before it: notes fall a little faster, and later worlds add more drum notes and pairs. Moon Rabbit Sky and the worlds after it stay easier than they used to be.
+- Each world is a little harder than the one before it: notes fall a little faster, and later worlds add more drum notes and pairs. The worlds from Tea Garden onward stay easier than the old later worlds.
 - You can't fail a song. 80% of the possible points earns 3 stars, and 50% earns 2.
 - Level 2 takes 2,000 points, and each level after that takes 500 more than the one before.
 - Esc pauses. **Home screen** is in the pause menu, on the world map and after each song.
@@ -41,12 +41,12 @@ Every world uses A S D F. The third song is the monster song.
 | Dragon Palace Sea | Level 2 | Urashima Taro, Soran Bushi, Umi no Komoriuta | Tako the octopus |
 | Wagashi Town | Level 3 | Chatsumi, Momotaro, Ame no Machi | Mochi the rice cake |
 | Mount Fuji Festival | Level 4 | Fuji no Yama, Mura Matsuri, Kemuri no Uta | Doron the dragon |
-| Moon Rabbit Sky | Level 5 | Usagi, Kojo no Tsuki, Hoshi no Komoriuta | Kumo the cloud puff |
-| Bamboo Grove | Level 6 | Take no Michi, Sasa no Yume, Take no Mamorigami | Pan the panda |
-| Lantern Night | Level 7 | Akari no Yoru, Cho no Mai, Akari no Mamorigami | Hotaru the firefly |
-| Snow Village | Level 8 | Yuki no Asa, Fuyu no Komichi, Yuki no Mamorigami | Penpen the penguin |
-| Firework Bay | Level 9 | Hanabi no Uta, Natsu no Sora, Hanabi no Mamorigami | Kingyo the goldfish |
-| Star Festival | Level 10 | Tanabata, Negai no Ito, Hoshi no Mamorigami | Tsuru the crane |
+| Tea Garden | Level 5 | Ocha no Niwa, Yunomi no Uta, Chanoma no Mori | Neko the tea cat |
+| Panda Hill | Level 6 | Panda no Oka, Take no Pan, Panda no Mamorigami | Pan the panda |
+| Koi Pond | Level 7 | Koi no Ike, Mizu no Wa, Koi no Mamorigami | Koi the koi |
+| Maple Mountain | Level 8 | Momiji no Yama, Aka no Komichi, Momiji no Mamorigami | Shika the deer |
+| Onsen Village | Level 9 | Onsen no Yu, Yuge no Michi, Onsen no Mamorigami | Saru the monkey |
+| Bell Shrine | Level 10 | Kane no Hokora, Hyoshigi no Oto, Kane no Mamorigami | Hato the dove |
 
 Progress is saved in the browser's local storage, on that device only.
 

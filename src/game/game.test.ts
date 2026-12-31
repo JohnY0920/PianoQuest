@@ -180,8 +180,8 @@ describe('levels and unlocks', () => {
       expect(world.fallSeconds).toBeLessThan(WORLDS[index].fallSeconds)
     })
     expect(chartLevel(songById('fuji')!)).toBe(3)
-    expect(chartLevel(songById('usagi')!)).toBe(3)
-    expect(chartLevel(songById('take1')!)).toBe(4)
+    expect(chartLevel(songById('ocha')!)).toBe(3)
+    expect(chartLevel(songById('panda1')!)).toBe(4)
   })
 
   it('opens each next world, and the last buddy, by scoring 70% on every song so far', () => {
@@ -256,7 +256,7 @@ describe('songs', () => {
   it('adds a part for each buddy in the band', () => {
     const parts = (band: Parameters<typeof arrange>[1]) => new Set(arrange(SONGS[0], band).map((event) => event.instrument))
     const alone = parts([])
-    const extra = { flute: 'flute', shamisen: 'shamisen', mokkin: 'mokkin', taiko: 'don', koto: 'koto' } as const
+    const extra = { flute: 'flute', shamisen: 'shamisen', mokkin: 'mokkin', taiko: 'don', koto: 'koto', suzu: 'suzu', shakuhachi: 'shakuhachi', biwa: 'biwa', tsuzumi: 'tsuzumi', kane: 'kane', hyoshigi: 'hyoshigi' } as const
     for (const buddy of BUDDIES) {
       expect(alone.has(extra[buddy.part])).toBe(false)
       expect(parts([buddy.id]).has(extra[buddy.part])).toBe(true)

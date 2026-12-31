@@ -1,7 +1,7 @@
 import { buddyById, type BuddyId } from '@/data/worlds'
 import type { Song } from './songs'
 
-export type Instrument = 'bass' | 'pad' | 'wood' | 'flute' | 'shamisen' | 'mokkin' | 'don' | 'ka' | 'koto'
+export type Instrument = 'bass' | 'pad' | 'wood' | 'flute' | 'shamisen' | 'mokkin' | 'don' | 'ka' | 'koto' | 'suzu' | 'shakuhachi' | 'biwa' | 'tsuzumi' | 'kane' | 'hyoshigi'
 
 export interface BandEvent {
   beat: number
@@ -39,6 +39,12 @@ export function arrange(song: Song, band: readonly BuddyId[]): BandEvent[] {
         add('mokkin', chord.beat + step / 2, 0.5, climb[step % climb.length] + 12, step % 2 ? 0.35 : 0.5)
       }
     }
+    if (parts.has('suzu')) add('suzu', chord.beat, 0.5, high + 12, 0.45)
+    if (parts.has('biwa')) {
+      add('biwa', chord.beat, 0.5, low, 0.7)
+      add('biwa', chord.beat + 2, 0.5, high, 0.55)
+    }
+    if (parts.has('kane')) add('kane', chord.beat, 1, high, 0.55)
     if (parts.has('koto')) {
       const roll = [low - 12, low, middle, high, low + 12]
       roll.forEach((midi, step) => add('koto', chord.beat + step * 0.12, chord.beats, midi, 0.5))
@@ -51,6 +57,14 @@ export function arrange(song: Song, band: readonly BuddyId[]): BandEvent[] {
     const start = bar * BEATS_PER_BAR
     add('wood', start + 1, 0.25, 0, 0.35)
     add('wood', start + 3, 0.25, 0, 0.35)
+    if (parts.has('tsuzumi')) {
+      add('tsuzumi', start, 0.5, 0, 0.8)
+      add('tsuzumi', start + 2.5, 0.5, 0, 0.55)
+    }
+    if (parts.has('hyoshigi')) {
+      add('hyoshigi', start + 1, 0.25, 0, 0.7)
+      add('hyoshigi', start + 3, 0.25, 0, 0.7)
+    }
     if (parts.has('taiko')) {
       const fill = bar % 4 === 3
       add('don', start, 1, 0, 1)
@@ -64,6 +78,9 @@ export function arrange(song: Song, band: readonly BuddyId[]): BandEvent[] {
 
   if (parts.has('flute')) {
     for (const note of song.notes) add('flute', note.beat, note.beats * 0.92, note.midi + 12, 0.5)
+  }
+  if (parts.has('shakuhachi')) {
+    for (const note of song.notes) add('shakuhachi', note.beat, note.beats * 0.92, note.midi, 0.55)
   }
 
   return events.sort((a, b) => a.beat - b.beat)
