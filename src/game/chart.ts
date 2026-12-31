@@ -69,7 +69,7 @@ function wantsFill(beat: number, difficulty: number) {
 export function chartLevel(song: Song, difficulty: Difficulty = 'medium') {
   if (song.world === 'pop') return { easy: 0, medium: 2, hard: 4 }[difficulty]
   const level = WORLDS.findIndex((world) => world.id === song.world)
-  // Each world is a step up. Moon Rabbit Sky matches Mount Fuji, then later worlds add the second pair.
+  // Each world is a step up. Tea Garden matches Mount Fuji, then later worlds add the second pair.
   if (song.world === 'space') return 3
   if (level > WORLDS.findIndex((world) => world.id === 'space')) return 4
   return level
