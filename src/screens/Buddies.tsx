@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
 import { BUDDIES, buddyColor, buddyHome, popBuddyNeed, type Buddy, type BuddyId } from '@/data/worlds'
 import { audio } from '@/game/audio'
-import { buddyMet, type Progress } from '@/game/progress'
+import { BAND_LIMIT, bandFor, buddyMet, type Progress } from '@/game/progress'
 
 interface BuddiesProps {
   progress: Progress
@@ -19,7 +19,10 @@ interface BuddiesProps {
 
 export function Buddies({ progress, backTo, onToggle, onBack }: BuddiesProps) {
   const met = BUDDIES.filter((buddy) => buddyMet(buddy, progress.best))
+  const band = bandFor(progress)
+  const inventory = met.filter((buddy) => progress.resting.includes(buddy.id))
   const unknown = BUDDIES.filter((buddy) => !buddyMet(buddy, progress.best))
+  const bandFull = band.length >= BAND_LIMIT
   return (
     <main className="min-h-dvh bg-blossom p-3 pb-10 sm:p-5">
       <header className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-5 gap-y-3">
@@ -28,20 +31,36 @@ export function Buddies({ progress, backTo, onToggle, onBack }: BuddiesProps) {
         <LevelBar points={progress.points} className="w-full sm:ml-auto sm:w-80" />
       </header>
 
-      <Group title="Your buddies" count={met.length}>
+      <Group title="In the band" count={band.length}>
         {met.length > 0 ? (
           <>
-            <p>Buddies in your band dance and play along in every song.</p>
-            <Cards>
-              {met.map((buddy) => (
-                <BuddyCard key={buddy.id} buddy={buddy} inBand={!progress.resting.includes(buddy.id)} onToggle={onToggle} />
-              ))}
-            </Cards>
+            <p>Only {BAND_LIMIT} buddies can play in the band. They dance and play along in every song. Pia stays the host and does not count.</p>
+            {bandFull && <p className="mt-1">The band is full. Turn someone off, then turn on a buddy from the inventory.</p>}
+            {band.length > 0 ? (
+              <Cards>
+                {band.map((buddy) => (
+                  <BuddyCard key={buddy.id} buddy={buddy} inBand bandFull={false} onToggle={onToggle} />
+                ))}
+              </Cards>
+            ) : (
+              <p className="mt-2">Nobody is in the band right now. Turn on a buddy from the inventory.</p>
+            )}
           </>
         ) : (
           <p>You haven’t met anyone yet. Get 2 or 3 stars on a world’s monster song, and that world’s buddy will join you.</p>
         )}
       </Group>
+
+      {inventory.length > 0 && (
+        <Group title="Inventory" count={inventory.length}>
+          <p>These buddies are waiting. Turn one on when there is room in the band.</p>
+          <Cards>
+            {inventory.map((buddy) => (
+              <BuddyCard key={buddy.id} buddy={buddy} inBand={false} bandFull={bandFull} onToggle={onToggle} />
+            ))}
+          </Cards>
+        </Group>
+      )}
 
       {unknown.length > 0 && (
         <Group title="Unknown buddies" count={unknown.length}>
@@ -82,17 +101,18 @@ function Portrait({ buddy, className, artClassName }: { buddy: Buddy; className?
   )
 }
 
-function BuddyCard({ buddy, inBand, onToggle }: { buddy: Buddy; inBand: boolean; onToggle: BuddiesProps['onToggle'] }) {
+function BuddyCard({ buddy, inBand, bandFull, onToggle }: { buddy: Buddy; inBand: boolean; bandFull: boolean; onToggle: BuddiesProps['onToggle'] }) {
   const switchId = `band-${buddy.id}`
+  const blocked = !inBand && bandFull
   return (
     <li className="sticker flex flex-col rounded-3xl bg-paper p-4">
       <Portrait buddy={buddy} className="band" artClassName={cn(!inBand && '[animation:none]')} />
       <h3 className="mt-3 font-heading text-xl">{buddy.name} the {buddy.kind}</h3>
       <p className="text-muted-foreground">{buddy.instrument}. {buddy.blurb}</p>
       <div className="mt-auto flex items-center justify-between gap-3 pt-4">
-        <label htmlFor={switchId} className="flex cursor-pointer items-center gap-2.5">
-          <Switch id={switchId} checked={inBand} onCheckedChange={(checked) => onToggle(buddy.id, checked)} />
-          In the band
+        <label htmlFor={switchId} className={cn('flex items-center gap-2.5', blocked ? 'cursor-not-allowed opacity-70' : 'cursor-pointer')}>
+          <Switch id={switchId} checked={inBand} disabled={blocked} onCheckedChange={(checked) => onToggle(buddy.id, checked)} />
+          {inBand ? 'In the band' : blocked ? 'Band is full' : 'Waiting'}
         </label>
         <Button variant="secondary" onClick={() => audio.solo(buddy.id)} aria-label={`Hear ${buddy.name} play`}><MusicIcon /> Hear</Button>
       </div>

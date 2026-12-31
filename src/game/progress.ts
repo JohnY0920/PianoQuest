@@ -32,6 +32,8 @@ export interface SongOutcome {
   /** A monster song that earned only 1 star, so its points were not kept. */
   monsterLost: boolean
   newBuddies: Buddy[]
+  /** New buddies who waited in the inventory because the band already had 5. */
+  waitingBuddies: Buddy[]
   newWorlds: World[]
 }
 
@@ -41,6 +43,8 @@ const STEP_GROWTH = 500
 const NAME_LIMIT = 16
 /** Stars needed to defeat a monster and welcome its world's buddy. */
 export const MONSTER_STARS = 2
+/** Only this many buddies can play in the band. The rest wait in the inventory. */
+export const BAND_LIMIT = 5
 
 export const emptyProgress = (): Progress => ({ name: '', points: 0, best: {}, misses: {}, resting: [], muted: false, buddyDay: '', buddyUses: 0 })
 
@@ -107,6 +111,26 @@ export const unlockedBuddies = (progress: Progress) => BUDDIES.filter((buddy) =>
 export const bandFor = (progress: Progress) =>
   unlockedBuddies(progress).filter((buddy) => !progress.resting.includes(buddy.id))
 
+/** Keeps the band at 5. Extra buddies move to the inventory. */
+export function fitBand(progress: Progress): Progress {
+  const active = bandFor(progress)
+  if (active.length <= BAND_LIMIT) return progress
+  const keep = new Set(active.slice(0, BAND_LIMIT).map((buddy) => buddy.id))
+  const resting = unlockedBuddies(progress).filter((buddy) => !keep.has(buddy.id)).map((buddy) => buddy.id)
+  return { ...progress, resting }
+}
+
+/** A new buddy joins the band when there is room, and otherwise waits in the inventory. */
+export function placeNewBuddies(progress: Progress, newcomers: readonly Buddy[]): Progress {
+  if (!newcomers.length) return fitBand(progress)
+  const newIds = new Set(newcomers.map((buddy) => buddy.id))
+  const already = bandFor(progress).filter((buddy) => !newIds.has(buddy.id)).length
+  const room = Math.max(0, BAND_LIMIT - already)
+  const waiting = newcomers.slice(room).map((buddy) => buddy.id)
+  const resting = progress.resting.filter((id) => !newIds.has(id))
+  return fitBand({ ...progress, resting: [...resting, ...waiting] })
+}
+
 export function bestKey(song: Song, difficulty = 'medium') {
   return song.world === 'pop' ? `${song.id}:${difficulty}` : song.id
 }
@@ -128,13 +152,15 @@ export function finishSong(progress: Progress, song: Song, tally: Tally, misses:
     },
   }
   const secrets = BUDDIES.filter((item) => item.world === 'pop' && buddyMet(item, best) && !buddyMet(item, progress.best))
+  const newcomers = [...(joined && buddy ? [buddy] : []), ...secrets]
+  const next = placeNewBuddies({
+    ...progress,
+    points: pointsAfter,
+    best,
+    misses: { ...progress.misses, [key]: misses },
+  }, newcomers)
   return {
-    progress: {
-      ...progress,
-      points: pointsAfter,
-      best,
-      misses: { ...progress.misses, [key]: misses },
-    },
+    progress: next,
     outcome: {
       songId: song.id,
       tally,
@@ -143,7 +169,8 @@ export function finishSong(progress: Progress, song: Song, tally: Tally, misses:
       pointsBefore: progress.points,
       pointsAfter,
       monsterLost,
-      newBuddies: [...(joined && buddy ? [buddy] : []), ...secrets],
+      newBuddies: newcomers,
+      waitingBuddies: newcomers.filter((item) => next.resting.includes(item.id)),
       newWorlds: (() => {
         if (!song.monster || song.world === 'pop' || stars < MONSTER_STARS) return []
         const next = WORLDS[WORLDS.findIndex((world) => world.id === song.world) + 1]
@@ -179,6 +206,7 @@ export function parseProgress(raw: string | null): Progress {
       }
     }
     if (Array.isArray(resting)) progress.resting = BUDDIES.map((buddy) => buddy.id).filter((id) => resting.includes(id))
+    Object.assign(progress, fitBand(progress))
     progress.muted = muted === true
     if (typeof buddyDay === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(buddyDay)) progress.buddyDay = buddyDay
     if (isCount(buddyUses)) progress.buddyUses = Math.min(3, Math.floor(buddyUses))

@@ -29,7 +29,8 @@ npm run build    # production files in dist/
 - **Training** plays the hard parts of songs that do not have 3 stars yet, and repeats a part until it has no Wrong.
 - **Piano buddy** is a chat with Momo, a cute piano, on the home screen. Opening it does not use a turn. Each message you send uses one of 3 chats a day. Momo tells you which song to play next and which song to practise. After 3 messages, Momo says to come back tomorrow.
 - **Buddy tracker** lists every buddy and the monster song you need to beat to get them.
-- **Buddies** shows the buddies you have met and the ones still unknown.
+- **Buddies** shows the buddies you have met and the ones still unknown. Only 5 buddies can play in the band. Pia stays the host and does not count. If the band already has 5, a new buddy waits in the inventory. Swap them on the Buddies screen.
+- **Game chat** is on the home screen. Join a room with a code of 4 to 8 letters or numbers. Other players who use the same code can see the messages, and the room stays there later. Each message shows the player’s game name.
 - There are 15 secret pop buddies. The first joins after 2 or 3 stars on 1 pop song on medium or hard. Each later buddy needs 2 more of those songs. The last one needs 29 songs. Easy does not count, and the same song counts once.
 - A monster song keeps its points when you get 2 or 3 stars. With 1 star, the monster wins and those points do not count.
 
@@ -47,12 +48,25 @@ Every world uses A S D F. The third song is the monster song.
 | Rice Field | Koi no Mamorigami | Tanbo no Uta, Ine no Kaze, Tanbo no Mamorigami | Suzume the sparrow |
 | Onsen Village | Tanbo no Mamorigami | Onsen no Yu, Yuge no Michi, Onsen no Mamorigami | Saru the monkey |
 | Star Festival | Onsen no Mamorigami | Tanabata no Yoru, Hoshi no Negai, Tanabata no Mamorigami | Tsuru the crane |
+| A Note Garden | Tanabata no Mamorigami | Ode to Joy, Minuet in G, Eine kleine Nachtmusik | Alto the singing note |
+| S Bell Lane | Eine kleine Nachtmusik | Canon in D, Musette, Spring | Rin the bell |
+| D Drum Hall | Spring | Turkish March, Für Elise, Mountain King | Boom the drum |
+| F Flute Hill | Mountain King | Swan Lake, William Tell, Blue Danube | Pip the flute |
+| A and S Bridge | Blue Danube | Morning Mood, Humoresque, Jesu, Joy | Duet the note pair |
+| D and F Stage | Jesu, Joy | Prelude in C, Surprise Symphony, Largo | Chord the chord |
+| A and D Tower | Largo | Träumerei, Bridal Chorus, Habanera | Clef the treble clef |
+| S and F Path | Habanera | Gymnopédie, Clair de Lune, Flight of the Bumblebee | Metro the metronome |
+| Four Keys Square | Flight of the Bumblebee | The Entertainer, Maple Leaf Rag, Hungarian Dance | Scale the music scale |
+| Grand Piano Concert | Hungarian Dance | Moonlight Sonata, Symphony No. 5, Ode Finale | Maestro the conductor |
 
-Progress is saved in the browser's local storage, on that device only.
+Part two opens after 2 or 3 stars on Tanabata no Mamorigami. Those worlds are about the A, S, D and F keys, and the songs are simplified public-domain classical pieces.
+
+Progress is saved in the browser's local storage, on that device only. Game chat rooms are saved online, so other players can see them.
 
 ## How it works
 
-- `src/game/songs.ts` holds the melodies and chords in a small text notation. The songs are traditional tunes and school songs first published between the Edo period and 1921, in simplified arrangements.
+- `src/game/songs.ts` holds the melodies and chords in a small text notation. Part one uses traditional tunes and school songs first published between the Edo period and 1921. Part two uses simplified public-domain classical pieces, in `src/game/classicalSongs.ts`.
+- `api/chat.ts` keeps game chat rooms. Local play stores them in `.data/chat`. The live site stores them in Vercel Blob.
 - `src/game/player.ts` runs a song on the Web Audio clock. The falling notes, the scoring and the band all read time from it, so they stay in step.
 - `src/game/chart.ts` turns each melody into notes for the lanes: which key, which notes are held, and where pairs and drum notes go. Lanes follow the shape of the tune.
 - `src/game/judge.ts` scores presses and holds, and `src/game/progress.ts` handles levels, unlocks and saving.

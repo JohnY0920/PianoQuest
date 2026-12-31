@@ -415,6 +415,31 @@ function StarFestival() {
   )
 }
 
+function Note({ x, y, color }: { x: number; y: number; color: string }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <ellipse rx="16" ry="12" fill={color} />
+      <path d="M14 -4v-46" stroke="#4a2a3d" strokeWidth="5" />
+      <path d="M14 -50q22 6 18 22" fill={color} />
+    </g>
+  )
+}
+
+function KeyGarden({ color, label }: { color: string; label: string }) {
+  return (
+    <>
+      <circle cx="620" cy="180" r="70" fill="#fff6c8" />
+      <path d="M0 520q180-60 380-10t420-16v320H0z" fill={color} opacity="0.55" />
+      <path d="M0 640q200-30 400-8t400-10v190H0z" fill={color} />
+      <Note x={180} y={560} color="#fff8ec" />
+      <Note x={400} y={520} color="#ffe08a" />
+      <Note x={620} y={570} color="#fff8ec" />
+      <text x="400" y="430" textAnchor="middle" fontSize="120" fontWeight="700" fill="#4a2a3d" opacity="0.35">{label}</text>
+      <path d="M0 760h800v40H0z" fill="#fff8ec" opacity="0.35" />
+    </>
+  )
+}
+
 function Hills({ ground, hill }: { ground: string; hill: string }) {
   return (
     <>
@@ -436,6 +461,16 @@ const SCENES: Record<WorldId, { sky: [string, string]; Scene: () => ReactNode }>
   snow: { sky: ['#fff4c8', '#f0d878'], Scene: RiceField },
   firework: { sky: ['#e7f3fb', '#c5dff0'], Scene: OnsenVillage },
   star: { sky: ['#1c2758', '#3d4f9a'], Scene: StarFestival },
+  notea: { sky: ['#ffe3ea', '#ffd0dc'], Scene: () => <KeyGarden color="#f7819f" label="A" /> },
+  notes: { sky: ['#d7f6fb', '#b7e7ef'], Scene: () => <KeyGarden color="#3fb4c4" label="S" /> },
+  noted: { sky: ['#fff3cc', '#ffe08a'], Scene: () => <KeyGarden color="#f5b52e" label="D" /> },
+  notef: { sky: ['#e7f6d4', '#cfe9a8'], Scene: () => <KeyGarden color="#8dbb4b" label="F" /> },
+  notas: { sky: ['#ffe0f0', '#d7f6fb'], Scene: () => <KeyGarden color="#e38ab0" label="A S" /> },
+  notdf: { sky: ['#fff3cc', '#e7f6d4'], Scene: () => <KeyGarden color="#d4b44a" label="D F" /> },
+  notad: { sky: ['#ffe3ea', '#fff3cc'], Scene: () => <KeyGarden color="#f0a06a" label="A D" /> },
+  notesf: { sky: ['#d7f6fb', '#e7f6d4'], Scene: () => <KeyGarden color="#6fbf9a" label="S F" /> },
+  fourkeys: { sky: ['#f3e0ff', '#ffe0f0'], Scene: () => <KeyGarden color="#c47ad4" label="A S D F" /> },
+  concert: { sky: ['#e4e8ff', '#c9d0ff'], Scene: () => <KeyGarden color="#6d7fe0" label="♪" /> },
   pop: { sky: ['#ffe0f0', '#ffd0a8'], Scene: () => <Hills ground="#f7819f" hill="#ffd0e0" /> },
 }
 

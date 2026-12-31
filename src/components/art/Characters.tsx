@@ -591,9 +591,136 @@ function Chiku({ className }: { className?: string }) {
   )
 }
 
+function Alto({ className }: { className?: string }) {
+  return (
+    <Frame title="Alto the singing note" className={className}>
+      <ellipse cx="58" cy="92" rx="28" ry="22" fill="#f7819f" />
+      <path d="M82 84V28" strokeWidth="8" />
+      <path d="M82 28q28 8 22 28" fill="#f7819f" />
+      <Face x={58} y={90} gap={12} mood="open" />
+      <path d="M40 118h36" stroke="#f7c548" strokeWidth="6" />
+    </Frame>
+  )
+}
+
+function Rin({ className }: { className?: string }) {
+  return (
+    <Frame title="Rin the bell" className={className}>
+      <path d="M70 22v12" />
+      <path d="M40 48c0-16 14-26 30-26s30 10 30 26v36c8 8 12 16 12 22H28c0-6 4-14 12-22z" fill="#3fb4c4" />
+      <Face x={70} y={62} gap={14} mood="smile" />
+      <circle cx="70" cy="112" r="8" fill="#f7c548" />
+      <path d="M48 40h44" stroke="#fff" strokeWidth="4" opacity="0.7" />
+    </Frame>
+  )
+}
+
+function Boom({ className }: { className?: string }) {
+  return (
+    <Frame title="Boom the drum" className={className}>
+      <ellipse cx="70" cy="78" rx="42" ry="36" fill="#f5b52e" />
+      <ellipse cx="70" cy="62" rx="42" ry="16" fill="#fff3dc" />
+      <Face x={70} y={78} gap={14} mood="open" />
+      <path d="M36 70v28M104 70v28" />
+      <path d="M28 48l18 16M112 48L94 64" strokeWidth="6" />
+    </Frame>
+  )
+}
+
+function Pip({ className }: { className?: string }) {
+  return (
+    <Frame title="Pip the flute" className={className}>
+      <path d="M28 86h84" stroke={INK} strokeWidth="22" />
+      <path d="M28 86h84" stroke="#8dbb4b" strokeWidth="14" />
+      <circle cx="52" cy="86" r="4" fill={INK} stroke="none" />
+      <circle cx="70" cy="86" r="4" fill={INK} stroke="none" />
+      <circle cx="88" cy="86" r="4" fill={INK} stroke="none" />
+      <circle cx="70" cy="48" r="24" fill="#cfe9a8" />
+      <Face x={70} y={46} gap={10} mood="smile" />
+    </Frame>
+  )
+}
+
+function Duet({ className }: { className?: string }) {
+  return (
+    <Frame title="Duet the note pair" className={className}>
+      <ellipse cx="46" cy="96" rx="20" ry="16" fill="#f7819f" />
+      <ellipse cx="94" cy="96" rx="20" ry="16" fill="#3fb4c4" />
+      <path d="M62 90V36h40v54" strokeWidth="7" />
+      <Face x={46} y={94} gap={8} mood="smile" />
+      <Face x={94} y={94} gap={8} mood="smile" />
+    </Frame>
+  )
+}
+
+function Chord({ className }: { className?: string }) {
+  return (
+    <Frame title="Chord the three notes" className={className}>
+      <ellipse cx="40" cy="100" rx="16" ry="13" fill="#f5b52e" />
+      <ellipse cx="70" cy="92" rx="16" ry="13" fill="#f7819f" />
+      <ellipse cx="100" cy="84" rx="16" ry="13" fill="#8dbb4b" />
+      <path d="M52 94V40M82 86V32M112 78V28" strokeWidth="6" />
+      <Face x={70} y={90} gap={8} mood="open" />
+    </Frame>
+  )
+}
+
+function Clef({ className }: { className?: string }) {
+  return (
+    <Frame title="Clef the treble clef" className={className}>
+      <path d="M78 28c-18 8-22 28-10 40 16 14 8 36-10 40-16 4-24-10-16-22 10-14 28-8 30 8" fill="none" stroke="#f0a06a" strokeWidth="10" />
+      <circle cx="70" cy="118" r="8" fill="#f0a06a" />
+      <Face x={86} y={58} gap={8} mood="smile" />
+    </Frame>
+  )
+}
+
+function Metro({ className }: { className?: string }) {
+  return (
+    <Frame title="Metro the metronome" className={className}>
+      <path d="M40 118L70 28l30 90z" fill="#6fbf9a" />
+      <path d="M70 40v50" strokeWidth="5" />
+      <circle cx="70" cy="92" r="6" fill="#f7c548" />
+      <Face x={70} y={78} gap={12} mood="smile" />
+      <path d="M48 118h44" strokeWidth="6" />
+    </Frame>
+  )
+}
+
+function Scale({ className }: { className?: string }) {
+  return (
+    <Frame title="Scale the music scale" className={className}>
+      <path d="M24 108h92" />
+      <path d="M24 92h92M24 76h92M24 60h92" strokeWidth="2.4" />
+      <circle cx="40" cy="100" r="8" fill="#f7819f" />
+      <circle cx="58" cy="88" r="8" fill="#3fb4c4" />
+      <circle cx="76" cy="76" r="8" fill="#f5b52e" />
+      <circle cx="94" cy="64" r="8" fill="#8dbb4b" />
+      <Face x={70} y={40} gap={12} mood="smile" />
+      <circle cx="70" cy="36" r="18" fill="#f3e0ff" />
+      <Face x={70} y={34} gap={8} mood="smile" />
+    </Frame>
+  )
+}
+
+function Maestro({ className }: { className?: string }) {
+  return (
+    <Frame title="Maestro the conductor" className={className}>
+      <path d="M46 100q-6 28 6 32h36q12-4 6-32z" fill="#6d7fe0" />
+      <circle cx="70" cy="58" r="28" fill="#ffe0c2" />
+      <path d="M46 48c8-18 40-18 48 0" fill="#4a2a3d" />
+      <Face x={70} y={58} gap={12} mood="open" />
+      <path d="M96 78l28-36" strokeWidth="5" />
+      <circle cx="126" cy="40" r="5" fill="#f7c548" />
+      <path d="M40 108q-12 6-4 16" fill="#6d7fe0" />
+    </Frame>
+  )
+}
+
 const BUDDY_ART: Record<BuddyId, (props: { className?: string }) => ReactNode> = {
   kon: Kon, tako: Tako, mochi: Mochi, doron: Doron, tsuki: Neko,
   suzu: Pan, cho: Koi, yuki: Suzume, hana: Saru, hoshi: Tsuru, mimi: Poko,
+  alto: Alto, rin: Rin, boom: Boom, pip: Pip, duet: Duet, chord: Chord, clef: Clef, metro: Metro, scale: Scale, maestro: Maestro,
   usa: Usa, kuma: Kuma, pen: Pen, hitsuji: Hitsuji, kero: Kero, risu: Risu, tanu: Tanu,
   piyo: Piyo, hamu: Hamu, aza: Aza, kame: Kame, kujira: Kujira, fuku: Fuku, chiku: Chiku,
 }

@@ -1,4 +1,5 @@
 import type { WorldId } from '@/data/worlds'
+import { CLASSICAL_SOURCES } from './classicalSongs'
 import { EXTRA_SOURCES } from './extraSongs'
 import { POP_SOURCES } from './popSongs'
 
@@ -207,7 +208,7 @@ const build = (source: SongSource): Song => {
   return { ...song, ...parseMelody(melody), chords: parseChords(harmony) }
 }
 
-export const SONGS: Song[] = [...SOURCES, ...EXTRA_SOURCES].map(build)
+export const SONGS: Song[] = [...SOURCES, ...EXTRA_SOURCES, ...CLASSICAL_SOURCES].map(build)
 export const POP_SONGS: Song[] = POP_SOURCES.map(build)
 export const ALL_SONGS: Song[] = [...SONGS, ...POP_SONGS]
 

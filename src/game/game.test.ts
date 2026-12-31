@@ -5,7 +5,7 @@ import { buildChart, chartLevel, KEY_COUNT } from './chart'
 import { emptyTally, Judge, starsFor } from './judge'
 import { buddyReply, pianoAdvice, spendPianoBuddy, usesLeft } from './pianoBuddy'
 import {
-  bandFor, emptyProgress, finishSong, isSongUnlocked, isWorldUnlocked, levelFor, levelProgress, parseProgress, pointsForLevel,
+  BAND_LIMIT, bandFor, emptyProgress, finishSong, isSongUnlocked, isWorldUnlocked, levelFor, levelProgress, parseProgress, pointsForLevel,
 } from './progress'
 import { ALL_SONGS, monsterOf, parseMelody, POP_SONGS, SONGS, songsInWorld } from './songs'
 import { songById } from './songs'
@@ -197,6 +197,28 @@ describe('levels and unlocks', () => {
     expect(chartLevel(songById('fuji')!)).toBe(3)
     expect(chartLevel(songById('ocha')!)).toBe(3)
     expect(chartLevel(songById('panda1')!)).toBe(4)
+    expect(chartLevel(songById('ode')!)).toBe(4)
+  })
+
+  it('opens part two after 2 stars on the Star Festival monster song', () => {
+    const ode = songById('ode')!
+    expect(isSongUnlocked(ode, {})).toBe(false)
+    const opened = finishSong(emptyProgress(), songById('tanabata3')!, { ...emptyTally(), perfect: 10, wrong: 10, points: 1000 }).progress
+    expect(isSongUnlocked(ode, opened.best)).toBe(true)
+    expect(isWorldUnlocked(WORLDS.find((world) => world.id === 'notea')!, opened.best)).toBe(true)
+  })
+
+  it('keeps only 5 buddies in the band and sends the newest ones to the inventory', () => {
+    let progress = emptyProgress()
+    for (const world of WORLDS.slice(0, BAND_LIMIT)) {
+      progress = finishSong(progress, monsterOf(world.id)!, { ...emptyTally(), perfect: 10, wrong: 10, points: 1000 }).progress
+    }
+    expect(bandFor(progress)).toHaveLength(BAND_LIMIT)
+    const sixth = finishSong(progress, monsterOf(WORLDS[BAND_LIMIT].id)!, { ...emptyTally(), perfect: 10, wrong: 10, points: 1000 })
+    expect(sixth.outcome.newBuddies.map((buddy) => buddy.id)).toEqual(['suzu'])
+    expect(sixth.outcome.waitingBuddies.map((buddy) => buddy.id)).toEqual(['suzu'])
+    expect(bandFor(sixth.progress).map((buddy) => buddy.id)).toEqual(['kon', 'tako', 'mochi', 'doron', 'tsuki'])
+    expect(sixth.progress.resting).toEqual(['suzu'])
   })
 
   it('opens each next world after 2 stars on the previous monster song', () => {
@@ -253,7 +275,7 @@ describe('saved progress', () => {
 
 describe('songs', () => {
   it('puts three songs in every world, and the last one is the monster', () => {
-    expect(WORLDS).toHaveLength(10)
+    expect(WORLDS).toHaveLength(20)
     expect(POP_SONGS).toHaveLength(30)
     for (const world of WORLDS) {
       expect(songsInWorld(world.id)).toHaveLength(3)
