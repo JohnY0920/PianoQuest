@@ -60,7 +60,7 @@ Every world uses A S D F. The third song is the monster song.
 | Four Keys Square | Flight of the Bumblebee | The Entertainer, Maple Leaf Rag, Hungarian Dance | Scale the music scale |
 | Grand Piano Concert | Hungarian Dance | Moonlight Sonata, Symphony No. 5, Ode Finale | Maestro the conductor |
 
-Part two opens after 2 or 3 stars on Tanabata no Mamorigami. Those worlds are about the A, S, D and F keys, and the songs are simplified public-domain classical pieces.
+The world map labels the first 10 worlds Planet 1 and the next 10 worlds Planet 2. Part two opens after 2 or 3 stars on Tanabata no Mamorigami. Those worlds are about the A, S, D and F keys, and the songs are simplified public-domain classical pieces.
 
 Progress is saved in the browser's local storage, on that device only. Game chat rooms are saved online, so other players can see them.
 
