@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { BUDDIES, WORLDS } from '@/data/worlds'
+import { BUDDIES, popBuddyNeed, WORLDS } from '@/data/worlds'
 import { arrange } from './arrange'
 import { buildChart, chartLevel, KEY_COUNT } from './chart'
 import { emptyTally, Judge, starsFor } from './judge'
 import { buddyReply, pianoAdvice, spendPianoBuddy, usesLeft } from './pianoBuddy'
 import {
-  bandFor, emptyProgress, finishSong, levelFor, levelProgress, parseProgress, pointsForLevel,
+  bandFor, emptyProgress, finishSong, isSongUnlocked, isWorldUnlocked, levelFor, levelProgress, parseProgress, pointsForLevel,
 } from './progress'
 import { ALL_SONGS, monsterOf, parseMelody, POP_SONGS, SONGS, songsInWorld } from './songs'
 import { songById } from './songs'
@@ -153,17 +153,32 @@ describe('levels and unlocks', () => {
     expect(bandFor(won.progress).map((buddy) => buddy.id)).toEqual(['kon'])
   })
 
-  it('welcomes the secret buddy only for 2 or 3 stars on a pop song played on medium', () => {
-    const pop = POP_SONGS[0]
+  it('welcomes secret pop buddies one by one for 2 or 3 stars on medium or hard', () => {
     const twoStars = { ...emptyTally(), perfect: 10, wrong: 10, points: 1000 }
-    expect(finishSong(emptyProgress(), pop, twoStars, [], 'easy').outcome.newBuddies).toEqual([])
-    expect(finishSong(emptyProgress(), pop, twoStars, [], 'hard').outcome.newBuddies).toEqual([])
-    expect(finishSong(emptyProgress(), pop, { ...emptyTally(), wrong: 20 }, [], 'medium').outcome.newBuddies).toEqual([])
-    const joined = finishSong(emptyProgress(), pop, twoStars, [], 'medium')
-    expect(joined.outcome.stars).toBe(2)
-    expect(joined.outcome.newBuddies.map((buddy) => buddy.id)).toEqual(['mimi'])
-    expect(bandFor(joined.progress).map((buddy) => buddy.id)).toEqual(['mimi'])
-    expect(finishSong(joined.progress, pop, perfectRun(20), [], 'medium').outcome.newBuddies).toEqual([])
+    expect(BUDDIES.filter((buddy) => buddy.world === 'pop')).toHaveLength(15)
+    expect(popBuddyNeed(BUDDIES.find((buddy) => buddy.id === 'mimi')!)).toBe(1)
+    expect(popBuddyNeed(BUDDIES.find((buddy) => buddy.id === 'chiku')!)).toBe(29)
+    expect(finishSong(emptyProgress(), POP_SONGS[0], twoStars, [], 'easy').outcome.newBuddies).toEqual([])
+    expect(finishSong(emptyProgress(), POP_SONGS[0], { ...emptyTally(), wrong: 20 }, [], 'medium').outcome.newBuddies).toEqual([])
+    const first = finishSong(emptyProgress(), POP_SONGS[0], twoStars, [], 'hard')
+    expect(first.outcome.newBuddies.map((buddy) => buddy.id)).toEqual(['mimi'])
+    expect(finishSong(first.progress, POP_SONGS[0], perfectRun(20), [], 'medium').outcome.newBuddies).toEqual([])
+    const secondSong = finishSong(first.progress, POP_SONGS[1], twoStars, [], 'medium')
+    expect(secondSong.outcome.newBuddies).toEqual([])
+    const secondBuddy = finishSong(secondSong.progress, POP_SONGS[2], twoStars, [], 'hard')
+    expect(secondBuddy.outcome.newBuddies.map((buddy) => buddy.id)).toEqual(['usa'])
+  })
+
+  it('opens the next world song only after 2 or 3 stars on the song before it', () => {
+    const sakura = songById('sakura')!
+    const donguri = songById('donguri')!
+    expect(isSongUnlocked(sakura, {})).toBe(true)
+    expect(isSongUnlocked(donguri, {})).toBe(false)
+    expect(isWorldUnlocked(WORLDS[1], {})).toBe(false)
+    const oneStar = finishSong(emptyProgress(), sakura, { ...emptyTally(), wrong: 20 }).progress
+    expect(isSongUnlocked(donguri, oneStar.best)).toBe(false)
+    const twoStars = finishSong(emptyProgress(), sakura, { ...emptyTally(), perfect: 10, wrong: 10, points: 1000 }).progress
+    expect(isSongUnlocked(donguri, twoStars.best)).toBe(true)
   })
 
   it('keeps the best stars and score when a replay goes worse', () => {
@@ -184,13 +199,16 @@ describe('levels and unlocks', () => {
     expect(chartLevel(songById('panda1')!)).toBe(4)
   })
 
-  it('opens each next world, and the last buddy, by scoring 70% on every song so far', () => {
-    let points = 0
+  it('opens each next world after 2 stars on the previous monster song', () => {
+    let progress = emptyProgress()
     WORLDS.forEach((world, index) => {
-      expect(levelFor(points)).toBeGreaterThanOrEqual(world.unlockLevel)
-      for (const song of songsInWorld(world.id)) points += buildChart(song).reduce((sum, note) => sum + (note.hold ? 140 : 70), 0)
-      const next = WORLDS[index + 1]?.unlockLevel ?? 10
-      expect(levelFor(points)).toBeGreaterThanOrEqual(next)
+      expect(isWorldUnlocked(world, progress.best)).toBe(true)
+      for (const song of songsInWorld(world.id)) {
+        expect(isSongUnlocked(song, progress.best)).toBe(true)
+        progress = finishSong(progress, song, { ...emptyTally(), perfect: 10, wrong: 10, points: 1000 }).progress
+      }
+      const next = WORLDS[index + 1]
+      if (next) expect(isWorldUnlocked(next, progress.best)).toBe(true)
     })
   })
 })
@@ -256,7 +274,7 @@ describe('songs', () => {
   it('adds a part for each buddy in the band', () => {
     const parts = (band: Parameters<typeof arrange>[1]) => new Set(arrange(SONGS[0], band).map((event) => event.instrument))
     const alone = parts([])
-    const extra = { flute: 'flute', shamisen: 'shamisen', mokkin: 'mokkin', taiko: 'don', koto: 'koto', suzu: 'suzu', shakuhachi: 'shakuhachi', biwa: 'biwa', tsuzumi: 'tsuzumi', kane: 'kane', hyoshigi: 'hyoshigi' } as const
+    const extra = { flute: 'flute', shamisen: 'shamisen', mokkin: 'mokkin', taiko: 'don', koto: 'koto', suzu: 'suzu', shakuhachi: 'shakuhachi', biwa: 'biwa', kotori: 'kotori', kane: 'kane' } as const
     for (const buddy of BUDDIES) {
       expect(alone.has(extra[buddy.part])).toBe(false)
       expect(parts([buddy.id]).has(extra[buddy.part])).toBe(true)

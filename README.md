@@ -1,6 +1,6 @@
 # Piano Quest
 
-A kawaii Japanese festival piano game for the browser. It is a rhythm game: notes fall in time with the song, and you hit them with A, S, D and F. "Perfect!", "OK" or "Wrong" floats up, points raise your level, and levels open new worlds. Each world ends with a monster song. The monster shows up while you play it. Get 2 or 3 stars and the monster is defeated, and that world's buddy joins your band.
+A kawaii Japanese festival piano game for the browser. It is a rhythm game: notes fall in time with the song, and you hit them with A, S, D and F. "Perfect!", "OK" or "Wrong" floats up and points raise your level. The next world song opens after 2 or 3 stars on the song before it. Each world ends with a monster song. The monster shows up while you play it. Get 2 or 3 stars and the monster is defeated, and that world's buddy joins your band.
 
 ## Run it
 
@@ -30,23 +30,23 @@ npm run build    # production files in dist/
 - **Piano buddy** is a chat with Momo, a cute piano, on the home screen. Opening it does not use a turn. Each message you send uses one of 3 chats a day. Momo tells you which song to play next and which song to practise. After 3 messages, Momo says to come back tomorrow.
 - **Buddy tracker** lists every buddy and the monster song you need to beat to get them.
 - **Buddies** shows the buddies you have met and the ones still unknown.
-- Poko the puppy is a secret buddy. Poko joins when you get 2 or 3 stars on any pop song on medium. Easy and hard do not unlock Poko.
+- There are 15 secret pop buddies. The first joins after 2 or 3 stars on 1 pop song on medium or hard. Each later buddy needs 2 more of those songs. The last one needs 29 songs. Easy does not count, and the same song counts once.
 - A monster song keeps its points when you get 2 or 3 stars. With 1 star, the monster wins and those points do not count.
 
 Every world uses A S D F. The third song is the monster song.
 
-| World | Opens at | Songs | Buddy |
+| World | Opens after | Songs | Buddy |
 | --- | --- | --- | --- |
-| Sakura Forest | Level 1 | Sakura Sakura, Donguri Korokoro, Hotaru no Hikari | Kon the fox |
-| Dragon Palace Sea | Level 2 | Urashima Taro, Soran Bushi, Umi no Komoriuta | Tako the octopus |
-| Wagashi Town | Level 3 | Chatsumi, Momotaro, Ame no Machi | Mochi the rice cake |
-| Mount Fuji Festival | Level 4 | Fuji no Yama, Mura Matsuri, Kemuri no Uta | Doron the dragon |
-| Tea Garden | Level 5 | Ocha no Niwa, Yunomi no Uta, Chanoma no Mori | Neko the tea cat |
-| Panda Hill | Level 6 | Panda no Oka, Take no Pan, Panda no Mamorigami | Pan the panda |
-| Koi Pond | Level 7 | Koi no Ike, Mizu no Wa, Koi no Mamorigami | Koi the koi |
-| Maple Mountain | Level 8 | Momiji no Yama, Aka no Komichi, Momiji no Mamorigami | Shika the deer |
-| Onsen Village | Level 9 | Onsen no Yu, Yuge no Michi, Onsen no Mamorigami | Saru the monkey |
-| Bell Shrine | Level 10 | Kane no Hokora, Hyoshigi no Oto, Kane no Mamorigami | Hato the dove |
+| Sakura Forest | The start | Sakura Sakura, Donguri Korokoro, Hotaru no Hikari | Kon the fox |
+| Dragon Palace Sea | Hotaru no Hikari | Urashima Taro, Soran Bushi, Umi no Komoriuta | Tako the octopus |
+| Wagashi Town | Umi no Komoriuta | Chatsumi, Momotaro, Ame no Machi | Mochi the rice cake |
+| Mount Fuji Festival | Ame no Machi | Fuji no Yama, Mura Matsuri, Kemuri no Uta | Doron the dragon |
+| Tea Garden | Kemuri no Uta | Ocha no Niwa, Yunomi no Uta, Chanoma no Mori | Neko the tea cat |
+| Panda Hill | Chanoma no Mori | Panda no Oka, Take no Pan, Panda no Mamorigami | Pan the panda |
+| Koi Pond | Panda no Mamorigami | Koi no Ike, Mizu no Wa, Koi no Mamorigami | Koi the koi |
+| Rice Field | Koi no Mamorigami | Tanbo no Uta, Ine no Kaze, Tanbo no Mamorigami | Suzume the sparrow |
+| Onsen Village | Tanbo no Mamorigami | Onsen no Yu, Yuge no Michi, Onsen no Mamorigami | Saru the monkey |
+| Star Festival | Onsen no Mamorigami | Tanabata no Yoru, Hoshi no Negai, Tanabata no Mamorigami | Tsuru the crane |
 
 Progress is saved in the browser's local storage, on that device only.
 

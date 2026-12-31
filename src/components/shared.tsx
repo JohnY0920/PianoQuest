@@ -45,12 +45,12 @@ export function MuteButton({ muted, onChange }: { muted: boolean; onChange: (mut
 export const Band = memo(function Band({ buddies, pia = true, beatSeconds, paused = false, className }: { buddies: Buddy[]; pia?: boolean; beatSeconds?: number; paused?: boolean; className?: string }) {
   return (
     <div
-      className={cn('band flex items-end justify-center', className)}
+      className={cn('band flex items-end justify-center overflow-x-auto', className)}
       data-paused={paused}
       style={beatSeconds ? ({ '--beat': `${beatSeconds}s` } as CSSProperties) : undefined}
     >
       {pia && <Pia className="h-full min-w-0" />}
-      {buddies.map((buddy) => <BuddyArt key={buddy.id} id={buddy.id} className="h-full min-w-0" />)}
+      {buddies.map((buddy) => <BuddyArt key={buddy.id} id={buddy.id} className="h-full w-auto shrink-0" />)}
     </div>
   )
 })
@@ -63,9 +63,9 @@ const PARTICLES: Record<WorldId, { path: string; colors: string[]; rises?: boole
   space: { path: 'M10 1l2 7 7 2-7 2-2 7-2-7-7-2 7-2z', colors: ['#fff3b8', '#d9ccff'] },
   bamboo: { path: 'M10 2q6 8 0 16-6-8 0-16z', colors: ['#d7efb0', '#8dcc7a'] },
   lantern: { path: 'M10 2a7 7 0 1 0 .01 0z', colors: ['#ffd0a0', '#ff8a4c'], rises: true },
-  snow: { path: 'M10 2a4 4 0 1 0 .01 0z', colors: ['#ffffff', '#d5e4ff'] },
+  snow: { path: 'M10 2q6 8 0 16-6-8 0-16z', colors: ['#f2d36b', '#e7c14a'] },
   firework: { path: 'M10 1l2 7 7 2-7 2-2 7-2-7-7-2 7-2z', colors: ['#ffe08a', '#ff9ad5'], rises: true },
-  star: { path: 'M10 1l2 7 7 2-7 2-2 7-2-7-7-2 7-2z', colors: ['#fff3b8', '#ffe08a'] },
+  star: { path: 'M10 1l2 7 7 2-7 2-2 7-2-7-7-2 7-2z', colors: ['#fff3b8', '#c9d4ff'] },
   pop: { path: 'M10 2a6 6 0 1 0 .01 0z', colors: ['#ffffff', '#ffd0e0', '#ffe08a'], rises: true },
 }
 

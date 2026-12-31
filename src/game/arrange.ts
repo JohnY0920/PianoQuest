@@ -1,7 +1,7 @@
 import { buddyById, type BuddyId } from '@/data/worlds'
 import type { Song } from './songs'
 
-export type Instrument = 'bass' | 'pad' | 'wood' | 'flute' | 'shamisen' | 'mokkin' | 'don' | 'ka' | 'koto' | 'suzu' | 'shakuhachi' | 'biwa' | 'tsuzumi' | 'kane' | 'hyoshigi'
+export type Instrument = 'bass' | 'pad' | 'wood' | 'flute' | 'shamisen' | 'mokkin' | 'don' | 'ka' | 'koto' | 'suzu' | 'shakuhachi' | 'biwa' | 'kotori' | 'kane'
 
 export interface BandEvent {
   beat: number
@@ -57,14 +57,6 @@ export function arrange(song: Song, band: readonly BuddyId[]): BandEvent[] {
     const start = bar * BEATS_PER_BAR
     add('wood', start + 1, 0.25, 0, 0.35)
     add('wood', start + 3, 0.25, 0, 0.35)
-    if (parts.has('tsuzumi')) {
-      add('tsuzumi', start, 0.5, 0, 0.8)
-      add('tsuzumi', start + 2.5, 0.5, 0, 0.55)
-    }
-    if (parts.has('hyoshigi')) {
-      add('hyoshigi', start + 1, 0.25, 0, 0.7)
-      add('hyoshigi', start + 3, 0.25, 0, 0.7)
-    }
     if (parts.has('taiko')) {
       const fill = bar % 4 === 3
       add('don', start, 1, 0, 1)
@@ -81,6 +73,9 @@ export function arrange(song: Song, band: readonly BuddyId[]): BandEvent[] {
   }
   if (parts.has('shakuhachi')) {
     for (const note of song.notes) add('shakuhachi', note.beat, note.beats * 0.92, note.midi, 0.55)
+  }
+  if (parts.has('kotori')) {
+    for (const note of song.notes) add('kotori', note.beat, Math.min(0.45, note.beats * 0.7), note.midi + 12, 0.5)
   }
 
   return events.sort((a, b) => a.beat - b.beat)

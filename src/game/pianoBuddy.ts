@@ -1,5 +1,4 @@
-import { worldById } from '@/data/worlds'
-import { bestKey, isWorldUnlocked, type Progress } from './progress'
+import { bestKey, isSongUnlocked, type Progress } from './progress'
 import { POP_SONGS, SONGS, type Song } from './songs'
 
 export const BUDDY_USES = 3
@@ -33,7 +32,7 @@ const missesOf = (progress: Progress, song: Song) =>
 
 function unlockedSongs(progress: Progress) {
   return [
-    ...SONGS.filter((song) => song.world !== 'pop' && isWorldUnlocked(worldById(song.world), progress.points)),
+    ...SONGS.filter((song) => song.world !== 'pop' && isSongUnlocked(song, progress.best)),
     ...POP_SONGS,
   ]
 }

@@ -2,14 +2,15 @@ export type WorldId =
   | 'forest' | 'ocean' | 'candy' | 'volcano' | 'space'
   | 'bamboo' | 'lantern' | 'snow' | 'firework' | 'star'
   | 'pop'
-export type BuddyId = 'kon' | 'tako' | 'mochi' | 'doron' | 'tsuki' | 'suzu' | 'cho' | 'yuki' | 'hana' | 'hoshi' | 'mimi'
-export type BuddyPart = 'flute' | 'shamisen' | 'mokkin' | 'taiko' | 'koto' | 'suzu' | 'shakuhachi' | 'biwa' | 'tsuzumi' | 'kane' | 'hyoshigi'
+export type BuddyId =
+  | 'kon' | 'tako' | 'mochi' | 'doron' | 'tsuki' | 'suzu' | 'cho' | 'yuki' | 'hana' | 'hoshi'
+  | 'mimi' | 'usa' | 'kuma' | 'pen' | 'hitsuji' | 'kero' | 'risu' | 'tanu' | 'piyo' | 'hamu' | 'aza' | 'kame' | 'kujira' | 'fuku' | 'chiku'
+export type BuddyPart = 'flute' | 'shamisen' | 'mokkin' | 'taiko' | 'koto' | 'suzu' | 'shakuhachi' | 'biwa' | 'kotori' | 'kane'
 
 export interface World {
   id: Exclude<WorldId, 'pop'>
   name: string
   japanese: string
-  unlockLevel: number
   /** Seconds a note takes to fall from the top of the lane to the line. */
   fallSeconds: number
   color: string
@@ -23,19 +24,21 @@ export interface Buddy {
   blurb: string
   world: WorldId
   part: BuddyPart
+  /** Pop buddies each have their own card color. */
+  color?: string
 }
 
 export const WORLDS: World[] = [
-  { id: 'forest', name: 'Sakura Forest', japanese: 'さくらの森', unlockLevel: 1, fallSeconds: 2.1, color: '#f7819f' },
-  { id: 'ocean', name: 'Dragon Palace Sea', japanese: 'りゅうぐうの海', unlockLevel: 2, fallSeconds: 1.95, color: '#2fa8b8' },
-  { id: 'candy', name: 'Wagashi Town', japanese: 'おかしの町', unlockLevel: 3, fallSeconds: 1.8, color: '#8dbb4b' },
-  { id: 'volcano', name: 'Mount Fuji Festival', japanese: 'ふじ山まつり', unlockLevel: 4, fallSeconds: 1.7, color: '#e8492f' },
-  { id: 'space', name: 'Tea Garden', japanese: 'お茶のにわ', unlockLevel: 5, fallSeconds: 1.64, color: '#7dba6a' },
-  { id: 'bamboo', name: 'Panda Hill', japanese: 'パンダのおか', unlockLevel: 6, fallSeconds: 1.58, color: '#6fbf73' },
-  { id: 'lantern', name: 'Koi Pond', japanese: 'こいのいけ', unlockLevel: 7, fallSeconds: 1.52, color: '#3aa0c8' },
-  { id: 'snow', name: 'Maple Mountain', japanese: 'もみじのやま', unlockLevel: 8, fallSeconds: 1.46, color: '#e07a3d' },
-  { id: 'firework', name: 'Onsen Village', japanese: 'おんせんのむら', unlockLevel: 9, fallSeconds: 1.4, color: '#7eb6d9' },
-  { id: 'star', name: 'Bell Shrine', japanese: 'かねのほこら', unlockLevel: 10, fallSeconds: 1.34, color: '#d4a017' },
+  { id: 'forest', name: 'Sakura Forest', japanese: 'さくらの森', fallSeconds: 2.1, color: '#f7819f' },
+  { id: 'ocean', name: 'Dragon Palace Sea', japanese: 'りゅうぐうの海', fallSeconds: 1.95, color: '#2fa8b8' },
+  { id: 'candy', name: 'Wagashi Town', japanese: 'おかしの町', fallSeconds: 1.8, color: '#8dbb4b' },
+  { id: 'volcano', name: 'Mount Fuji Festival', japanese: 'ふじ山まつり', fallSeconds: 1.7, color: '#e8492f' },
+  { id: 'space', name: 'Tea Garden', japanese: 'お茶のにわ', fallSeconds: 1.64, color: '#7dba6a' },
+  { id: 'bamboo', name: 'Panda Hill', japanese: 'パンダのおか', fallSeconds: 1.58, color: '#6fbf73' },
+  { id: 'lantern', name: 'Koi Pond', japanese: 'こいのいけ', fallSeconds: 1.52, color: '#3aa0c8' },
+  { id: 'snow', name: 'Rice Field', japanese: 'たんぼ', fallSeconds: 1.46, color: '#d4b44a' },
+  { id: 'firework', name: 'Onsen Village', japanese: 'おんせんのむら', fallSeconds: 1.4, color: '#7eb6d9' },
+  { id: 'star', name: 'Star Festival', japanese: 'たなばたまつり', fallSeconds: 1.34, color: '#5b6fd6' },
 ]
 
 export const BUDDIES: Buddy[] = [
@@ -46,14 +49,32 @@ export const BUDDIES: Buddy[] = [
   { id: 'tsuki', name: 'Neko', kind: 'tea cat', instrument: 'Suzu bells', blurb: 'Rings little bells while the tea is poured.', world: 'space', part: 'suzu' },
   { id: 'suzu', name: 'Pan', kind: 'panda', instrument: 'Shakuhachi', blurb: 'Munches bamboo, then plays a low bamboo flute.', world: 'bamboo', part: 'shakuhachi' },
   { id: 'cho', name: 'Koi', kind: 'koi', instrument: 'Biwa', blurb: 'Plucks a bright biwa beside the pond.', world: 'lantern', part: 'biwa' },
-  { id: 'yuki', name: 'Shika', kind: 'deer', instrument: 'Tsuzumi', blurb: 'Taps a small shoulder drum under the maple leaves.', world: 'snow', part: 'tsuzumi' },
+  { id: 'yuki', name: 'Suzume', kind: 'sparrow', instrument: 'Kotori-bue', blurb: 'Chirps a tiny bird flute over the rice field.', world: 'snow', part: 'kotori' },
   { id: 'hana', name: 'Saru', kind: 'monkey', instrument: 'Kane', blurb: 'Strikes the shrine bell after a warm bath. Kan!', world: 'firework', part: 'kane' },
-  { id: 'hoshi', name: 'Hato', kind: 'dove', instrument: 'Hyoshigi', blurb: 'Clacks wooden clappers at the shrine gate.', world: 'star', part: 'hyoshigi' },
-  { id: 'mimi', name: 'Poko', kind: 'puppy', instrument: 'Mokkin xylophone', blurb: 'Wags along and taps the bright pop notes.', world: 'pop', part: 'mokkin' },
+  { id: 'hoshi', name: 'Tsuru', kind: 'crane', instrument: 'Koto', blurb: 'Plucks a long koto under the festival stars.', world: 'star', part: 'koto' },
+  { id: 'mimi', name: 'Poko', kind: 'puppy', instrument: 'Mokkin xylophone', blurb: 'Wags along and taps the bright pop notes.', world: 'pop', part: 'mokkin', color: '#f7819f' },
+  { id: 'usa', name: 'Usa', kind: 'rabbit', instrument: 'Suzu bells', blurb: 'Hops on the beat and rings tiny bells.', world: 'pop', part: 'suzu', color: '#f2a0c0' },
+  { id: 'kuma', name: 'Kuma', kind: 'bear', instrument: 'Taiko drum', blurb: 'Gives the pop songs a warm, round drum.', world: 'pop', part: 'taiko', color: '#c9854a' },
+  { id: 'pen', name: 'Pen', kind: 'penguin', instrument: 'Shamisen', blurb: 'Waddles in and plucks a bright shamisen.', world: 'pop', part: 'shamisen', color: '#5b6fd6' },
+  { id: 'hitsuji', name: 'Hitsuji', kind: 'sheep', instrument: 'Shinobue flute', blurb: 'Whistles a fluffy tune over the chorus.', world: 'pop', part: 'flute', color: '#d8c4a0' },
+  { id: 'kero', name: 'Kero', kind: 'frog', instrument: 'Biwa', blurb: 'Plucks the biwa beside a little puddle.', world: 'pop', part: 'biwa', color: '#6fbf73' },
+  { id: 'risu', name: 'Risu', kind: 'squirrel', instrument: 'Kotori-bue', blurb: 'Chirps a tiny flute between the notes.', world: 'pop', part: 'kotori', color: '#e0a05a' },
+  { id: 'tanu', name: 'Tanu', kind: 'tanuki', instrument: 'Kane', blurb: 'Strikes a bright bell on the chorus. Kan!', world: 'pop', part: 'kane', color: '#b8845a' },
+  { id: 'piyo', name: 'Piyo', kind: 'chick', instrument: 'Koto', blurb: 'Plucks a small koto with busy little wings.', world: 'pop', part: 'koto', color: '#f0c84a' },
+  { id: 'hamu', name: 'Hamu', kind: 'hamster', instrument: 'Mokkin xylophone', blurb: 'Stuffs the beat into both cheeks, then plays.', world: 'pop', part: 'mokkin', color: '#f0b27a' },
+  { id: 'aza', name: 'Aza', kind: 'seal', instrument: 'Suzu bells', blurb: 'Claps along and rings bells by the shore.', world: 'pop', part: 'suzu', color: '#7eb6d9' },
+  { id: 'kame', name: 'Kame', kind: 'turtle', instrument: 'Kane', blurb: 'Takes it slow, then rings the bell right on time.', world: 'pop', part: 'kane', color: '#6eae78' },
+  { id: 'kujira', name: 'Kujira', kind: 'whale', instrument: 'Shakuhachi', blurb: 'Blows a low bamboo flute like a faraway song.', world: 'pop', part: 'shakuhachi', color: '#4f8fb8' },
+  { id: 'fuku', name: 'Fuku', kind: 'owl', instrument: 'Koto', blurb: 'Plays a night koto when the pop stars come out.', world: 'pop', part: 'koto', color: '#8d7ab8' },
+  { id: 'chiku', name: 'Chiku', kind: 'hedgehog', instrument: 'Mokkin xylophone', blurb: 'Taps a bright xylophone beat with tiny paws.', world: 'pop', part: 'mokkin', color: '#c47a6a' },
 ]
 
+export const POP_BUDDIES = BUDDIES.filter((buddy) => buddy.world === 'pop')
+/** Songs with 2 or 3 stars on medium or hard needed for each pop buddy, in order. */
+export const popBuddyNeed = (buddy: Buddy) => 1 + POP_BUDDIES.findIndex((item) => item.id === buddy.id) * 2
+
 export const buddyHome = (buddy: Buddy) => (buddy.world === 'pop' ? 'Pop songs' : worldById(buddy.world).name)
-export const buddyColor = (buddy: Buddy) => (buddy.world === 'pop' ? '#f7819f' : worldById(buddy.world).color)
+export const buddyColor = (buddy: Buddy) => buddy.color ?? worldById(buddy.world as World['id']).color
 
 export const worldById = (id: World['id']) => WORLDS.find((world) => world.id === id)!
 export const buddyById = (id: BuddyId) => BUDDIES.find((buddy) => buddy.id === id)!

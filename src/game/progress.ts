@@ -1,6 +1,6 @@
-import { BUDDIES, WORLDS, buddyOf, type Buddy, type BuddyId, type World } from '@/data/worlds'
+import { BUDDIES, WORLDS, buddyOf, popBuddyNeed, type Buddy, type BuddyId, type World } from '@/data/worlds'
 import { starsFor, type Tally } from './judge'
-import { ALL_SONGS, monsterOf, POP_SONGS, type Song } from './songs'
+import { ALL_SONGS, monsterOf, POP_SONGS, songsInWorld, type Song } from './songs'
 
 export interface SongBest {
   stars: number
@@ -67,13 +67,38 @@ export function levelProgress(points: number) {
   return { level, percent: ((points - start) / (end - start)) * 100, toNext: end - points }
 }
 
-export const isWorldUnlocked = (world: World, points: number) => levelFor(points) >= world.unlockLevel
+const WORLD_SONGS = WORLDS.flatMap((world) => songsInWorld(world.id))
 
-/** A buddy joins after 2 or 3 stars on that world's monster song. Poko joins after 2 or 3 stars on any pop song played on medium. */
+/** The world song that must earn 2 or 3 stars before this one opens. */
+export function songBefore(song: Song) {
+  if (song.world === 'pop') return undefined
+  const index = WORLD_SONGS.findIndex((item) => item.id === song.id)
+  return index > 0 ? WORLD_SONGS[index - 1] : undefined
+}
+
+/** A world song opens after 2 or 3 stars on the song before it. A song already played stays open. Pop songs stay open. */
+export function isSongUnlocked(song: Song, best: Progress['best']) {
+  if (song.world === 'pop' || best[song.id]) return true
+  const previous = songBefore(song)
+  return !previous || (best[previous.id]?.stars ?? 0) >= MONSTER_STARS
+}
+
+export const isWorldUnlocked = (world: World, best: Progress['best']) => {
+  const first = songsInWorld(world.id)[0]
+  return Boolean(first && isSongUnlocked(first, best))
+}
+
+/** Pop songs with 2 or 3 stars on medium or hard. Easy does not count, and each song counts once. */
+export function popSongsCleared(best: Progress['best']) {
+  return POP_SONGS.filter((song) =>
+    (best[bestKey(song, 'medium')]?.stars ?? 0) >= MONSTER_STARS
+    || (best[bestKey(song, 'hard')]?.stars ?? 0) >= MONSTER_STARS,
+  ).length
+}
+
+/** A buddy joins after 2 or 3 stars on that world's monster song. Pop buddies join one by one as more pop songs are cleared on medium or hard. */
 export function buddyMet(buddy: Buddy, best: Progress['best']) {
-  if (buddy.world === 'pop') {
-    return POP_SONGS.some((song) => (best[bestKey(song, 'medium')]?.stars ?? 0) >= MONSTER_STARS)
-  }
+  if (buddy.world === 'pop') return popSongsCleared(best) >= popBuddyNeed(buddy)
   const monster = monsterOf(buddy.world)
   return Boolean(monster && (best[monster.id]?.stars ?? 0) >= MONSTER_STARS)
 }
@@ -93,25 +118,21 @@ export function finishSong(progress: Progress, song: Song, tally: Tally, misses:
   const monsterLost = Boolean(song.monster && stars < MONSTER_STARS)
   const gained = monsterLost ? 0 : tally.points
   const pointsAfter = progress.points + gained
-  const before = levelFor(progress.points)
-  const after = levelFor(pointsAfter)
   const buddy = song.monster && song.world !== 'pop' ? buddyOf(song.world) : undefined
   const joined = Boolean(buddy && stars >= MONSTER_STARS && !buddyMet(buddy, progress.best))
-  const secret = BUDDIES.find((item) => item.world === 'pop')
-  const secretJoined = Boolean(
-    secret && song.world === 'pop' && difficulty === 'medium' && stars >= MONSTER_STARS && !buddyMet(secret, progress.best),
-  )
+  const best = {
+    ...progress.best,
+    [key]: {
+      stars: Math.max(stars, previous?.stars ?? 0),
+      points: Math.max(monsterLost ? 0 : tally.points, previous?.points ?? 0),
+    },
+  }
+  const secrets = BUDDIES.filter((item) => item.world === 'pop' && buddyMet(item, best) && !buddyMet(item, progress.best))
   return {
     progress: {
       ...progress,
       points: pointsAfter,
-      best: {
-        ...progress.best,
-        [key]: {
-          stars: Math.max(stars, previous?.stars ?? 0),
-          points: Math.max(monsterLost ? 0 : tally.points, previous?.points ?? 0),
-        },
-      },
+      best,
       misses: { ...progress.misses, [key]: misses },
     },
     outcome: {
@@ -122,8 +143,12 @@ export function finishSong(progress: Progress, song: Song, tally: Tally, misses:
       pointsBefore: progress.points,
       pointsAfter,
       monsterLost,
-      newBuddies: [...(joined && buddy ? [buddy] : []), ...(secretJoined && secret ? [secret] : [])],
-      newWorlds: WORLDS.filter((world) => world.unlockLevel > before && world.unlockLevel <= after),
+      newBuddies: [...(joined && buddy ? [buddy] : []), ...secrets],
+      newWorlds: (() => {
+        if (!song.monster || song.world === 'pop' || stars < MONSTER_STARS) return []
+        const next = WORLDS[WORLDS.findIndex((world) => world.id === song.world) + 1]
+        return next && !isWorldUnlocked(next, progress.best) ? [next] : []
+      })(),
     } satisfies SongOutcome,
   }
 }
