@@ -1,4 +1,4 @@
-import { DumbbellIcon, ListMusicIcon, MessageCircleIcon, MessagesSquareIcon, PlayIcon, UsersRoundIcon } from 'lucide-react'
+import { DumbbellIcon, ListMusicIcon, MessageCircleIcon, MessagesSquareIcon, PlayIcon, ShoppingBagIcon, UsersRoundIcon } from 'lucide-react'
 import { Scenery } from '@/components/art/Scenery'
 import { KeyPad } from '@/components/KeyPad'
 import { Band, MuteButton, Particles } from '@/components/shared'
@@ -19,10 +19,11 @@ interface TitleProps {
   onTracker: () => void
   onPianoBuddy: () => void
   onChat: () => void
+  onShop: () => void
   onMute: (muted: boolean) => void
 }
 
-export function Title({ progress, onStart, onBuddies, onPop, onTraining, onTracker, onPianoBuddy, onChat, onMute }: TitleProps) {
+export function Title({ progress, onStart, onBuddies, onPop, onTraining, onTracker, onPianoBuddy, onChat, onShop, onMute }: TitleProps) {
   return (
     <main className="relative flex h-dvh min-h-[34rem] flex-col short:min-h-[19rem] items-center overflow-y-auto">
       <Scenery world="forest" className="absolute inset-0 size-full" />
@@ -53,11 +54,12 @@ export function Title({ progress, onStart, onBuddies, onPop, onTraining, onTrack
           <Button size="lg" variant="secondary" className="max-sm:h-11 max-sm:px-4 max-sm:text-base short:h-10 short:px-3 short:text-sm" onClick={onBuddies}><UsersRoundIcon /> Buddies</Button>
           <Button size="lg" variant="secondary" className="max-sm:h-11 max-sm:px-4 max-sm:text-base short:h-10 short:px-3 short:text-sm" onClick={onPianoBuddy}><MessageCircleIcon /> Piano buddy</Button>
           <Button size="lg" variant="secondary" className="max-sm:h-11 max-sm:px-4 max-sm:text-base short:h-10 short:px-3 short:text-sm" onClick={onChat}><MessagesSquareIcon /> Game chat</Button>
+          <Button size="lg" variant="secondary" className="max-sm:h-11 max-sm:px-4 max-sm:text-base short:h-10 short:px-3 short:text-sm" onClick={onShop}><ShoppingBagIcon /> Shop</Button>
         </div>
       </div>
 
       <div className="relative mt-auto w-full max-w-3xl px-3">
-        <Band buddies={bandFor(progress)} className="-mb-2 h-[clamp(5.5rem,19vh,10rem)] short:hidden" />
+        <Band buddies={bandFor(progress)} gear={progress.gear} className="-mb-2 h-[clamp(5.5rem,19vh,10rem)] short:hidden" />
         <div className="h-3 rounded-t-xl border-[3px] border-b-0 border-ink bg-primary" />
         <KeyPad onPress={play} className="h-[clamp(6rem,20vh,11rem)] short:h-[26dvh] pb-3" />
       </div>

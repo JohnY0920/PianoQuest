@@ -5,6 +5,7 @@ import { BuddyArt } from '@/components/art/Characters'
 import { LevelBar } from '@/components/shared'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
+import { buddyExtras, instrumentName, shopById, type ShopId } from '@/data/shop'
 import { BUDDIES, buddyColor, buddyHome, popBuddyNeed, type Buddy, type BuddyId } from '@/data/worlds'
 import { audio } from '@/game/audio'
 import { BAND_LIMIT, bandFor, buddyMet, type Progress } from '@/game/progress'
@@ -14,10 +15,11 @@ interface BuddiesProps {
   /** Name of the screen the back button returns to. */
   backTo: string
   onToggle: (id: BuddyId, inBand: boolean) => void
+  onEquip: (id: BuddyId, gear: ShopId | null) => void
   onBack: () => void
 }
 
-export function Buddies({ progress, backTo, onToggle, onBack }: BuddiesProps) {
+export function Buddies({ progress, backTo, onToggle, onEquip, onBack }: BuddiesProps) {
   const met = BUDDIES.filter((buddy) => buddyMet(buddy, progress.best))
   const band = bandFor(progress)
   const inventory = met.filter((buddy) => progress.resting.includes(buddy.id))
@@ -39,7 +41,7 @@ export function Buddies({ progress, backTo, onToggle, onBack }: BuddiesProps) {
             {band.length > 0 ? (
               <Cards>
                 {band.map((buddy) => (
-                  <BuddyCard key={buddy.id} buddy={buddy} inBand bandFull={false} onToggle={onToggle} />
+                  <BuddyCard key={buddy.id} buddy={buddy} progress={progress} inBand bandFull={false} onToggle={onToggle} onEquip={onEquip} />
                 ))}
               </Cards>
             ) : (
@@ -56,7 +58,7 @@ export function Buddies({ progress, backTo, onToggle, onBack }: BuddiesProps) {
           <p>These buddies are waiting. Turn one on when there is room in the band.</p>
           <Cards>
             {inventory.map((buddy) => (
-              <BuddyCard key={buddy.id} buddy={buddy} inBand={false} bandFull={bandFull} onToggle={onToggle} />
+              <BuddyCard key={buddy.id} buddy={buddy} progress={progress} inBand={false} bandFull={bandFull} onToggle={onToggle} onEquip={onEquip} />
             ))}
           </Cards>
         </Group>
@@ -93,28 +95,47 @@ function Cards({ children }: { children: ReactNode }) {
   return <ul className="mt-3 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{children}</ul>
 }
 
-function Portrait({ buddy, className, artClassName }: { buddy: Buddy; className?: string; artClassName?: string }) {
+function Portrait({ buddy, gear, className, artClassName }: { buddy: Buddy; gear?: ShopId; className?: string; artClassName?: string }) {
   return (
     <div className={cn('grid place-items-center rounded-2xl py-3', className)} style={{ backgroundColor: `${buddyColor(buddy)}55` }}>
-      <BuddyArt id={buddy.id} className={cn('size-40', artClassName)} />
+      <BuddyArt id={buddy.id} gear={gear} className={cn('size-40', artClassName)} />
     </div>
   )
 }
 
-function BuddyCard({ buddy, inBand, bandFull, onToggle }: { buddy: Buddy; inBand: boolean; bandFull: boolean; onToggle: BuddiesProps['onToggle'] }) {
+function BuddyCard({ buddy, progress, inBand, bandFull, onToggle, onEquip }: {
+  buddy: Buddy
+  progress: Progress
+  inBand: boolean
+  bandFull: boolean
+  onToggle: BuddiesProps['onToggle']
+  onEquip: BuddiesProps['onEquip']
+}) {
   const switchId = `band-${buddy.id}`
   const blocked = !inBand && bandFull
+  const gear = progress.gear[buddy.id]
   return (
     <li className="sticker flex flex-col rounded-3xl bg-paper p-4">
-      <Portrait buddy={buddy} className="band" artClassName={cn(!inBand && '[animation:none]')} />
+      <Portrait buddy={buddy} gear={gear} className="band" artClassName={cn(!inBand && '[animation:none]')} />
       <h3 className="mt-3 font-heading text-xl">{buddy.name} the {buddy.kind}</h3>
-      <p className="text-muted-foreground">{buddy.instrument}. {buddy.blurb}</p>
+      <p className="text-muted-foreground">{instrumentName(buddy, gear)}. {buddy.blurb}</p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <Button variant={gear ? 'secondary' : 'default'} onClick={() => onEquip(buddy.id, null)}>{buddy.instrument}</Button>
+        {buddyExtras(buddy).map((id) => {
+          const owned = progress.owned.includes(id)
+          return (
+            <Button key={id} variant={gear === id ? 'default' : 'secondary'} disabled={!owned} onClick={() => onEquip(buddy.id, id)}>
+              {owned ? shopById(id).name : `${shopById(id).name} · shop`}
+            </Button>
+          )
+        })}
+      </div>
       <div className="mt-auto flex items-center justify-between gap-3 pt-4">
         <label htmlFor={switchId} className={cn('flex items-center gap-2.5', blocked ? 'cursor-not-allowed opacity-70' : 'cursor-pointer')}>
           <Switch id={switchId} checked={inBand} disabled={blocked} onCheckedChange={(checked) => onToggle(buddy.id, checked)} />
           {inBand ? 'In the band' : blocked ? 'Band is full' : 'Waiting'}
         </label>
-        <Button variant="secondary" onClick={() => audio.solo(buddy.id)} aria-label={`Hear ${buddy.name} play`}><MusicIcon /> Hear</Button>
+        <Button variant="secondary" onClick={() => audio.solo(buddy.id, gear ?? buddy.part)} aria-label={`Hear ${buddy.name} play`}><MusicIcon /> Hear</Button>
       </div>
     </li>
   )

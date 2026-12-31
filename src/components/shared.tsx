@@ -4,6 +4,7 @@ import { memo, useState, type CSSProperties } from 'react'
 import { BuddyArt, Pia } from '@/components/art/Characters'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
+import type { Gear } from '@/data/shop'
 import type { Buddy, WorldId } from '@/data/worlds'
 import { levelProgress } from '@/game/progress'
 import { formatPoints } from '@/lib/utils'
@@ -42,7 +43,7 @@ export function MuteButton({ muted, onChange }: { muted: boolean; onChange: (mut
 }
 
 /** The band, bouncing on the beat, with Pia the cat out front unless `pia` is off. */
-export const Band = memo(function Band({ buddies, pia = true, beatSeconds, paused = false, className }: { buddies: Buddy[]; pia?: boolean; beatSeconds?: number; paused?: boolean; className?: string }) {
+export const Band = memo(function Band({ buddies, gear = {}, pia = true, beatSeconds, paused = false, className }: { buddies: Buddy[]; gear?: Gear; pia?: boolean; beatSeconds?: number; paused?: boolean; className?: string }) {
   return (
     <div
       className={cn('band flex items-end justify-center overflow-x-auto', className)}
@@ -50,7 +51,7 @@ export const Band = memo(function Band({ buddies, pia = true, beatSeconds, pause
       style={beatSeconds ? ({ '--beat': `${beatSeconds}s` } as CSSProperties) : undefined}
     >
       {pia && <Pia className="h-full min-w-0" />}
-      {buddies.map((buddy) => <BuddyArt key={buddy.id} id={buddy.id} className="h-full w-auto shrink-0" />)}
+      {buddies.map((buddy) => <BuddyArt key={buddy.id} id={buddy.id} gear={gear[buddy.id]} className="h-full w-auto shrink-0" />)}
     </div>
   )
 })

@@ -1,3 +1,4 @@
+import type { Gear } from '@/data/shop'
 import type { BuddyId } from '@/data/worlds'
 import { arrange, type BandEvent } from './arrange'
 import { audio } from './audio'
@@ -38,11 +39,11 @@ export class SongPlayer {
   private nextClap = 0
   private stopped = false
 
-  constructor(song: Song, band: readonly BuddyId[]) {
+  constructor(song: Song, band: readonly BuddyId[], gear: Gear = {}) {
     this.ctx = audio.start()
     this.bus = audio.createBus()
     this.timing = timingFor(song)
-    this.events = arrange(song, band)
+    this.events = arrange(song, band, gear)
     this.clock = new SongClock(this.ctx)
     this.timer = window.setInterval(() => this.schedule(), 60)
     this.schedule()

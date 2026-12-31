@@ -1,4 +1,5 @@
-import { BUDDIES, WORLDS, buddyOf, popBuddyNeed, type Buddy, type BuddyId, type World } from '@/data/worlds'
+import { canUse, isShopId, SHOP, type Gear, type ShopId } from '@/data/shop'
+import { BUDDIES, WORLDS, buddyById, buddyOf, popBuddyNeed, type Buddy, type BuddyId, type World } from '@/data/worlds'
 import { starsFor, type Tally } from './judge'
 import { ALL_SONGS, monsterOf, POP_SONGS, songsInWorld, type Song } from './songs'
 
@@ -20,6 +21,10 @@ export interface Progress {
   /** Local calendar day, YYYY-MM-DD, for the Piano buddy uses. */
   buddyDay: string
   buddyUses: number
+  /** Shop instruments the player has bought. */
+  owned: ShopId[]
+  /** Shop instrument each buddy is holding. Missing means the free starting instrument. */
+  gear: Gear
 }
 
 export interface SongOutcome {
@@ -46,7 +51,23 @@ export const MONSTER_STARS = 2
 /** Only this many buddies can play in the band. The rest wait in the inventory. */
 export const BAND_LIMIT = 5
 
-export const emptyProgress = (): Progress => ({ name: '', points: 0, best: {}, misses: {}, resting: [], muted: false, buddyDay: '', buddyUses: 0 })
+export const emptyProgress = (): Progress => ({ name: '', points: 0, best: {}, misses: {}, resting: [], muted: false, buddyDay: '', buddyUses: 0, owned: [], gear: {} })
+
+export function buyInstrument(progress: Progress, id: ShopId): Progress | null {
+  const item = SHOP.find((shop) => shop.id === id)
+  if (!item || progress.owned.includes(id) || progress.points < item.price) return null
+  return { ...progress, points: progress.points - item.price, owned: [...progress.owned, id] }
+}
+
+/** Puts a bought shop instrument on a buddy, or returns them to the free starting instrument. */
+export function equipInstrument(progress: Progress, buddyId: BuddyId, gear: ShopId | null): Progress {
+  const buddy = buddyById(buddyId)
+  if (gear && (!progress.owned.includes(gear) || !canUse(buddy, gear))) return progress
+  const next = { ...progress.gear }
+  if (gear) next[buddyId] = gear
+  else delete next[buddyId]
+  return { ...progress, gear: next }
+}
 
 export function cleanName(value: string) {
   return value.replace(/\s+/g, ' ').trim().slice(0, NAME_LIMIT)
@@ -189,7 +210,7 @@ export function parseProgress(raw: string | null): Progress {
   try {
     const saved: unknown = JSON.parse(raw)
     if (typeof saved !== 'object' || saved === null) return progress
-    const { name, points, best, misses, resting, muted, buddyDay, buddyUses } = saved as Record<string, unknown>
+    const { name, points, best, misses, resting, muted, buddyDay, buddyUses, owned, gear } = saved as Record<string, unknown>
     if (typeof name === 'string') progress.name = cleanName(name)
     if (isCount(points)) progress.points = Math.floor(points)
     if (typeof best === 'object' && best !== null) {
@@ -210,6 +231,15 @@ export function parseProgress(raw: string | null): Progress {
     progress.muted = muted === true
     if (typeof buddyDay === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(buddyDay)) progress.buddyDay = buddyDay
     if (isCount(buddyUses)) progress.buddyUses = Math.min(3, Math.floor(buddyUses))
+    if (Array.isArray(owned)) progress.owned = SHOP.map((item) => item.id).filter((id) => owned.includes(id))
+    if (typeof gear === 'object' && gear !== null) {
+      for (const buddy of BUDDIES) {
+        const chosen = (gear as Record<string, unknown>)[buddy.id]
+        if (typeof chosen === 'string' && isShopId(chosen) && progress.owned.includes(chosen) && canUse(buddy, chosen)) {
+          progress.gear[buddy.id] = chosen
+        }
+      }
+    }
   } catch {
     return progress
   }

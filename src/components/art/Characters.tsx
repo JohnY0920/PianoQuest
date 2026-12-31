@@ -1,4 +1,6 @@
+import { cn } from 'cn'
 import type { ReactNode } from 'react'
+import type { ShopId } from '@/data/shop'
 import type { BuddyId } from '@/data/worlds'
 
 const INK = '#4a2a3d'
@@ -743,7 +745,29 @@ export function Momo({ className }: { className?: string }) {
   )
 }
 
-export function BuddyArt({ id, className }: { id: BuddyId; className?: string }) {
+export function BuddyArt({ id, className, gear }: { id: BuddyId; className?: string; gear?: ShopId }) {
   const Art = BUDDY_ART[id]
-  return <Art className={className} />
+  if (!gear) return <Art className={className} />
+  return (
+    <span className={cn('relative inline-grid', className)}>
+      <Art className="size-full" />
+      <ShopMark gear={gear} />
+    </span>
+  )
+}
+
+function ShopMark({ gear }: { gear: ShopId }) {
+  return (
+    <svg viewBox="0 0 40 40" className="absolute right-0 bottom-0 size-[38%]" aria-hidden="true">
+      <circle cx="20" cy="20" r="18" fill="#fff8ec" stroke="#4a2a3d" strokeWidth="3" />
+      {gear === 'piano' && <><rect x="8" y="14" width="24" height="14" rx="2" fill="#f7819f" stroke="#4a2a3d" strokeWidth="2" /><path d="M14 14v8M20 14v8M26 14v8" stroke="#4a2a3d" strokeWidth="2" /></>}
+      {gear === 'recorder' && <><rect x="17" y="6" width="6" height="28" rx="3" fill="#f0d2a0" stroke="#4a2a3d" strokeWidth="2" /><circle cx="20" cy="16" r="1.4" fill="#4a2a3d" /><circle cx="20" cy="22" r="1.4" fill="#4a2a3d" /></>}
+      {gear === 'violin' && <><ellipse cx="20" cy="24" rx="8" ry="10" fill="#c9854a" stroke="#4a2a3d" strokeWidth="2" /><path d="M20 14V6" stroke="#4a2a3d" strokeWidth="2" /></>}
+      {gear === 'harp' && <><path d="M12 30V12c8-6 16-2 16 6v12" fill="none" stroke="#4a2a3d" strokeWidth="2" /><path d="M16 14v14M20 13v15M24 14v14" stroke="#f7c548" strokeWidth="1.6" /></>}
+      {gear === 'guitar' && <><ellipse cx="18" cy="24" rx="8" ry="9" fill="#e0a05a" stroke="#4a2a3d" strokeWidth="2" /><path d="M24 18l8-10" stroke="#4a2a3d" strokeWidth="2" /></>}
+      {gear === 'trumpet' && <><path d="M8 22h16l8-6v12l-8-6" fill="#f7c548" stroke="#4a2a3d" strokeWidth="2" /><circle cx="12" cy="22" r="3" fill="#fff8ec" stroke="#4a2a3d" strokeWidth="2" /></>}
+      {gear === 'cello' && <><ellipse cx="20" cy="24" rx="7" ry="11" fill="#a8683f" stroke="#4a2a3d" strokeWidth="2" /><path d="M20 13V5" stroke="#4a2a3d" strokeWidth="2" /></>}
+      {gear === 'accordion' && <><rect x="8" y="12" width="8" height="16" fill="#6d7fe0" stroke="#4a2a3d" strokeWidth="2" /><rect x="24" y="12" width="8" height="16" fill="#6d7fe0" stroke="#4a2a3d" strokeWidth="2" /><path d="M16 14h8M16 20h8M16 26h8" stroke="#4a2a3d" strokeWidth="2" /></>}
+    </svg>
+  )
 }

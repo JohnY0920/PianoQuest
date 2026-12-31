@@ -5,7 +5,7 @@ import { buildChart, chartLevel, KEY_COUNT } from './chart'
 import { emptyTally, Judge, starsFor } from './judge'
 import { buddyReply, pianoAdvice, spendPianoBuddy, usesLeft } from './pianoBuddy'
 import {
-  BAND_LIMIT, bandFor, emptyProgress, finishSong, isSongUnlocked, isWorldUnlocked, levelFor, levelProgress, parseProgress, pointsForLevel,
+  BAND_LIMIT, bandFor, buyInstrument, emptyProgress, equipInstrument, finishSong, isSongUnlocked, isWorldUnlocked, levelFor, levelProgress, parseProgress, pointsForLevel,
 } from './progress'
 import { ALL_SONGS, monsterOf, parseMelody, POP_SONGS, SONGS, songsInWorld } from './songs'
 import { songById } from './songs'
@@ -266,6 +266,17 @@ describe('saved progress', () => {
     const { progress } = finishSong({ ...emptyProgress(), name: 'Mina' }, songById('fuji')!, perfectRun(55))
     const saved = { ...progress, resting: ['kon' as const], muted: true }
     expect(parseProgress(JSON.stringify(saved))).toEqual(saved)
+  })
+
+  it('sells shop instruments and lets a buddy switch to one they can learn', () => {
+    const poor = buyInstrument({ ...emptyProgress(), points: 1000 }, 'piano')
+    expect(poor).toBeNull()
+    const bought = buyInstrument({ ...emptyProgress(), points: 45000 }, 'piano')!
+    expect(bought.points).toBe(0)
+    expect(bought.owned).toEqual(['piano'])
+    expect(equipInstrument(bought, 'kon', 'piano').gear.kon).toBe('piano')
+    expect(equipInstrument(bought, 'tako', 'piano').gear.tako).toBeUndefined()
+    expect(new Set(arrange(SONGS[0], ['kon'], { kon: 'piano' }).map((event) => event.instrument)).has('piano')).toBe(true)
   })
 
   it.each([null, '', '{', 'null', '[]', '{"points":"9","best":{"sakura":{"stars":null}},"resting":"kon"}', '{"points":-5}'])(

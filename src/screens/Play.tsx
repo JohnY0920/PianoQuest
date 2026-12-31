@@ -8,6 +8,7 @@ import { KeyPad } from '@/components/KeyPad'
 import { Band, LevelBar, Particles } from '@/components/shared'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import type { Gear } from '@/data/shop'
 import { worldById, type Buddy } from '@/data/worlds'
 import { audio } from '@/game/audio'
 import { buildChart, KEY_COUNT, LANES, type Difficulty, type Lane } from '@/game/chart'
@@ -47,6 +48,7 @@ interface PlayProps {
   song: Song
   difficulty: Difficulty
   band: Buddy[]
+  gear: Gear
   /** Points the player had before this song. */
   startPoints: number
   /** Shown before the first note, for new players and new keys. */
@@ -57,7 +59,7 @@ interface PlayProps {
   onHome: () => void
 }
 
-export function Play({ song, difficulty, band: initialBand, startPoints, hint, onFinish, onRestart, onLeave, onHome }: PlayProps) {
+export function Play({ song, difficulty, band: initialBand, gear, startPoints, hint, onFinish, onRestart, onLeave, onHome }: PlayProps) {
   const keys = KEY_COUNT
   const lanes = LANES
   const [band] = useState(initialBand)
@@ -90,7 +92,7 @@ export function Play({ song, difficulty, band: initialBand, startPoints, hint, o
   }, [setPops])
 
   useEffect(() => {
-    const player = new SongPlayer(song, band.map((buddy) => buddy.id))
+    const player = new SongPlayer(song, band.map((buddy) => buddy.id), gear)
     const judge = new Judge(notes)
     game.current = { player, judge }
     let frame = 0
@@ -120,7 +122,7 @@ export function Play({ song, difficulty, band: initialBand, startPoints, hint, o
       player.stop()
       game.current = null
     }
-  }, [song, notes, sections, timing, fallSeconds, band, show])
+  }, [song, notes, sections, timing, fallSeconds, band, gear, show])
 
   const setPause = useCallback((value: boolean) => {
     pausedRef.current = value
@@ -195,10 +197,10 @@ export function Play({ song, difficulty, band: initialBand, startPoints, hint, o
         </div>
       )}
 
-      <Band buddies={band} beatSeconds={beatSeconds} paused={paused} className="relative z-10 -mb-1.5 h-[clamp(4.25rem,12vh,8rem)] w-full max-w-3xl shrink-0 pt-2 lg:hidden short:hidden" />
+      <Band buddies={band} gear={gear} beatSeconds={beatSeconds} paused={paused} className="relative z-10 -mb-1.5 h-[clamp(4.25rem,12vh,8rem)] w-full max-w-3xl shrink-0 pt-2 lg:hidden short:hidden" />
 
       <div className="flex min-h-0 w-full flex-1 items-end justify-center">
-        <Band buddies={leftBand} beatSeconds={beatSeconds} paused={paused} className="hidden h-[min(11vw,24vh)] min-w-0 flex-1 pb-4 lg:flex short:hidden" />
+        <Band buddies={leftBand} gear={gear} beatSeconds={beatSeconds} paused={paused} className="hidden h-[min(11vw,24vh)] min-w-0 flex-1 pb-4 lg:flex short:hidden" />
 
         <div className="relative flex h-full w-full max-w-md flex-col px-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-0 short:max-w-xl short:pt-1.5">
           <div className="relative min-h-0 flex-1 rounded-t-2xl border-[3px] border-b-0 border-ink bg-[#3a2140]/90 lg:rounded-t-none lg:border-t-0">
@@ -253,7 +255,7 @@ export function Play({ song, difficulty, band: initialBand, startPoints, hint, o
           <KeyPad keys={keys} onPress={press} onRelease={release} disabled={paused} className="h-[clamp(7rem,20vh,10.5rem)] shrink-0 short:h-[clamp(5rem,28dvh,7rem)]" />
         </div>
 
-        <Band buddies={rightBand} pia={false} beatSeconds={beatSeconds} paused={paused} className="hidden h-[min(11vw,24vh)] min-w-0 flex-1 pb-4 lg:flex short:hidden" />
+        <Band buddies={rightBand} gear={gear} pia={false} beatSeconds={beatSeconds} paused={paused} className="hidden h-[min(11vw,24vh)] min-w-0 flex-1 pb-4 lg:flex short:hidden" />
       </div>
 
       <Dialog open={paused} onOpenChange={(open) => !open && setPause(false)}>

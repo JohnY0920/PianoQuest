@@ -1,3 +1,4 @@
+import type { PlayPart } from '@/data/shop'
 import { buddyById, type BuddyId } from '@/data/worlds'
 import type { BandEvent } from './arrange'
 
@@ -121,14 +122,23 @@ export class AudioEngine {
       case 'kane':
         this.tone('sine', hz(midi), at, 0.7, 0.2 * level, out)
         return this.tone('sine', hz(midi) * 2.7, at, 0.4, 0.08 * level, out)
+      case 'piano': return this.pianoNote(midi, at, seconds, 0.28 * level, out)
+      case 'recorder': return this.flute(midi, at, seconds, 0.14 * level, out)
+      case 'violin': return this.swell(midi, at, seconds, 0.12 * level, out)
+      case 'harp': return this.pluck(midi, at, 'long', 0.4 * level, out)
+      case 'guitar': return this.pluck(midi, at, 'bright', 0.48 * level, out)
+      case 'trumpet': return this.tone('square', hz(midi), at, Math.max(0.16, seconds), 0.08 * level, out)
+      case 'cello': return this.tone('triangle', hz(midi), at, Math.max(0.3, seconds), 0.22 * level, out)
+      case 'accordion':
+        this.tone('sawtooth', hz(midi), at, Math.max(0.2, seconds), 0.07 * level, out)
+        return this.tone('sawtooth', hz(midi) * 1.005, at, Math.max(0.2, seconds), 0.05 * level, out)
     }
   }
 
   /** A short solo for the buddies screen. */
-  solo(buddy: BuddyId) {
+  solo(buddy: BuddyId, part: PlayPart = buddyById(buddy).part) {
     const at = this.start().currentTime + 0.02
     const phrase = [69, 72, 76, 74, 72, 69]
-    const part = buddyById(buddy).part
     if (part === 'taiko' || part === 'kane') {
       const hit = part === 'taiko' ? 'don' : part
       for (const beat of [0, 1, 1.5, 2, 2.5, 3]) {
@@ -138,9 +148,26 @@ export class AudioEngine {
     }
     const instrument = part
     phrase.forEach((midi, step) => {
-      const pitch = midi + (part === 'flute' || part === 'mokkin' ? 12 : part === 'shamisen' ? -12 : 0)
+      const pitch = midi + (part === 'flute' || part === 'mokkin' || part === 'recorder' ? 12 : part === 'shamisen' || part === 'cello' ? -12 : 0)
       this.play({ beat: step, beats: 1, instrument, midi: pitch, level: 1.3 }, at + step * 0.19, 0.18, this.master)
     })
+  }
+
+  hearShop(part: PlayPart) {
+    const at = this.start().currentTime + 0.02
+    ;[72, 76, 79, 76].forEach((midi, step) => {
+      this.play({ beat: step, beats: 1, instrument: part as BandEvent['instrument'], midi, level: 1.2 }, at + step * 0.2, 0.18, this.master)
+    })
+  }
+
+  private pianoNote(midi: number, at: number, seconds: number, level: number, out: AudioNode) {
+    const length = Math.max(0.2, seconds)
+    const osc = this.ctx!.createOscillator()
+    osc.setPeriodicWave(this.pianoWave)
+    osc.frequency.value = hz(midi)
+    osc.connect(this.envelope(at, 0.004, level, length)).connect(out)
+    osc.start(at)
+    osc.stop(at + length)
   }
 
   fanfare(big: boolean) {
