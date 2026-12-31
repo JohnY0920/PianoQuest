@@ -1,6 +1,6 @@
 import { cn } from 'cn'
 import { HomeIcon, LockIcon, PlayIcon, UsersRoundIcon } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { BuddyArt } from '@/components/art/Characters'
 import { Scenery } from '@/components/art/Scenery'
 import { LevelBar, MuteButton, Stars } from '@/components/shared'
@@ -45,13 +45,25 @@ export function WorldMap({ progress, world: selected, saveFailed, onWorld, onPla
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
         <Roller />
         <div className="flex min-h-0 flex-1 flex-col border-ink max-lg:border-x-[3px] lg:my-3 lg:flex-row lg:overflow-x-auto lg:border-y-[3px]">
-          {WORLDS.map((world) => (
-            <WorldPanel key={world.id} world={world} progress={progress} open={world.id === selected} onOpen={() => onWorld(world.id)} onPlay={onPlay} />
+          {WORLDS.map((world, index) => (
+            <Fragment key={world.id}>
+              {index % 10 === 0 && <PlanetBanner planet={index / 10 + 1} />}
+              <WorldPanel world={world} progress={progress} open={world.id === selected} onOpen={() => onWorld(world.id)} onPlay={onPlay} />
+            </Fragment>
           ))}
         </div>
         <Roller />
       </div>
     </main>
+  )
+}
+
+/** A label at the start of each group of 10 worlds. */
+function PlanetBanner({ planet }: { planet: number }) {
+  return (
+    <h2 className="flex shrink-0 items-center justify-center border-ink bg-gold px-3 py-2 font-heading text-xl max-lg:border-b-[3px] lg:w-14 lg:border-r-[3px] lg:px-0 lg:text-lg lg:[writing-mode:vertical-rl]">
+      Planet {planet}
+    </h2>
   )
 }
 
@@ -68,11 +80,24 @@ function WorldPanel({ world, progress, open, onOpen, onPlay }: { world: World; p
   const [nudged, setNudged] = useState(false)
   const panel = useRef<HTMLElement>(null)
   const unlocked = isWorldUnlocked(world, progress.best)
+  const firstOfPlanet = WORLDS.findIndex((candidate) => candidate.id === world.id) % 10 === 0
   useEffect(() => {
     if (open && unlocked) {
-      panel.current?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' })
+      const banner = firstOfPlanet ? panel.current?.previousElementSibling : null
+      const scroller = panel.current?.parentElement
+      if (banner instanceof HTMLElement && scroller && scroller.scrollWidth > scroller.clientWidth) {
+        const left = scroller.scrollLeft + banner.getBoundingClientRect().left - scroller.getBoundingClientRect().left
+        scroller.scrollTo({ left, behavior: 'smooth' })
+      } else {
+        if (banner instanceof HTMLElement) {
+          const headerHeight = document.querySelector('header')?.getBoundingClientRect().height ?? 0
+          window.scrollTo({ top: window.scrollY + banner.getBoundingClientRect().top - headerHeight - 16, behavior: 'smooth' })
+        } else {
+          panel.current?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' })
+        }
+      }
     }
-  }, [open, unlocked])
+  }, [open, unlocked, firstOfPlanet])
   const gate = songBefore(songsInWorld(world.id)[0])
   const buddy = BUDDIES.find((candidate) => candidate.world === world.id)!
   const buddyJoined = buddyMet(buddy, progress.best)
