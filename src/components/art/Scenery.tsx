@@ -415,27 +415,198 @@ function StarFestival() {
   )
 }
 
-function Note({ x, y, color }: { x: number; y: number; color: string }) {
+function EighthPair({ x, y, color, scale = 1 }: { x: number; y: number; color: string; scale?: number }) {
   return (
-    <g transform={`translate(${x} ${y})`}>
-      <ellipse rx="16" ry="12" fill={color} />
-      <path d="M14 -4v-46" stroke="#4a2a3d" strokeWidth="5" />
-      <path d="M14 -50q22 6 18 22" fill={color} />
+    <g transform={`translate(${x} ${y}) scale(${scale})`} fill={color} stroke="#4a2a3d" strokeWidth="5" strokeLinecap="round">
+      <ellipse cx="0" cy="0" rx="16" ry="12" />
+      <ellipse cx="52" cy="-8" rx="16" ry="12" />
+      <path d="M14 -4v-58M66 -12v-58" fill="none" />
+      <path d="M14 -62h52v14H14z" stroke="none" />
     </g>
   )
 }
 
-function KeyGarden({ color, label }: { color: string; label: string }) {
+function Bell({ x, y, color }: { x: number; y: number; color: string }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path d="M0 -46v16" stroke="#4a2a3d" strokeWidth="6" />
+      <path d="M-28 8q0-46 28-46t28 46q8 10-8 16h-40q-16-6-8-16z" fill={color} stroke="#4a2a3d" strokeWidth="5" />
+      <circle cy="28" r="7" fill="#f7c548" stroke="#4a2a3d" strokeWidth="4" />
+    </g>
+  )
+}
+
+function Drum({ x, y, color }: { x: number; y: number; color: string }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <ellipse cy="18" rx="54" ry="18" fill="#c9854a" stroke="#4a2a3d" strokeWidth="5" />
+      <path d="M-54 18v-36q0-22 54-22t54 22v36" fill={color} stroke="#4a2a3d" strokeWidth="5" />
+      <ellipse cy="-18" rx="54" ry="18" fill="#fff8ec" stroke="#4a2a3d" strokeWidth="5" />
+    </g>
+  )
+}
+
+function Flute({ x, y, rotate = -18 }: { x: number; y: number; rotate?: number }) {
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${rotate})`}>
+      <rect x="-70" y="-8" width="140" height="16" rx="8" fill="#f0d2a0" stroke="#4a2a3d" strokeWidth="5" />
+      <circle cx="-28" cy="0" r="3.5" fill="#4a2a3d" />
+      <circle cx="-8" cy="0" r="3.5" fill="#4a2a3d" />
+      <circle cx="12" cy="0" r="3.5" fill="#4a2a3d" />
+      <circle cx="32" cy="0" r="3.5" fill="#4a2a3d" />
+    </g>
+  )
+}
+
+function Piano({ x, y }: { x: number; y: number }) {
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path d="M-90 20h180v28h-180z" fill="#4a2a3d" />
+      <path d="M-100 -10h200v36h-200z" fill="#fff8ec" stroke="#4a2a3d" strokeWidth="5" />
+      <path d="M-70 -10v22M-40 -10v22M-10 -10v22M20 -10v22M50 -10v22M80 -10v22" stroke="#4a2a3d" strokeWidth="4" />
+      <path d="M-78 -10h14v14h-14zM-18 -10h14v14h-14zM42 -10h14v14h-14z" fill="#4a2a3d" />
+    </g>
+  )
+}
+
+function NoteGarden() {
   return (
     <>
-      <circle cx="620" cy="180" r="70" fill="#fff6c8" />
-      <path d="M0 520q180-60 380-10t420-16v320H0z" fill={color} opacity="0.55" />
-      <path d="M0 640q200-30 400-8t400-10v190H0z" fill={color} />
-      <Note x={180} y={560} color="#fff8ec" />
-      <Note x={400} y={520} color="#ffe08a" />
-      <Note x={620} y={570} color="#fff8ec" />
-      <text x="400" y="430" textAnchor="middle" fontSize="120" fontWeight="700" fill="#4a2a3d" opacity="0.35">{label}</text>
-      <path d="M0 760h800v40H0z" fill="#fff8ec" opacity="0.35" />
+      <circle cx="620" cy="170" r="64" fill="#fff6c8" />
+      <path d="M0 540q180-70 360-16t440-20v300H0z" fill="#ffd0dc" />
+      <path d="M0 660q200-30 400-8t400-10v160H0z" fill="#f7819f" />
+      <EighthPair x={150} y={560} color="#fff8ec" />
+      <EighthPair x={560} y={540} color="#ffe08a" scale={1.15} />
+      <Flute x={400} y={500} />
+      <circle cx="250" cy="700" r="16" fill="#fff" />
+      <circle cx="520" cy="720" r="14" fill="#ffe08a" />
+    </>
+  )
+}
+
+function BellLane() {
+  return (
+    <>
+      <circle cx="160" cy="160" r="54" fill="#fff6c8" />
+      <path d="M0 560h800v240H0z" fill="#8ed4de" />
+      <path d="M250 800L340 500h120l90 300z" fill="#fff8ec" />
+      <Bell x={180} y={470} color="#3fb4c4" />
+      <Bell x={400} y={430} color="#f7c548" />
+      <Bell x={620} y={470} color="#3fb4c4" />
+      <EighthPair x={300} y={640} color="#fff8ec" scale={0.9} />
+    </>
+  )
+}
+
+function DrumHall() {
+  return (
+    <>
+      <path d="M0 0h800v800H0z" fill="#ffe7a8" opacity="0.35" />
+      <path d="M80 300h640v360H80z" fill="#f6d48a" />
+      <path d="M80 300h640v40H80z" fill="#e0a84a" />
+      <Drum x={250} y={560} color="#f5b52e" />
+      <Drum x={520} y={580} color="#e8a020" />
+      <EighthPair x={360} y={470} color="#fff8ec" />
+    </>
+  )
+}
+
+function FluteHill() {
+  return (
+    <>
+      <circle cx="640" cy="160" r="56" fill="#fff6c8" />
+      <path d="M0 520q180-90 360-20t440-30v330H0z" fill="#b7dd8a" />
+      <path d="M0 660q200-40 400-10t400-16v170H0z" fill="#8dbb4b" />
+      <Flute x={280} y={500} rotate={-24} />
+      <Flute x={520} y={540} rotate={16} />
+      <EighthPair x={160} y={600} color="#fff8ec" />
+      <EighthPair x={600} y={620} color="#ffe08a" scale={0.85} />
+    </>
+  )
+}
+
+function NoteBridge() {
+  return (
+    <>
+      <circle cx="400" cy="170" r="60" fill="#fff6c8" />
+      <path d="M0 620q200-30 400-8t400-12v200H0z" fill="#8ed4de" />
+      <path d="M80 560q320-160 640 0" fill="none" stroke="#e38ab0" strokeWidth="28" />
+      <path d="M120 620v80M680 620v80" stroke="#c46a90" strokeWidth="18" />
+      <EighthPair x={250} y={500} color="#fff8ec" />
+      <EighthPair x={500} y={490} color="#ffe08a" />
+      <Bell x={400} y={430} color="#3fb4c4" />
+    </>
+  )
+}
+
+function NoteStage() {
+  return (
+    <>
+      <circle cx="640" cy="150" r="50" fill="#fff6c8" />
+      <path d="M0 640h800v160H0z" fill="#d4b44a" />
+      <path d="M90 640V470h620v170z" fill="#f6d48a" />
+      <path d="M60 470h680v28H60z" fill="#e0a84a" />
+      <Drum x={280} y={560} color="#f5b52e" />
+      <Flute x={520} y={540} />
+      <EighthPair x={390} y={500} color="#fff8ec" scale={0.9} />
+    </>
+  )
+}
+
+function NoteTower() {
+  return (
+    <>
+      <circle cx="180" cy="160" r="54" fill="#fff6c8" />
+      <path d="M0 680h800v120H0z" fill="#f0a06a" />
+      <path d="M300 680V340h200v340z" fill="#ffe0c8" stroke="#4a2a3d" strokeWidth="6" />
+      <path d="M280 340h240l-30-50H310z" fill="#f0a06a" stroke="#4a2a3d" strokeWidth="6" />
+      <rect x="360" y="400" width="80" height="70" rx="8" fill="#fff8ec" stroke="#4a2a3d" strokeWidth="5" />
+      <EighthPair x={330} y={560} color="#f0a06a" scale={0.8} />
+      <Drum x={180} y={640} color="#f5b52e" />
+      <Flute x={620} y={620} />
+    </>
+  )
+}
+
+function NotePath() {
+  return (
+    <>
+      <circle cx="620" cy="160" r="54" fill="#fff6c8" />
+      <path d="M0 540q200-50 400-10t400-16v290H0z" fill="#b7e0c8" />
+      <path d="M180 800Q300 560 400 520q100 40 220 280z" fill="#fff8ec" />
+      <Bell x={220} y={500} color="#3fb4c4" />
+      <Flute x={560} y={500} rotate={20} />
+      <EighthPair x={360} y={640} color="#6fbf9a" />
+    </>
+  )
+}
+
+function KeySquare() {
+  return (
+    <>
+      <circle cx="400" cy="160" r="58" fill="#fff6c8" />
+      <path d="M0 600h800v200H0z" fill="#e7c8f4" />
+      <path d="M120 600h560v40H120z" fill="#c47ad4" />
+      <Piano x={400} y={560} />
+      <EighthPair x={160} y={520} color="#fff8ec" />
+      <EighthPair x={600} y={510} color="#ffe08a" />
+      <Bell x={250} y={470} color="#3fb4c4" />
+      <Drum x={560} y={500} color="#f5b52e" />
+    </>
+  )
+}
+
+function ConcertStage() {
+  return (
+    <>
+      <path d="M0 0h800v800H0z" fill="#2a3168" opacity="0.15" />
+      <circle cx="400" cy="180" r="70" fill="#fff6c8" />
+      <path d="M0 640h800v160H0z" fill="#6d7fe0" />
+      <path d="M70 640V430h660v210z" fill="#4a569e" />
+      <Piano x={400} y={560} />
+      <EighthPair x={180} y={500} color="#fff8ec" />
+      <EighthPair x={580} y={490} color="#ffe08a" />
+      <path d="M120 430h560" stroke="#f7c548" strokeWidth="10" />
     </>
   )
 }
@@ -594,16 +765,16 @@ const SCENES: Record<WorldId, { sky: [string, string]; Scene: () => ReactNode }>
   snow: { sky: ['#fff4c8', '#f0d878'], Scene: RiceField },
   firework: { sky: ['#e7f3fb', '#c5dff0'], Scene: OnsenVillage },
   star: { sky: ['#1c2758', '#3d4f9a'], Scene: StarFestival },
-  notea: { sky: ['#ffe3ea', '#ffd0dc'], Scene: () => <KeyGarden color="#f7819f" label="A" /> },
-  notes: { sky: ['#d7f6fb', '#b7e7ef'], Scene: () => <KeyGarden color="#3fb4c4" label="S" /> },
-  noted: { sky: ['#fff3cc', '#ffe08a'], Scene: () => <KeyGarden color="#f5b52e" label="D" /> },
-  notef: { sky: ['#e7f6d4', '#cfe9a8'], Scene: () => <KeyGarden color="#8dbb4b" label="F" /> },
-  notas: { sky: ['#ffe0f0', '#d7f6fb'], Scene: () => <KeyGarden color="#e38ab0" label="A S" /> },
-  notdf: { sky: ['#fff3cc', '#e7f6d4'], Scene: () => <KeyGarden color="#d4b44a" label="D F" /> },
-  notad: { sky: ['#ffe3ea', '#fff3cc'], Scene: () => <KeyGarden color="#f0a06a" label="A D" /> },
-  notesf: { sky: ['#d7f6fb', '#e7f6d4'], Scene: () => <KeyGarden color="#6fbf9a" label="S F" /> },
-  fourkeys: { sky: ['#f3e0ff', '#ffe0f0'], Scene: () => <KeyGarden color="#c47ad4" label="A S D F" /> },
-  concert: { sky: ['#e4e8ff', '#c9d0ff'], Scene: () => <KeyGarden color="#6d7fe0" label="♪" /> },
+  notea: { sky: ['#ffe3ea', '#ffd0dc'], Scene: NoteGarden },
+  notes: { sky: ['#d7f6fb', '#b7e7ef'], Scene: BellLane },
+  noted: { sky: ['#fff3cc', '#ffe08a'], Scene: DrumHall },
+  notef: { sky: ['#e7f6d4', '#cfe9a8'], Scene: FluteHill },
+  notas: { sky: ['#ffe0f0', '#d7f6fb'], Scene: NoteBridge },
+  notdf: { sky: ['#fff3cc', '#e7f6d4'], Scene: NoteStage },
+  notad: { sky: ['#ffe3ea', '#fff3cc'], Scene: NoteTower },
+  notesf: { sky: ['#d7f6fb', '#e7f6d4'], Scene: NotePath },
+  fourkeys: { sky: ['#f3e0ff', '#ffe0f0'], Scene: KeySquare },
+  concert: { sky: ['#e4e8ff', '#c9d0ff'], Scene: ConcertStage },
   wall: { sky: ['#ffe7c2', '#f0d2a0'], Scene: GreatWall },
   palace: { sky: ['#ffe0d6', '#f7c1b0'], Scene: Palace },
   li: { sky: ['#d7f1fb', '#8ec9e0'], Scene: LiRiver },
