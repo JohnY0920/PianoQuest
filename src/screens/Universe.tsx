@@ -60,7 +60,7 @@ export function UniverseVideo({ onDone }: { onDone: () => void }) {
       <div className="universe-moon" aria-hidden="true" />
       <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-5xl flex-col items-center px-3 py-4 text-center sm:py-6">
         <p className="font-heading text-base text-[#ffe9a3] sm:text-lg">{phase < 3 ? 'The festival is complete' : 'Next universe'}</p>
-        <h1 className="mt-2 max-w-3xl font-heading text-2xl leading-tight sm:text-4xl">{heading}</h1>
+        <h1 className="mt-2 max-w-3xl px-8 font-heading text-2xl leading-tight sm:px-0 sm:text-4xl">{heading}</h1>
         <div className="mt-4 grid w-full max-w-3xl grid-cols-9 gap-1.5 sm:gap-2">
           {BUDDIES.map((buddy, index) => (
             <div
