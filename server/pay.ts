@@ -40,6 +40,14 @@ function receiptOk(sessionId: string, receipt: string) {
 }
 
 function originOf(request: Request) {
+  const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host')
+  const proto = request.headers.get('x-forwarded-proto')
+  if (host && !host.includes('/') && !host.includes(' ')) {
+    const scheme = proto === 'http' || proto === 'https'
+      ? proto
+      : host.startsWith('127.0.0.1') || host.startsWith('localhost') ? 'http' : 'https'
+    return `${scheme}://${host}`
+  }
   return new URL(request.url).origin
 }
 

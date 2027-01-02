@@ -41,6 +41,28 @@ describe('new player payment', () => {
     expect(response.status).toBe(503)
   })
 
+  it('sends Stripe back to the public site address', async () => {
+    process.env.STRIPE_SECRET_KEY = 'sk_test_local'
+    delete process.env.VERCEL_ENV
+    const calls: string[] = []
+    vi.stubGlobal('fetch', async (_url: string, init?: RequestInit) => {
+      calls.push(String(init?.body ?? ''))
+      return Response.json({ url: 'https://checkout.stripe.com/c/pay/cs_test_123' })
+    })
+    const response = await handlePay(new Request('https://localhost/api/pay/checkout', {
+      method: 'POST',
+      headers: {
+        'sec-fetch-site': 'same-origin',
+        host: 'www.pianoquest.online',
+        'x-forwarded-host': 'www.pianoquest.online',
+        'x-forwarded-proto': 'https',
+      },
+    }))
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual({ url: 'https://checkout.stripe.com/c/pay/cs_test_123' })
+    expect(calls[0]).toContain(encodeURIComponent('https://www.pianoquest.online/?session_id={CHECKOUT_SESSION_ID}'))
+  })
+
   it('refuses a cross-site payment request', async () => {
     delete process.env.STRIPE_SECRET_KEY
     delete process.env.VERCEL_ENV
