@@ -3,7 +3,7 @@ import { WORLDS, type WorldId } from '@/data/worlds'
 import { audio } from '@/game/audio'
 import type { Difficulty } from '@/game/chart'
 import type { Tally } from '@/game/judge'
-import { bandFor, bestKey, buyInstrument, equipInstrument, finishSong, isSongUnlocked, isWorldUnlocked, loadProgress, saveProgress, type Progress, type SongOutcome } from '@/game/progress'
+import { bandFor, bestKey, buyInstrument, equipInstrument, finaleCleared, finishSong, isSongUnlocked, isWorldUnlocked, loadProgress, saveProgress, type Progress, type SongOutcome } from '@/game/progress'
 import { POP_SONGS, songsInWorld, type Song } from '@/game/songs'
 import { hardParts, sliceSong, type HardPart } from '@/game/training'
 import { spendPianoBuddy } from '@/game/pianoBuddy'
@@ -16,6 +16,7 @@ import { Play } from '@/screens/Play'
 import { Results } from '@/screens/Results'
 import { Shop } from '@/screens/Shop'
 import { Title } from '@/screens/Title'
+import { UniverseVideo } from '@/screens/Universe'
 import { WorldMap } from '@/screens/WorldMap'
 
 type Screen =
@@ -24,10 +25,13 @@ type Screen =
   | { name: 'buddies'; from: 'title' | 'map' }
   | { name: 'play'; song: Song; difficulty: Difficulty; attempt: number; practice?: { parts: HardPart[]; index: number; full: Song } }
   | { name: 'results'; song: Song; outcome: SongOutcome; difficulty: Difficulty }
+  | { name: 'universe' }
 
 export default function App() {
   const [progress, setProgress] = useState(loadProgress)
-  const [screen, setScreen] = useState<Screen>({ name: 'title' })
+  const [screen, setScreen] = useState<Screen>(() => (
+    progress.name && finaleCleared(progress.best) && !progress.universeSeen ? { name: 'universe' } : { name: 'title' }
+  ))
   const [saveFailed, setSaveFailed] = useState(false)
   const [picked, setPicked] = useState<Song | null>(null)
   const [world, setWorld] = useState<WorldId>(
@@ -92,6 +96,18 @@ export default function App() {
     const newest = result.outcome.newWorlds.at(-1)
     if (newest) setWorld(newest.id)
     setScreen({ name: 'results', song, outcome: result.outcome, difficulty })
+  }
+
+  const openUniverse = () => setScreen({ name: 'universe' })
+
+  const finishUniverse = () => {
+    update({ ...progress, universeSeen: true })
+    openHome()
+  }
+
+  const leaveResults = (song: Song, next: Screen) => {
+    if (song.id === 'fullmoon' && finaleCleared(progress.best) && !progress.universeSeen) openUniverse()
+    else setScreen(next)
   }
 
   if (!progress.name) return <NameScreen onSave={(name) => update({ ...progress, name })} />
@@ -180,13 +196,18 @@ export default function App() {
       const list = song.world === 'pop' ? POP_SONGS : WORLDS.flatMap((item) => songsInWorld(item.id))
       const candidate = list[list.findIndex((item) => item.id === song.id) + 1]
       const nextSong = candidate && isSongUnlocked(candidate, progress.best) ? candidate : undefined
+      const showUniverse = song.id === 'fullmoon' && finaleCleared(progress.best) && !progress.universeSeen
       return (
         <Results
           song={song} outcome={outcome} nextSong={nextSong}
           onReplay={() => play(song, difficulty)} onPlay={(next) => play(next, difficulty)}
-          onMap={() => setScreen({ name: song.world === 'pop' ? 'pop' : 'map' })} onHome={openHome}
+          onMap={() => leaveResults(song, { name: song.world === 'pop' ? 'pop' : 'map' })}
+          onHome={() => leaveResults(song, { name: 'title' })}
+          onUniverse={showUniverse ? openUniverse : undefined}
         />
       )
     }
+    case 'universe':
+      return <UniverseVideo onDone={finishUniverse} />
   }
 }

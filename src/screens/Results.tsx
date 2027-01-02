@@ -25,9 +25,10 @@ interface ResultsProps {
   onPlay: (song: Song) => void
   onMap: () => void
   onHome: () => void
+  onUniverse?: () => void
 }
 
-export function Results({ song, outcome, nextSong, onReplay, onPlay, onMap, onHome }: ResultsProps) {
+export function Results({ song, outcome, nextSong, onReplay, onPlay, onMap, onHome, onUniverse }: ResultsProps) {
   const { tally, stars, newRecord, pointsBefore, pointsAfter, newBuddies, waitingBuddies, newWorlds } = outcome
   const [shownPoints, setShownPoints] = useState(pointsBefore)
   const leveledUp = levelFor(pointsAfter) > levelFor(pointsBefore)
@@ -103,6 +104,7 @@ export function Results({ song, outcome, nextSong, onReplay, onPlay, onMap, onHo
         ))}
 
         <div className="flex flex-wrap justify-center gap-3">
+          {onUniverse && <Button onClick={onUniverse}>Next universe</Button>}
           {nextSong && <Button onClick={() => onPlay(nextSong)}><PlayIcon className="fill-current" /> Next: {nextSong.title}</Button>}
           <Button variant="secondary" onClick={onReplay}><RotateCcwIcon /> Play again</Button>
           <Button variant="secondary" onClick={onMap}><MapIcon /> Worlds</Button>

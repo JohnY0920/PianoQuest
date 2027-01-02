@@ -162,6 +162,45 @@
 .twinkle { animation: twinkle 3.4s ease-in-out infinite; }
 .stamp { animation: stamp 0.5s cubic-bezier(0.3, 0.9, 0.4, 1) both; }
 
+.universe-stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 12% 18%, #fff8ec 0 1.5px, transparent 2px),
+    radial-gradient(circle at 28% 72%, #ffe9a3 0 1.5px, transparent 2px),
+    radial-gradient(circle at 64% 22%, #fff8ec 0 1px, transparent 2px),
+    radial-gradient(circle at 82% 64%, #ffe9a3 0 1.5px, transparent 2px),
+    radial-gradient(circle at 46% 12%, #fff8ec 0 1px, transparent 2px);
+}
+.universe-moon {
+  position: absolute;
+  top: 5%;
+  right: 6%;
+  width: min(22vw, 140px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffe9a3;
+  box-shadow: 0 0 0 8px #fff3b8;
+}
+@media (max-width: 640px) {
+  .universe-moon { top: 10px; right: 10px; width: 56px; box-shadow: 0 0 0 5px #fff3b8; }
+}
+.universe-buddy { animation: universe-in 0.6s ease both; }
+.universe-face, .universe-glyph { transition: opacity 0.55s ease, transform 0.55s ease; transition-delay: var(--turn, 0ms); }
+.universe-glyph { opacity: 0; transform: scale(0.4) rotate(-18deg); }
+.universe-buddy[data-phase='2'] .universe-face,
+.universe-buddy[data-phase='3'] .universe-face { opacity: 0; transform: scale(0.3) rotate(16deg); }
+.universe-buddy[data-phase='2'] .universe-glyph,
+.universe-buddy[data-phase='3'] .universe-glyph { opacity: 1; transform: scale(1) rotate(0); }
+.universe-buddy[data-phase='3'] { animation: universe-float 2.4s ease-in-out infinite; }
+@keyframes universe-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.8); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes universe-float {
+  50% { transform: translateY(-8px); }
+}
+
 /* The band moves on the beat; --beat is set to the song's beat length. */
 .band > * { animation: bob var(--beat, 0.7s) ease-in-out infinite; transform-origin: 50% 100%; }
 .band .tap-left { animation: tap var(--beat, 0.7s) ease-in-out infinite; }
@@ -175,7 +214,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .rope, .combo { transform: none !important; }
-  .wave, .blink, .twinkle, .stamp, .band > *, .band .tap-left, .band .tap-right { animation: none; }
+  .wave, .blink, .twinkle, .stamp, .band > *, .band .tap-left, .band .tap-right, .universe-buddy { animation: none; }
+  .universe-face, .universe-glyph { transition: none; }
   .drift, .rise, .burst { display: none; }
   .feedback { animation: float-up-still 0.95s linear both; }
 }

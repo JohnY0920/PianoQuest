@@ -34,6 +34,7 @@ npm run build    # production files in dist/
 - **Shop** sells 8 new instruments for 45,000 to 50,000 points. Buy one once. Each buddy keeps their starting instrument for free and can learn 2 shop instruments. Switch instruments on the Buddies screen. The sound and the picture both change.
 - There are 15 secret pop buddies. The first joins after 2 or 3 stars on 1 pop song on medium or hard. Each later buddy needs 2 more of those songs. The last one needs 29 songs. Easy does not count, and the same song counts once.
 - A monster song keeps its points when you get 2 or 3 stars. With 1 star, the monster wins and those points do not count.
+- After 2 or 3 stars on Full Moon Finale, a short video shows the buddies turning into notes and says you are going to the next universe, Rhythm Quest.
 
 Every world uses A S D F. The third song is the monster song.
 

@@ -5,7 +5,7 @@ import { buildChart, chartLevel, KEY_COUNT } from './chart'
 import { emptyTally, Judge, starsFor } from './judge'
 import { buddyReply, pianoAdvice, spendPianoBuddy, usesLeft } from './pianoBuddy'
 import {
-  BAND_LIMIT, bandFor, buyInstrument, emptyProgress, equipInstrument, finishSong, isSongUnlocked, isWorldUnlocked, levelFor, levelProgress, parseProgress, pointsForLevel,
+  BAND_LIMIT, bandFor, buyInstrument, emptyProgress, equipInstrument, finaleCleared, finishSong, isSongUnlocked, isWorldUnlocked, levelFor, levelProgress, parseProgress, pointsForLevel,
 } from './progress'
 import { ALL_SONGS, monsterOf, parseMelody, POP_SONGS, SONGS, songsInWorld } from './songs'
 import { songById } from './songs'
@@ -208,6 +208,14 @@ describe('levels and unlocks', () => {
     expect(isWorldUnlocked(WORLDS.find((world) => world.id === 'wall')!, opened.best)).toBe(true)
   })
 
+  it('opens the trip to Rhythm Quest after 2 or 3 stars on Full Moon Finale', () => {
+    expect(finaleCleared({})).toBe(false)
+    const oneStar = finishSong(emptyProgress(), songById('fullmoon')!, { ...emptyTally(), wrong: 20 }).progress
+    expect(finaleCleared(oneStar.best)).toBe(false)
+    const twoStars = finishSong(emptyProgress(), songById('fullmoon')!, { ...emptyTally(), perfect: 10, wrong: 10, points: 1000 }).progress
+    expect(finaleCleared(twoStars.best)).toBe(true)
+  })
+
   it('opens part two after 2 stars on the Star Festival monster song', () => {
     const ode = songById('ode')!
     expect(isSongUnlocked(ode, {})).toBe(false)
@@ -272,8 +280,9 @@ describe('saved progress', () => {
 
   it('survives a round trip', () => {
     const { progress } = finishSong({ ...emptyProgress(), name: 'Mina' }, songById('fuji')!, perfectRun(55))
-    const saved = { ...progress, resting: ['kon' as const], muted: true }
+    const saved = { ...progress, resting: ['kon' as const], muted: true, universeSeen: true }
     expect(parseProgress(JSON.stringify(saved))).toEqual(saved)
+    expect(parseProgress(JSON.stringify({ name: 'Mina' })).universeSeen).toBe(false)
   })
 
   it('sells shop instruments and lets a buddy switch to one they can learn', () => {

@@ -25,6 +25,8 @@ export interface Progress {
   owned: ShopId[]
   /** Shop instrument each buddy is holding. Missing means the free starting instrument. */
   gear: Gear
+  /** True after the player has watched the trip to Rhythm Quest. */
+  universeSeen: boolean
 }
 
 export interface SongOutcome {
@@ -51,7 +53,7 @@ export const MONSTER_STARS = 2
 /** Only this many buddies can play in the band. The rest wait in the inventory. */
 export const BAND_LIMIT = 5
 
-export const emptyProgress = (): Progress => ({ name: '', points: 0, best: {}, misses: {}, resting: [], muted: false, buddyDay: '', buddyUses: 0, owned: [], gear: {} })
+export const emptyProgress = (): Progress => ({ name: '', points: 0, best: {}, misses: {}, resting: [], muted: false, buddyDay: '', buddyUses: 0, owned: [], gear: {}, universeSeen: false })
 
 export function buyInstrument(progress: Progress, id: ShopId): Progress | null {
   const item = SHOP.find((shop) => shop.id === id)
@@ -119,6 +121,11 @@ export function popSongsCleared(best: Progress['best']) {
     (best[bestKey(song, 'medium')]?.stars ?? 0) >= MONSTER_STARS
     || (best[bestKey(song, 'hard')]?.stars ?? 0) >= MONSTER_STARS,
   ).length
+}
+
+/** Full Moon Finale with 2 or 3 stars opens the trip to Rhythm Quest. */
+export function finaleCleared(best: Progress['best']) {
+  return (best.fullmoon?.stars ?? 0) >= MONSTER_STARS
 }
 
 /** A buddy joins after 2 or 3 stars on that world's monster song. Pop buddies join one by one as more pop songs are cleared on medium or hard. */
@@ -210,7 +217,7 @@ export function parseProgress(raw: string | null): Progress {
   try {
     const saved: unknown = JSON.parse(raw)
     if (typeof saved !== 'object' || saved === null) return progress
-    const { name, points, best, misses, resting, muted, buddyDay, buddyUses, owned, gear } = saved as Record<string, unknown>
+    const { name, points, best, misses, resting, muted, buddyDay, buddyUses, owned, gear, universeSeen } = saved as Record<string, unknown>
     if (typeof name === 'string') progress.name = cleanName(name)
     if (isCount(points)) progress.points = Math.floor(points)
     if (typeof best === 'object' && best !== null) {
@@ -229,6 +236,7 @@ export function parseProgress(raw: string | null): Progress {
     if (Array.isArray(resting)) progress.resting = BUDDIES.map((buddy) => buddy.id).filter((id) => resting.includes(id))
     Object.assign(progress, fitBand(progress))
     progress.muted = muted === true
+    progress.universeSeen = universeSeen === true
     if (typeof buddyDay === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(buddyDay)) progress.buddyDay = buddyDay
     if (isCount(buddyUses)) progress.buddyUses = Math.min(3, Math.floor(buddyUses))
     if (Array.isArray(owned)) progress.owned = SHOP.map((item) => item.id).filter((id) => owned.includes(id))
