@@ -15,7 +15,7 @@ export function NameScreen({ onSave }: { onSave: (name: string) => void }) {
       <Scenery world="forest" className="absolute inset-0 size-full" />
       <form onSubmit={submit} className="sticker relative flex w-full max-w-md flex-col gap-4 rounded-3xl bg-paper p-6 text-center">
         <h1 className="font-heading text-3xl">What is your name?</h1>
-        <p>Piano Quest will remember it with your email, so you can open it on another device.</p>
+        <p>Piano Quest will remember it on this device. There is no code to type.</p>
         <label className="text-left font-heading" htmlFor="player-name">Your name</label>
         <input
           id="player-name"
