@@ -24,8 +24,7 @@ npm run build    # production files in dist/
 - You can't fail a song. 80% of the possible points earns 3 stars, and 50% earns 2.
 - Level 2 takes 2,000 points, and each level after that takes 500 more than the one before.
 - Esc pauses. **Home screen** is in the pause menu, on the world map and after each song.
-- A new player pays $5 before the game asks for a name. A device that already has a saved game stays free. Card payment uses Stripe. On this computer, with no Stripe key, the pay screen uses a test payment and charges no real money. The live site needs `STRIPE_SECRET_KEY` before a new player can pay.
-- After that, the game asks for an email and sends a 6-digit code. The email keeps the payment or the free saved game, plus the name, stars, points, and buddies, so the same player can open the game on another device. **I already have an account** on the pay screen restores that email. The live site needs `RESEND_API_KEY` before it can send the code. `RESEND_FROM` can set the sender after the domain is verified in Resend. On this computer, with no Resend key, the code is shown on the screen.
+- The first time you open the game, it asks for your name and remembers it on this device. There is no payment and no verification code.
 - **Pop** lists 30 original songs. Each one can be played on easy, medium or hard.
 - **Training** plays the hard parts of songs that do not have 3 stars yet, and repeats a part until it has no Wrong.
 - **Piano buddy** is a chat with Momo, a cute piano, on the home screen. Opening it does not use a turn. Each message you send uses one of 3 chats a day. Momo tells you which song to play next and which song to practise. After 3 messages, Momo says to come back tomorrow.
@@ -73,7 +72,7 @@ Every world uses A S D F. The third song is the monster song.
 
 The world map labels the first 10 worlds Planet 1, the next 10 worlds Planet 2, and the last 10 worlds Planet 3. Part two opens after 2 or 3 stars on Tanabata no Mamorigami. Those worlds are instrument places, and the songs are simplified public-domain classical pieces. Planet 3 opens after 2 or 3 stars on Ode Finale. Those worlds are Chinese places with Chinese music, and the songs are simplified traditional Chinese melodies.
 
-Progress is saved in the browser's local storage. After the player confirms an email, the same progress is also saved online, so another device can open it with that email and a code. Game chat rooms are saved online, so other players can see them.
+Progress is saved in the browser's local storage, on that device only. Game chat rooms are saved online, so other players can see them.
 
 ## How it works
 

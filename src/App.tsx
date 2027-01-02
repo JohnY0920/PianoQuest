@@ -3,19 +3,15 @@ import { WORLDS, type WorldId } from '@/data/worlds'
 import { audio } from '@/game/audio'
 import type { Difficulty } from '@/game/chart'
 import type { Tally } from '@/game/judge'
-import { loadAccount, saveAccount, saveRemoteProgress, type AccountSession } from '@/game/account'
-import { alreadyPlaying, loadPaidPass, savePaidPass } from '@/game/pay'
-import { bandFor, bestKey, buyInstrument, equipInstrument, finishSong, isSongUnlocked, isWorldUnlocked, loadProgress, parseProgress, saveProgress, type Progress, type SongOutcome } from '@/game/progress'
+import { bandFor, bestKey, buyInstrument, equipInstrument, finishSong, isSongUnlocked, isWorldUnlocked, loadProgress, saveProgress, type Progress, type SongOutcome } from '@/game/progress'
 import { POP_SONGS, songsInWorld, type Song } from '@/game/songs'
 import { hardParts, sliceSong, type HardPart } from '@/game/training'
 import { spendPianoBuddy } from '@/game/pianoBuddy'
-import { EmailScreen } from '@/screens/Email'
 import { Buddies } from '@/screens/Buddies'
 import { GameChat } from '@/screens/GameChat'
 import { PianoBuddy } from '@/screens/PianoBuddy'
 import { BuddyTracker, PopList, TrainingList } from '@/screens/Lists'
 import { NameScreen } from '@/screens/Name'
-import { PayScreen } from '@/screens/Pay'
 import { Play } from '@/screens/Play'
 import { Results } from '@/screens/Results'
 import { Shop } from '@/screens/Shop'
@@ -31,13 +27,6 @@ type Screen =
 
 export default function App() {
   const [progress, setProgress] = useState(loadProgress)
-  const [freePlayer] = useState(alreadyPlaying)
-  const [account, setAccount] = useState<AccountSession | null>(loadAccount)
-  const [mailReady, setMailReady] = useState(false)
-  const [restoring, setRestoring] = useState(false)
-  const [paidEmail, setPaidEmail] = useState('')
-  const [paid, setPaid] = useState(false)
-  const [payChecked, setPayChecked] = useState(() => Boolean(loadAccount()) || alreadyPlaying())
   const [screen, setScreen] = useState<Screen>({ name: 'title' })
   const [saveFailed, setSaveFailed] = useState(false)
   const [picked, setPicked] = useState<Song | null>(null)
@@ -48,21 +37,6 @@ export default function App() {
   const update = (next: Progress) => {
     setProgress(next)
     setSaveFailed(!saveProgress(next))
-    void saveRemoteProgress(next).catch(() => undefined)
-  }
-
-  const acceptAccount = (next: AccountSession, remote: Progress | null) => {
-    saveAccount(next)
-    setAccount(next)
-    setRestoring(false)
-    setPaid(next.access === 'paid')
-    setPayChecked(true)
-    if (remote?.name) {
-      setProgress(remote)
-      saveProgress(remote)
-    } else if (progress.name) {
-      void saveRemoteProgress(progress).catch(() => undefined)
-    }
   }
 
   useEffect(() => {
@@ -72,78 +46,6 @@ export default function App() {
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [screen.name])
-
-  useEffect(() => {
-    void fetch('/api/account')
-      .then(async (response) => {
-        const body = await response.json() as { mail?: string }
-        setMailReady(body.mail === 'resend' || body.mail === 'local')
-      })
-      .catch(() => setMailReady(false))
-  }, [])
-
-  useEffect(() => {
-    const saved = loadAccount()
-    if (!saved) return
-    void fetch('/api/account/me', { headers: { authorization: `Bearer ${saved.token}` } })
-      .then(async (response) => {
-        if (response.status === 401) {
-          localStorage.removeItem('piano-quest:account')
-          setAccount(null)
-          return
-        }
-        if (!response.ok) return
-        const body = await response.json() as { email?: string; access?: 'free' | 'paid'; progress?: Progress | null }
-        if (!body.email || (body.access !== 'free' && body.access !== 'paid')) return
-        setAccount({ token: saved.token, email: body.email, access: body.access })
-        setPaid(body.access === 'paid')
-        setPayChecked(true)
-        if (body.progress?.name) {
-          const next = parseProgress(JSON.stringify(body.progress))
-          setProgress(next)
-          saveProgress(next)
-        }
-      })
-      .catch(() => undefined)
-  }, [])
-
-  useEffect(() => {
-    if (freePlayer || account) return
-    const sessionId = new URLSearchParams(window.location.search).get('session_id')
-    const finish = (session: string, receipt: string, email = '') => {
-      savePaidPass({ sessionId: session, receipt })
-      setPaidEmail(email)
-      setPaid(true)
-      setPayChecked(true)
-      window.history.replaceState({}, '', window.location.pathname)
-    }
-    const checkSaved = async () => {
-      const saved = loadPaidPass()
-      if (!saved) {
-        setPayChecked(true)
-        return
-      }
-      const response = await fetch('/api/pay/check', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(saved),
-      })
-      const body = await response.json() as { paid?: boolean }
-      setPaid(Boolean(body.paid))
-      setPayChecked(true)
-    }
-    if (!sessionId) {
-      void checkSaved().catch(() => setPayChecked(true))
-      return
-    }
-    void fetch(`/api/pay/verify?session_id=${encodeURIComponent(sessionId)}`)
-      .then(async (response) => {
-        const body = await response.json() as { sessionId?: string; receipt?: string; email?: string }
-        if (response.ok && body.sessionId && body.receipt) finish(body.sessionId, body.receipt, body.email ?? '')
-        else await checkSaved()
-      })
-      .catch(() => setPayChecked(true))
-  }, [freePlayer, account])
 
   const setMuted = (muted: boolean) => update({ ...progress, muted })
   const openMap = () => setScreen({ name: 'map' })
@@ -192,29 +94,6 @@ export default function App() {
     setScreen({ name: 'results', song, outcome: result.outcome, difficulty })
   }
 
-  if (restoring) {
-    return <EmailScreen intent="restore" onDone={(result) => acceptAccount(result, result.progress)} onBack={() => setRestoring(false)} />
-  }
-  if (!account && !freePlayer && !payChecked) return null
-  if (!account && !freePlayer && !paid) {
-    return <PayScreen onRestore={() => setRestoring(true)} onPaid={(sessionId, receipt) => {
-      savePaidPass({ sessionId, receipt })
-      setPaid(true)
-    }} />
-  }
-  if (!account && mailReady && (freePlayer || paid)) {
-    const pass = loadPaidPass()
-    return (
-      <EmailScreen
-        intent={freePlayer ? 'free' : 'paid'}
-        initialEmail={paidEmail}
-        progress={progress}
-        sessionId={pass?.sessionId}
-        receipt={pass?.receipt}
-        onDone={(result) => acceptAccount(result, result.progress)}
-      />
-    )
-  }
   if (!progress.name) return <NameScreen onSave={(name) => update({ ...progress, name })} />
 
   switch (screen.name) {

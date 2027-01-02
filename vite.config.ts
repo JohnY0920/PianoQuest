@@ -4,8 +4,6 @@ import react from '@vitejs/plugin-react'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { defineConfig, type Plugin } from 'vitest/config'
 import { handleChat } from './server/chat.ts'
-import { handleAccount } from './server/account.ts'
-import { handlePay } from './server/pay.ts'
 
 async function readBody(request: IncomingMessage) {
   const chunks: Buffer[] = []
@@ -39,62 +37,8 @@ function chatApi(): Plugin {
   }
 }
 
-function accountApi(): Plugin {
-  const serve = async (request: IncomingMessage, response: ServerResponse) => {
-    const host = request.headers.host ?? '127.0.0.1'
-    const path = request.url ?? '/'
-    const url = `http://${host}${path.startsWith('/api/account') ? path : `/api/account${path === '/' ? '' : path}`}`
-    const method = request.method ?? 'GET'
-    const headers = new Headers()
-    for (const [key, value] of Object.entries(request.headers)) {
-      if (typeof value === 'string') headers.set(key, value)
-    }
-    const body = method === 'GET' || method === 'HEAD' ? undefined : await readBody(request)
-    const result = await handleAccount(new Request(url, { method, headers, body }))
-    response.statusCode = result.status
-    result.headers.forEach((value, key) => response.setHeader(key, value))
-    response.end(Buffer.from(await result.arrayBuffer()))
-  }
-  return {
-    name: 'account-api',
-    configureServer(server) {
-      server.middlewares.use('/api/account', (request, response) => { void serve(request, response) })
-    },
-    configurePreviewServer(server) {
-      server.middlewares.use('/api/account', (request, response) => { void serve(request, response) })
-    },
-  }
-}
-
-function payApi(): Plugin {
-  const serve = async (request: IncomingMessage, response: ServerResponse) => {
-    const host = request.headers.host ?? '127.0.0.1'
-    const path = request.url ?? '/'
-    const url = `http://${host}${path.startsWith('/api/pay') ? path : `/api/pay${path === '/' ? '' : path}`}`
-    const method = request.method ?? 'GET'
-    const headers = new Headers()
-    for (const [key, value] of Object.entries(request.headers)) {
-      if (typeof value === 'string') headers.set(key, value)
-    }
-    const body = method === 'GET' || method === 'HEAD' ? undefined : await readBody(request)
-    const result = await handlePay(new Request(url, { method, headers, body }))
-    response.statusCode = result.status
-    result.headers.forEach((value, key) => response.setHeader(key, value))
-    response.end(Buffer.from(await result.arrayBuffer()))
-  }
-  return {
-    name: 'pay-api',
-    configureServer(server) {
-      server.middlewares.use('/api/pay', (request, response) => { void serve(request, response) })
-    },
-    configurePreviewServer(server) {
-      server.middlewares.use('/api/pay', (request, response) => { void serve(request, response) })
-    },
-  }
-}
-
 export default defineConfig({
-  plugins: [react(), tailwindcss(), chatApi(), payApi(), accountApi()],
+  plugins: [react(), tailwindcss(), chatApi()],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
