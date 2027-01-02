@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button'
 
 type PayMode = 'stripe' | 'test' | 'unavailable'
 
-export function PayScreen({ onPaid }: { onPaid: (sessionId: string, receipt: string) => void }) {
+export function PayScreen({ onPaid, onRestore }: { onPaid: (sessionId: string, receipt: string) => void; onRestore: () => void }) {
   const [mode, setMode] = useState<PayMode | 'loading'>('loading')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -58,6 +58,7 @@ export function PayScreen({ onPaid }: { onPaid: (sessionId: string, receipt: str
         <Button size="lg" disabled={busy || mode === 'loading' || mode === 'unavailable'} onClick={() => { void pay() }}>
           {mode === 'test' ? 'Pay $5 test' : 'Pay $5'}
         </Button>
+        <Button size="lg" variant="secondary" onClick={onRestore}>I already have an account</Button>
       </section>
     </main>
   )

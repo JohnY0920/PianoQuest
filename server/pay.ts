@@ -71,9 +71,23 @@ async function stripe(path: string, body?: URLSearchParams) {
 }
 
 async function paidSession(sessionId: string) {
-  if (!/^cs_[A-Za-z0-9_]+$/.test(sessionId)) return false
+  if (!/^cs_[A-Za-z0-9_]+$/.test(sessionId)) return null
   const session = await stripe(`checkout/sessions/${sessionId}`)
-  return session.payment_status === 'paid' && session.amount_total === PRICE_CENTS && session.currency === CURRENCY
+  const paid = session.payment_status === 'paid' && session.amount_total === PRICE_CENTS && session.currency === CURRENCY
+  return paid ? session : null
+}
+
+export function sessionEmail(session: Record<string, unknown>) {
+  const details = session.customer_details
+  if (!details || typeof details !== 'object' || !('email' in details) || typeof details.email !== 'string') return ''
+  return details.email.trim().toLowerCase()
+}
+
+export async function paidCheckout(sessionId: string, receipt: string) {
+  if (!receiptOk(sessionId, receipt)) return null
+  if (payMode() === 'stripe') return paidSession(sessionId)
+  if (payMode() === 'test' && sessionId.startsWith('cs_test_local_')) return { id: sessionId }
+  return null
 }
 
 export async function handlePay(request: Request): Promise<Response> {
@@ -86,8 +100,9 @@ export async function handlePay(request: Request): Promise<Response> {
     const sessionId = url.searchParams.get('session_id') ?? ''
     if (payMode() !== 'stripe') return Response.json({ error: 'Card payment is not set up.' }, { status: 503 })
     try {
-      if (!await paidSession(sessionId)) return Response.json({ error: 'That payment is not finished.' }, { status: 402 })
-      return Response.json({ paid: true, sessionId, receipt: sign(sessionId) })
+      const session = await paidSession(sessionId)
+      if (!session) return Response.json({ error: 'That payment is not finished.' }, { status: 402 })
+      return Response.json({ paid: true, sessionId, receipt: sign(sessionId), email: sessionEmail(session) })
     } catch (error) {
       return Response.json({ error: error instanceof Error ? error.message : 'Could not check the payment.' }, { status: 502 })
     }
