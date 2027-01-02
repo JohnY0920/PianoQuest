@@ -3,6 +3,7 @@ import { WORLDS, type WorldId } from '@/data/worlds'
 import { audio } from '@/game/audio'
 import type { Difficulty } from '@/game/chart'
 import type { Tally } from '@/game/judge'
+import { alreadyPlaying, loadPaidPass, savePaidPass } from '@/game/pay'
 import { bandFor, bestKey, buyInstrument, equipInstrument, finishSong, isSongUnlocked, isWorldUnlocked, loadProgress, saveProgress, type Progress, type SongOutcome } from '@/game/progress'
 import { POP_SONGS, songsInWorld, type Song } from '@/game/songs'
 import { hardParts, sliceSong, type HardPart } from '@/game/training'
@@ -12,6 +13,7 @@ import { GameChat } from '@/screens/GameChat'
 import { PianoBuddy } from '@/screens/PianoBuddy'
 import { BuddyTracker, PopList, TrainingList } from '@/screens/Lists'
 import { NameScreen } from '@/screens/Name'
+import { PayScreen } from '@/screens/Pay'
 import { Play } from '@/screens/Play'
 import { Results } from '@/screens/Results'
 import { Shop } from '@/screens/Shop'
@@ -27,6 +29,9 @@ type Screen =
 
 export default function App() {
   const [progress, setProgress] = useState(loadProgress)
+  const [freePlayer] = useState(alreadyPlaying)
+  const [paid, setPaid] = useState(false)
+  const [payChecked, setPayChecked] = useState(() => alreadyPlaying())
   const [screen, setScreen] = useState<Screen>({ name: 'title' })
   const [saveFailed, setSaveFailed] = useState(false)
   const [picked, setPicked] = useState<Song | null>(null)
@@ -46,6 +51,43 @@ export default function App() {
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [screen.name])
+
+  useEffect(() => {
+    if (freePlayer) return
+    const sessionId = new URLSearchParams(window.location.search).get('session_id')
+    const finish = (session: string, receipt: string) => {
+      savePaidPass({ sessionId: session, receipt })
+      setPaid(true)
+      setPayChecked(true)
+      window.history.replaceState({}, '', window.location.pathname)
+    }
+    const checkSaved = async () => {
+      const saved = loadPaidPass()
+      if (!saved) {
+        setPayChecked(true)
+        return
+      }
+      const response = await fetch('/api/pay/check', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(saved),
+      })
+      const body = await response.json() as { paid?: boolean }
+      setPaid(Boolean(body.paid))
+      setPayChecked(true)
+    }
+    if (!sessionId) {
+      void checkSaved().catch(() => setPayChecked(true))
+      return
+    }
+    void fetch(`/api/pay/verify?session_id=${encodeURIComponent(sessionId)}`)
+      .then(async (response) => {
+        const body = await response.json() as { sessionId?: string; receipt?: string }
+        if (response.ok && body.sessionId && body.receipt) finish(body.sessionId, body.receipt)
+        else await checkSaved()
+      })
+      .catch(() => setPayChecked(true))
+  }, [freePlayer])
 
   const setMuted = (muted: boolean) => update({ ...progress, muted })
   const openMap = () => setScreen({ name: 'map' })
@@ -94,6 +136,13 @@ export default function App() {
     setScreen({ name: 'results', song, outcome: result.outcome, difficulty })
   }
 
+  if (!freePlayer && !payChecked) return null
+  if (!freePlayer && !paid) {
+    return <PayScreen onPaid={(sessionId, receipt) => {
+      savePaidPass({ sessionId, receipt })
+      setPaid(true)
+    }} />
+  }
   if (!progress.name) return <NameScreen onSave={(name) => update({ ...progress, name })} />
 
   switch (screen.name) {

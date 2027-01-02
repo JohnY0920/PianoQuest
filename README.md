@@ -24,7 +24,8 @@ npm run build    # production files in dist/
 - You can't fail a song. 80% of the possible points earns 3 stars, and 50% earns 2.
 - Level 2 takes 2,000 points, and each level after that takes 500 more than the one before.
 - Esc pauses. **Home screen** is in the pause menu, on the world map and after each song.
-- The first time you open the game, it asks for your name and remembers it on this device. There is no verification code.
+- A new player pays $5 before the game asks for a name. A device that already has a saved game stays free. Card payment uses Stripe. On this computer, with no Stripe key, the pay screen uses a test payment and charges no real money. The live site needs `STRIPE_SECRET_KEY` before a new player can pay.
+- After payment, the first time you open the game, it asks for your name and remembers it on this device. There is no verification code.
 - **Pop** lists 30 original songs. Each one can be played on easy, medium or hard.
 - **Training** plays the hard parts of songs that do not have 3 stars yet, and repeats a part until it has no Wrong.
 - **Piano buddy** is a chat with Momo, a cute piano, on the home screen. Opening it does not use a turn. Each message you send uses one of 3 chats a day. Momo tells you which song to play next and which song to practise. After 3 messages, Momo says to come back tomorrow.
