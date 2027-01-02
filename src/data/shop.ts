@@ -26,7 +26,12 @@ const SHOP_IDS = SHOP.map((item) => item.id)
 /** Each buddy keeps a free starting instrument and can learn 2 shop instruments. */
 export const buddyExtras = (buddy: Buddy): ShopId[] => {
   const index = BUDDIES.findIndex((item) => item.id === buddy.id)
-  return [SHOP_IDS[index % SHOP_IDS.length], SHOP_IDS[(index + 3) % SHOP_IDS.length]]
+  const extras = [SHOP_IDS[index % SHOP_IDS.length], SHOP_IDS[(index + 3) % SHOP_IDS.length]].filter((id) => id !== buddy.part)
+  for (const id of SHOP_IDS) {
+    if (extras.length === 2) break
+    if (id !== buddy.part && !extras.includes(id)) extras.push(id)
+  }
+  return extras
 }
 
 export const shopById = (id: ShopId) => SHOP.find((item) => item.id === id)!

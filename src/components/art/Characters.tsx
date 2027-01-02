@@ -595,12 +595,13 @@ function Chiku({ className }: { className?: string }) {
 
 function Alto({ className }: { className?: string }) {
   return (
-    <Frame title="Alto the singing note" className={className}>
-      <ellipse cx="58" cy="92" rx="28" ry="22" fill="#f7819f" />
-      <path d="M82 84V28" strokeWidth="8" />
-      <path d="M82 28q28 8 22 28" fill="#f7819f" />
-      <Face x={58} y={90} gap={12} mood="open" />
-      <path d="M40 118h36" stroke="#f7c548" strokeWidth="6" />
+    <Frame title="Vivi the violin" className={className}>
+      <path d="M70 18v18" strokeWidth="6" />
+      <circle cx="70" cy="16" r="7" fill="#f0a06a" />
+      <path d="M62 36h16v28H62z" fill="#c9854a" />
+      <path d="M42 78c0-16 12-24 28-24s28 8 28 24c0 10-6 16-10 22 8 6 12 16 8 26-6 12-46 12-52 0-4-10 0-20 8-26-4-6-10-12-10-22z" fill="#e08a4a" />
+      <path d="M58 78h8M74 78h8" strokeWidth="3" />
+      <Face x={70} y={96} gap={12} mood="smile" />
     </Frame>
   )
 }
@@ -645,76 +646,77 @@ function Pip({ className }: { className?: string }) {
 
 function Duet({ className }: { className?: string }) {
   return (
-    <Frame title="Duet the note pair" className={className}>
-      <ellipse cx="46" cy="96" rx="20" ry="16" fill="#f7819f" />
-      <ellipse cx="94" cy="96" rx="20" ry="16" fill="#3fb4c4" />
-      <path d="M62 90V36h40v54" strokeWidth="7" />
-      <Face x={46} y={94} gap={8} mood="smile" />
-      <Face x={94} y={94} gap={8} mood="smile" />
+    <Frame title="Haru the harp" className={className}>
+      <path d="M38 118V48q0-24 32-28 34 8 34 40v58z" fill="#f7c1d4" />
+      <path d="M52 46v64M66 40v70M80 46v64M94 58v52" stroke="#f7c548" strokeWidth="3" />
+      <Face x={70} y={86} gap={12} mood="smile" />
     </Frame>
   )
 }
 
 function Chord({ className }: { className?: string }) {
   return (
-    <Frame title="Chord the three notes" className={className}>
-      <ellipse cx="40" cy="100" rx="16" ry="13" fill="#f5b52e" />
-      <ellipse cx="70" cy="92" rx="16" ry="13" fill="#f7819f" />
-      <ellipse cx="100" cy="84" rx="16" ry="13" fill="#8dbb4b" />
-      <path d="M52 94V40M82 86V32M112 78V28" strokeWidth="6" />
-      <Face x={70} y={90} gap={8} mood="open" />
+    <Frame title="Tada the trumpet" className={className}>
+      <path d="M28 78h52" stroke="#f7c548" strokeWidth="16" />
+      <path d="M28 78h52" stroke="#ffe08a" strokeWidth="8" />
+      <path d="M78 62h18l22-16v64L96 94H78z" fill="#f5b52e" />
+      <circle cx="48" cy="62" r="5" fill="#fff8ec" />
+      <circle cx="62" cy="62" r="5" fill="#fff8ec" />
+      <Face x={58} y={96} gap={10} mood="open" />
     </Frame>
   )
 }
 
 function Clef({ className }: { className?: string }) {
   return (
-    <Frame title="Clef the treble clef" className={className}>
-      <path d="M78 28c-18 8-22 28-10 40 16 14 8 36-10 40-16 4-24-10-16-22 10-14 28-8 30 8" fill="none" stroke="#f0a06a" strokeWidth="10" />
-      <circle cx="70" cy="118" r="8" fill="#f0a06a" />
-      <Face x={86} y={58} gap={8} mood="smile" />
+    <Frame title="Lolo the cello" className={className}>
+      <path d="M70 14v16" strokeWidth="6" />
+      <circle cx="70" cy="14" r="6" fill="#c9854a" />
+      <path d="M62 30h16v26H62z" fill="#a86b3c" />
+      <path d="M38 72c0-18 14-26 32-26s32 8 32 26c0 12-8 18-12 24 10 8 14 18 8 28-8 14-48 14-56 0-6-10-2-20 8-28-4-6-12-12-12-24z" fill="#d4894a" />
+      <path d="M56 74h10M74 74h10" strokeWidth="3" />
+      <Face x={70} y={98} gap={13} mood="smile" />
     </Frame>
   )
 }
 
 function Metro({ className }: { className?: string }) {
   return (
-    <Frame title="Metro the metronome" className={className}>
-      <path d="M40 118L70 28l30 90z" fill="#6fbf9a" />
-      <path d="M70 40v50" strokeWidth="5" />
-      <circle cx="70" cy="92" r="6" fill="#f7c548" />
-      <Face x={70} y={78} gap={12} mood="smile" />
-      <path d="M48 118h44" strokeWidth="6" />
+    <Frame title="Addi the accordion" className={className}>
+      <path d="M24 48h22v64H24z" fill="#6fbf9a" />
+      <path d="M94 48h22v64H94z" fill="#6fbf9a" />
+      <path d="M46 52h48v56H46z" fill="#fff8ec" />
+      <path d="M54 52v56M62 52v56M70 52v56M78 52v56M86 52v56" strokeWidth="2.4" />
+      <circle cx="34" cy="68" r="4" fill="#f7c548" stroke="none" />
+      <circle cx="34" cy="84" r="4" fill="#f7c548" stroke="none" />
+      <circle cx="70" cy="36" r="18" fill="#d7f6e4" />
+      <Face x={70} y={34} gap={8} mood="smile" />
     </Frame>
   )
 }
 
 function Scale({ className }: { className?: string }) {
   return (
-    <Frame title="Scale the music scale" className={className}>
-      <path d="M24 108h92" />
-      <path d="M24 92h92M24 76h92M24 60h92" strokeWidth="2.4" />
-      <circle cx="40" cy="100" r="8" fill="#f7819f" />
-      <circle cx="58" cy="88" r="8" fill="#3fb4c4" />
-      <circle cx="76" cy="76" r="8" fill="#f5b52e" />
-      <circle cx="94" cy="64" r="8" fill="#8dbb4b" />
-      <Face x={70} y={40} gap={12} mood="smile" />
-      <circle cx="70" cy="36" r="18" fill="#f3e0ff" />
-      <Face x={70} y={34} gap={8} mood="smile" />
+    <Frame title="Gigi the guitar" className={className}>
+      <path d="M78 18h16v10H78z" fill="#c9854a" />
+      <path d="M82 28h8v36h-8z" fill="#e0a05a" />
+      <ellipse cx="70" cy="92" rx="34" ry="30" fill="#c47ad4" />
+      <circle cx="70" cy="92" r="10" fill="#fff8ec" />
+      <Face x={70} y={78} gap={12} mood="smile" />
     </Frame>
   )
 }
 
 function Maestro({ className }: { className?: string }) {
   return (
-    <Frame title="Maestro the conductor" className={className}>
-      <path d="M46 100q-6 28 6 32h36q12-4 6-32z" fill="#6d7fe0" />
-      <circle cx="70" cy="58" r="28" fill="#ffe0c2" />
-      <path d="M46 48c8-18 40-18 48 0" fill="#4a2a3d" />
-      <Face x={70} y={58} gap={12} mood="open" />
-      <path d="M96 78l28-36" strokeWidth="5" />
-      <circle cx="126" cy="40" r="5" fill="#f7c548" />
-      <path d="M40 108q-12 6-4 16" fill="#6d7fe0" />
+    <Frame title="Forte the piano" className={className}>
+      <path d="M28 118v10M112 118v10" strokeWidth="6" />
+      <path d="M22 70h96v48H22z" fill="#6d7fe0" />
+      <path d="M22 40h96v30H22z" fill="#c9d0ff" />
+      <Face x={70} y={54} gap={14} mood="smile" />
+      <path d="M30 82h80v24H30z" fill="#fff8ec" />
+      <path d="M46 82v16M62 82v16M78 82v16M94 82v16" />
+      <path d="M40 82h8v10h-8zM56 82h8v10h-8zM80 82h8v10h-8zM96 82h8v10h-8z" fill={INK} stroke="none" />
     </Frame>
   )
 }

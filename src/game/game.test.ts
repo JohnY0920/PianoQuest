@@ -315,7 +315,7 @@ describe('songs', () => {
   it('adds a part for each buddy in the band', () => {
     const parts = (band: Parameters<typeof arrange>[1]) => new Set(arrange(SONGS[0], band).map((event) => event.instrument))
     const alone = parts([])
-    const extra = { flute: 'flute', shamisen: 'shamisen', mokkin: 'mokkin', taiko: 'don', koto: 'koto', suzu: 'suzu', shakuhachi: 'shakuhachi', biwa: 'biwa', kotori: 'kotori', kane: 'kane' } as const
+    const extra = { flute: 'flute', shamisen: 'shamisen', mokkin: 'mokkin', taiko: 'don', koto: 'koto', suzu: 'suzu', shakuhachi: 'shakuhachi', biwa: 'biwa', kotori: 'kotori', kane: 'kane', piano: 'piano', violin: 'violin', harp: 'harp', guitar: 'guitar', trumpet: 'trumpet', cello: 'cello', accordion: 'accordion' } as const
     for (const buddy of BUDDIES) {
       expect(alone.has(extra[buddy.part])).toBe(false)
       expect(parts([buddy.id]).has(extra[buddy.part])).toBe(true)
