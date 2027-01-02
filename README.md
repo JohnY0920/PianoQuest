@@ -49,16 +49,16 @@ Every world uses A S D F. The third song is the monster song.
 | Rice Field | Koi no Mamorigami | Tanbo no Uta, Ine no Kaze, Tanbo no Mamorigami | Suzume the sparrow |
 | Onsen Village | Tanbo no Mamorigami | Onsen no Yu, Yuge no Michi, Onsen no Mamorigami | Saru the monkey |
 | Star Festival | Onsen no Mamorigami | Tanabata no Yoru, Hoshi no Negai, Tanabata no Mamorigami | Tsuru the crane |
-| A Note Garden | Tanabata no Mamorigami | Ode to Joy, Minuet in G, Eine kleine Nachtmusik | Alto the singing note |
-| S Bell Lane | Eine kleine Nachtmusik | Canon in D, Musette, Spring | Rin the bell |
-| D Drum Hall | Spring | Turkish March, Für Elise, Mountain King | Boom the drum |
-| F Flute Hill | Mountain King | Swan Lake, William Tell, Blue Danube | Pip the flute |
-| A and S Bridge | Blue Danube | Morning Mood, Humoresque, Jesu, Joy | Duet the note pair |
-| D and F Stage | Jesu, Joy | Prelude in C, Surprise Symphony, Largo | Chord the chord |
-| A and D Tower | Largo | Träumerei, Bridal Chorus, Habanera | Clef the treble clef |
-| S and F Path | Habanera | Gymnopédie, Clair de Lune, Flight of the Bumblebee | Metro the metronome |
-| Four Keys Square | Flight of the Bumblebee | The Entertainer, Maple Leaf Rag, Hungarian Dance | Scale the music scale |
-| Grand Piano Concert | Hungarian Dance | Moonlight Sonata, Symphony No. 5, Ode Finale | Maestro the conductor |
+| Violin Garden | Tanabata no Mamorigami | Ode to Joy, Minuet in G, Eine kleine Nachtmusik | Vivi the violin |
+| Bell Tower | Eine kleine Nachtmusik | Canon in D, Musette, Spring | Rin the bell |
+| Drum Yard | Spring | Turkish March, Für Elise, Mountain King | Boom the drum |
+| Flute Meadow | Mountain King | Swan Lake, William Tell, Blue Danube | Pip the flute |
+| Harp Bridge | Blue Danube | Morning Mood, Humoresque, Jesu, Joy | Haru the harp |
+| Trumpet Stage | Jesu, Joy | Prelude in C, Surprise Symphony, Largo | Tada the trumpet |
+| Cello Hall | Largo | Träumerei, Bridal Chorus, Habanera | Lolo the cello |
+| Accordion Path | Habanera | Gymnopédie, Clair de Lune, Flight of the Bumblebee | Addi the accordion |
+| Guitar Square | Flight of the Bumblebee | The Entertainer, Maple Leaf Rag, Hungarian Dance | Gigi the guitar |
+| Piano Concert Hall | Hungarian Dance | Moonlight Sonata, Symphony No. 5, Ode Finale | Forte the piano |
 | Great Wall | Ode Finale | Jasmine Flower, Purple Bamboo, Fengyang Flower Drum | Mei the red panda |
 | Palace Courtyard | Fengyang Flower Drum | Plum Blossom Melody, Yangguan Pass, Hundred Birds | Bao the lion |
 | Li River | Hundred Birds | Fisherman Song, High Mountain Flowing Water, Li River Moon | Yu the cormorant |
@@ -70,7 +70,7 @@ Every world uses A S D F. The third song is the monster song.
 | Temple Bell Hill | Desert Moon | Temple Bell, Incense Path, Hilltop Bell | Yang the ram |
 | Moon Festival | Hilltop Bell | Mooncake Song, Moon Rabbit, Full Moon Finale | Yue the moon rabbit |
 
-The world map labels the first 10 worlds Planet 1, the next 10 worlds Planet 2, and the last 10 worlds Planet 3. Part two opens after 2 or 3 stars on Tanabata no Mamorigami. Those worlds are about the A, S, D and F keys, and the songs are simplified public-domain classical pieces. Planet 3 opens after 2 or 3 stars on Ode Finale. Those worlds are Chinese places with Chinese music, and the songs are simplified traditional Chinese melodies.
+The world map labels the first 10 worlds Planet 1, the next 10 worlds Planet 2, and the last 10 worlds Planet 3. Part two opens after 2 or 3 stars on Tanabata no Mamorigami. Those worlds are instrument places, and the songs are simplified public-domain classical pieces. Planet 3 opens after 2 or 3 stars on Ode Finale. Those worlds are Chinese places with Chinese music, and the songs are simplified traditional Chinese melodies.
 
 Progress is saved in the browser's local storage, on that device only. Game chat rooms are saved online, so other players can see them.
 
