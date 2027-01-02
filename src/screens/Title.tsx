@@ -43,6 +43,7 @@ export function Title({ progress, onStart, onBuddies, onPop, onTraining, onTrack
           </p>
         </div>
         <p className="font-heading text-xl short:text-base">Hi, {progress.name}!</p>
+        <p className="rounded-full border-[3px] border-ink bg-paper px-3 py-0.5 font-heading text-base short:text-sm">Made by Jasper Yin</p>
         <div className="flex max-w-xl flex-wrap items-center justify-center gap-3">
           <Button size="lg" className="max-sm:h-12 max-sm:px-5 max-sm:text-lg short:h-10 short:px-4 short:text-base" onClick={onStart}>
             <PlayIcon className="fill-current" />
